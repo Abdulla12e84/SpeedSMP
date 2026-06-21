@@ -1,0 +1,22 @@
+name: SpeedSMP
+version: '${version}'
+
+main: me.Ic0nic.speedSMP.SpeedSMP
+api-version: '1.21.11'
+load: POSTWORLD
+
+
+commands:
+  speedsmp:
+
+
+permissions:
+  speedsmp.set:
+    description: Allow setting player speed
+    default: op
+  speedsmp.view:
+    description: Allow viewing other players' speed stat
+    default: op
+  speedsmp.reload:
+    description: Allow reloading config file
+    default: op
