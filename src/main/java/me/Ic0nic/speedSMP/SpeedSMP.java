@@ -28,7 +28,7 @@ import java.util.List;
     @Override
     public void onEnable() {
         // Plugin startup logic
-
+        // This comment has been added
         configManager.start();
         dataManager.start();
 
