@@ -2,10 +2,5 @@ max-level: 5
 min-level: 0
 default-level: 1
 speed-per-level: 0.1 # 10% speed increment
-styles:
-  phantom:
-    color: "#3c455c"
-  ember:
-    color: "#FFBF00"
-  storm:
-    color: "#00A3E0"
+ability-level-requirment: 5
+passive-level-requirment: 3 #dont make passive level higher the ability level it will make action bar glitch
