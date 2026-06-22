@@ -32,7 +32,7 @@ import java.util.List;
         configManager.start();
         dataManager.start();
 
-
+        getServer().getPluginManager().registerEvents(new ActionBarListener(this), this);
         getServer().getPluginManager().registerEvents(new EventListener(this), this);
         executor = new SpeedComExecuter(this);
 

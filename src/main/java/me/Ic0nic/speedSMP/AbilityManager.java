@@ -83,8 +83,9 @@ public class AbilityManager {
         if (task!=null)
             task.cancel();
         task= Bukkit.getScheduler().runTaskTimer(plugin, () -> {
-            player.sendActionBar(MiniMessage.miniMessage().deserialize("<aqua>+" + ((int)getSprintBonusDamage(player))+" charge"));
-            },0L,20L);
+            // خليناها تعليق هنا بناءً على طلبك لمنع ظهور الجملة النصية وتداخلها
+            // player.sendActionBar(MiniMessage.miniMessage().deserialize("<aqua>+" + ((int)getSprintBonusDamage(player))+" charge"));
+        },0L,20L);
         tasks.put(player,task);
     }
 

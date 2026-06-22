@@ -2,3 +2,10 @@ max-level: 5
 min-level: 0
 default-level: 1
 speed-per-level: 0.1 # 10% speed increment
+styles:
+  phantom:
+    color: "#3c455c"
+  ember:
+    color: "#FFBF00"
+  storm:
+    color: "#00A3E0"
