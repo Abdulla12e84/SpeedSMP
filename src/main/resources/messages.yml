@@ -1,0 +1,12 @@
+
+# This uses MiniMessage notation
+
+messages:
+  VIEW: "Your speed is {level}{style}"
+  VIEW_OTHER: "{target}'s speed is {targetLevel}{targetStyle}"
+  SET_SPEED: "{target}'s speed is set to {targetSpeed}"
+  SET_STYLE: "{target}'s style is set to {targetStyle}"
+  WITHDRAW: "your speed is set to {level}"
+  KILL: "Your new speed level is {level}"
+  DIE: "Your new speed level is {level}"
+  USE_SPEED_JAR: "You have consumed a speed jar, your new level is {level}"
