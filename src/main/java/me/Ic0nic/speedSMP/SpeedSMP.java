@@ -36,6 +36,8 @@ public final class SpeedSMP extends JavaPlugin {
         dataManager.start();
         messagesManager.start();
 
+
+        getServer().getPluginManager().registerEvents(new ActionBarListener(this), this);
         getServer().getPluginManager().registerEvents(new EventListener(this), this);
         executor = new SpeedComExecuter(this);
 
