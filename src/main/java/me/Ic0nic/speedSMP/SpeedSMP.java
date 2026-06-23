@@ -1,4 +1,4 @@
- package me.Ic0nic.speedSMP;
+package me.Ic0nic.speedSMP;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -7,19 +7,22 @@ import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import javax.annotation.Nullable;
 import java.util.List;
 
 
- public final class SpeedSMP extends JavaPlugin {
+public final class SpeedSMP extends JavaPlugin {
     public DataManager dataManager = new DataManager(this);
     public ConfigManager configManager = new ConfigManager(this);
     public AbilityManager abilityManager = new AbilityManager(this);
+    public MessagesManager messagesManager = new MessagesManager(this);
 
     public SpeedComExecuter executor;
     public final NamespacedKey speedPointKey = new NamespacedKey(this, "speedPoint");
@@ -31,6 +34,8 @@ import java.util.List;
         // This comment has been added
         configManager.start();
         dataManager.start();
+        messagesManager.start();
+
 
         getServer().getPluginManager().registerEvents(new ActionBarListener(this), this);
         getServer().getPluginManager().registerEvents(new EventListener(this), this);
@@ -72,5 +77,9 @@ import java.util.List;
 
     public void sendMessage(CommandSender sender , String message) {
         sender.sendMessage(MiniMessage.miniMessage().deserialize("<aqua>"+message));
+    }
+
+    public void sendMessage(Player sender , Messages messageType, @Nullable Player target) {
+        sender.sendMessage(MiniMessage.miniMessage().deserialize("<aqua>"+messagesManager.getMessage(messageType,sender,target)));
     }
 }
