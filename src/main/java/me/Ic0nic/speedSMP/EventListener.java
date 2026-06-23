@@ -47,13 +47,15 @@ public class EventListener implements Listener {
 
         if (killer != null && plugin.dataManager.getPlayerSpeed(victim) > plugin.configManager.minLevel() && plugin.dataManager.getPlayerSpeed(killer) < plugin.configManager.maxLevel()) {
             plugin.dataManager.setPlayerSpeed(killer, plugin.dataManager.getPlayerSpeed(killer)+1);
-            plugin.sendMessage(killer,"Your new speed level is " + plugin.dataManager.getPlayerSpeed(killer)+".speed");
+            //plugin.sendMessage(killer,"Your new speed level is " + plugin.dataManager.getPlayerSpeed(killer)+".speed");
+            plugin.sendMessage(killer,Messages.KILL, null);
         } else {
             victim.getWorld().dropItemNaturally(victim.getLocation(),plugin.createSpeedJar());
         }
 
         plugin.dataManager.setPlayerSpeed(victim, plugin.dataManager.getPlayerSpeed(victim)-1);
-        plugin.sendMessage(victim,"Your new speed level is " + plugin.dataManager.getPlayerSpeed(victim));
+        //plugin.sendMessage(victim,"Your new speed level is " + plugin.dataManager.getPlayerSpeed(victim));
+        plugin.sendMessage(victim,Messages.DIE, null);
 
     }
 
@@ -71,8 +73,8 @@ public class EventListener implements Listener {
 
         item.setAmount(item.getAmount()-1);
         plugin.dataManager.setPlayerSpeed(player, plugin.dataManager.getPlayerSpeed(player)+1);
-        plugin.sendMessage(player,"You have consumed a speed jar, your new level is " + plugin.dataManager.getPlayerSpeed(player));
-
+        //plugin.sendMessage(player,"You have consumed a speed jar, your new level is " + plugin.dataManager.getPlayerSpeed(player));
+        plugin.sendMessage(player,Messages.USE_SPEED_JAR,null);
     }
 
     // make the hit counter

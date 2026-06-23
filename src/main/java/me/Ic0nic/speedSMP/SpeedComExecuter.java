@@ -25,23 +25,26 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
             case "view":
                 if (args.length == 2) {
                     if (sender.hasPermission("speedSMP.view")) {
-                        plugin.sendMessage(sender,args[1] +"'s speed is " + plugin.dataManager.getPlayerSpeed(Bukkit.getPlayer(args[1])) + plugin.dataManager.getPlayerStyle(Bukkit.getPlayer(args[1])).toString());
+                        //plugin.sendMessage(sender,args[1] +"'s speed is " + plugin.dataManager.getPlayerSpeed(Bukkit.getPlayer(args[1])) + plugin.dataManager.getPlayerStyle(Bukkit.getPlayer(args[1])).toString());
+                        plugin.sendMessage((Player) sender, Messages.VIEW_OTHER, Bukkit.getPlayer(args[1]));
                     }
                 } else {
-                    plugin.sendMessage(sender,"Your speed is " + plugin.dataManager.getPlayerSpeed((Player) sender) + plugin.dataManager.getPlayerStyle((Player) sender).toString());
+                    //plugin.sendMessage(sender,"Your speed is " + plugin.dataManager.getPlayerSpeed((Player) sender) + plugin.dataManager.getPlayerStyle((Player) sender).toString());
+                    plugin.sendMessage((Player) sender, Messages.VIEW, null);
                 }
                 break;
             case "setSpeed":
                 if (args.length == 3 && sender.hasPermission("speedSMP.set")) {
                     plugin.dataManager.setPlayerSpeed(Bukkit.getPlayer(args[1]), Integer.parseInt(args[2]));
-
-                    plugin.sendMessage(sender,args[1] + "'s speed is set to " + plugin.dataManager.getPlayerSpeed((Player) sender));
+                    //plugin.sendMessage(sender,args[1] + "'s speed is set to " + plugin.dataManager.getPlayerSpeed((Player) sender));
+                    plugin.sendMessage((Player) sender, Messages.SET_SPEED, Bukkit.getPlayer(args[1]));
                 }
                 break;
             case "setStyle":
                 if (args.length == 3 && sender.hasPermission("speedSMP.set")) {
                     plugin.dataManager.setPlayerStyle(Bukkit.getPlayer(args[1]),Style.valueOf(args[2]));
-                    plugin.sendMessage(sender,args[1] + "'s speed is set to " + plugin.dataManager.getPlayerSpeed((Player) sender));
+                    //plugin.sendMessage(sender,args[1] + "'s speed is set to " + plugin.dataManager.getPlayerSpeed((Player) sender));
+                    plugin.sendMessage((Player) sender, Messages.SET_STYLE, Bukkit.getPlayer(args[1]));
                 }
             case "withdraw":
                 if (args.length == 2) {
@@ -51,7 +54,8 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                         itemStack.setAmount(amount);
                         ((Player) sender).getInventory().addItem(itemStack);
                         plugin.dataManager.setPlayerSpeed((Player) sender, plugin.dataManager.getPlayerSpeed((Player) sender)-amount);
-                        plugin.sendMessage(sender,"your speed is set to " + plugin.dataManager.getPlayerSpeed((Player) sender));
+                        //plugin.sendMessage(sender,"your speed is set to " + plugin.dataManager.getPlayerSpeed((Player) sender));
+                        plugin.sendMessage((Player) sender, Messages.WITHDRAW,null);
                     }
                 }
                 break;
