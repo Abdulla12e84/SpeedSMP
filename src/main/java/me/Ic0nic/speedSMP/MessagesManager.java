@@ -34,8 +34,62 @@ public class MessagesManager {
 
     }
 
+
+    public String parseReplacements(String text, Player player, @Nullable Player target) {
+        StringBuilder sb = new StringBuilder(text.length());
+
+        int j, appendingIndex=0;
+        String replacement;
+
+        for (int i = 0 ; i < text.length(); i++) {
+
+            if (text.charAt(i) != '{') continue;
+
+            j = text.indexOf('}', i);
+            if (j == -1) continue;
+
+            replacement = null;
+
+            switch (text.substring(i, j+1)) {
+                case "{player}" : replacement = player.getName(); break;
+                case "{lel}" : replacement = Integer.toString(plugin.dataManager.getPlayerSpeed(player)); break;
+                case "{style}" : replacement = plugin.dataManager.getPlayerStyle(player).toString(); break;
+                case "{slowness}" : replacement = Integer.toString(plugin.abilityManager.getSlownessLevel(player)); break;
+                case  "{target}" :
+                    if (target == null) break;
+                    replacement = target.getName();
+                    break;
+                case "{targetLevel}" :
+                    if (target == null) break;
+                    replacement = Integer.toString(plugin.dataManager.getPlayerSpeed(target)); break;
+                case "{targetStyle}" :
+                    if (target == null) break;
+                    replacement = plugin.dataManager.getPlayerStyle(target).toString(); break;
+                case "{targetSlowness}" :
+                    if (target == null) break;
+                    replacement = Integer.toString(plugin.abilityManager.getSlownessLevel(target)); break;
+
+            }
+
+            if (replacement == null) continue;
+
+            sb.append(text.substring(appendingIndex,i));
+
+            sb.append(replacement);
+
+            i = j;
+            appendingIndex = i+1;
+
+        }
+        sb.append(text.substring(appendingIndex));
+
+
+        return sb.toString();
+    }
+
     public String getMessage(Messages messageType, Player player, @Nullable Player target) {
-        String message = messagesMap.get(messageType.toString());
+        String message = messagesMap.get(messageType);
+
         message = message.replace("{player}", player.getName())
                 .replace("{level}", Integer.toString(plugin.dataManager.getPlayerSpeed(player)))
                 .replace("{style}", plugin.dataManager.getPlayerStyle(player).toString());
@@ -44,6 +98,11 @@ public class MessagesManager {
                     .replace("{targetLevel}", Integer.toString(plugin.dataManager.getPlayerSpeed(target)))
                     .replace("{targetStyle}", plugin.dataManager.getPlayerStyle(target).toString());
         return message;
+    }
+
+    public void reload() {
+        messagesConfig = YamlConfiguration.loadConfiguration(messagesFile);
+        loadMessages();
     }
 
 

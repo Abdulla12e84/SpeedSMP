@@ -70,6 +70,7 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
             case "reload":
                 if (sender.hasPermission("speedSMP.reload")) {
                     plugin.configManager.reload();
+                    plugin.messagesManager.reload();
                 }
                 break;
 

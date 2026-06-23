@@ -4,7 +4,7 @@
 messages:
   VIEW: "Your speed is {level}{style}"
   VIEW_OTHER: "{target}'s speed is {targetLevel}{targetStyle}"
-  SET_SPEED: "{target}'s speed is set to {targetSpeed}"
+  SET_SPEED: "{target}'s speed is set to {targetLevel}"
   SET_STYLE: "{target}'s style is set to {targetStyle}"
   WITHDRAW: "your speed is set to {level}"
   KILL: "Your new speed level is {level}"
