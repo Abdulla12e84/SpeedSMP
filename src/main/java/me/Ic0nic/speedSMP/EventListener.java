@@ -84,6 +84,8 @@ public class EventListener implements Listener {
     public void onPlayerHit(EntityDamageByEntityEvent event) {
         //if (event.getEntity() instanceof Player) return;
         //if (event.getDamager() instanceof Player) return;
+        if (!plugin.configManager.countEntitiesHit())
+            if (!(event.getEntity() instanceof Player && event.getDamager() instanceof Player)) return;
 
         // Player hits player logic
         //Player /*victim = (Player) event.getEntity(),*/ attacker = (Player) event.getDamager();
@@ -91,7 +93,7 @@ public class EventListener implements Listener {
 
         // Handle Victim logic
         if (event.getEntity() instanceof Player victim) {
-            if (plugin.dataManager.getPlayerSpeed(victim) >= 3) {
+            if (plugin.dataManager.getPlayerSpeed(victim) >= plugin.configManager.passiveLevelRequirement()) {
                 if (plugin.dataManager.getPlayerStyle(victim) == Style.PHANTOM) {
                     // Autododge (if possible)
                     if (plugin.abilityManager.hasAutoDodge(victim)) {
@@ -111,7 +113,7 @@ public class EventListener implements Listener {
 
         // Handle Attacker logic
         if (event.getDamager() instanceof Player attacker) {
-            if (plugin.dataManager.getPlayerSpeed(attacker) >= 3) {
+            if (plugin.dataManager.getPlayerSpeed(attacker) >= plugin.configManager.passiveLevelRequirement()) {
                 if (plugin.dataManager.getPlayerStyle(attacker) == Style.PHANTOM) {
                     if (!plugin.abilityManager.hasAutoDodge(attacker)) {
                         HitCount lastRecord = hits.get(attacker);
@@ -155,7 +157,7 @@ public class EventListener implements Listener {
 
     @EventHandler
     public void onPlayerSprint(PlayerToggleSprintEvent event) {
-        if (plugin.dataManager.getPlayerStyle(event.getPlayer()) != Style.EMBER|| plugin.dataManager.getPlayerSpeed(event.getPlayer()) < 3) return;
+        if (plugin.dataManager.getPlayerStyle(event.getPlayer()) != Style.EMBER|| plugin.dataManager.getPlayerSpeed(event.getPlayer()) < plugin.configManager.passiveLevelRequirement()) return;
         if (event.isSprinting()) {
             plugin.abilityManager.sprintStarted(event.getPlayer());
         } else
