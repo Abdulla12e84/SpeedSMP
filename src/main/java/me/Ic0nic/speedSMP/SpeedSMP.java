@@ -32,6 +32,7 @@ public final class SpeedSMP extends JavaPlugin {
 
     public SpeedComExecuter executor;
     public final NamespacedKey speedPointKey = new NamespacedKey(this, "speedPoint");
+    public final NamespacedKey styleRerollKey = new NamespacedKey(this, "styleReroll");
 
     // تعريف ملف الأكشن بار الجديد ومتغيراته
     private File actionBarFile;
@@ -116,6 +117,20 @@ public final class SpeedSMP extends JavaPlugin {
         meta.setCustomModelData(1);
 
         meta.getPersistentDataContainer().set(speedPointKey, PersistentDataType.BOOLEAN, true);
+
+        item.setItemMeta(meta);
+        return item;
+    }
+
+    public ItemStack createStyleRerollJar() {
+        ItemStack item = new ItemStack(Material.NETHER_STAR);
+        ItemMeta meta = item.getItemMeta();
+
+        meta.displayName(Component.text("Style Reroll", NamedTextColor.AQUA));
+        meta.lore(List.of(Component.text("Right click to randomly change your style", NamedTextColor.GRAY)));
+        meta.setCustomModelData(2);
+
+        meta.getPersistentDataContainer().set(styleRerollKey,PersistentDataType.BOOLEAN, true);
 
         item.setItemMeta(meta);
         return item;
