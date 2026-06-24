@@ -1,0 +1,100 @@
+# ================================================================================================
+#  SpeedSMP Action Bar Templates Configuration
+#  You can use MiniMessage tags like <bold>, <italic>, <yellow>, <#HEX> ,<gradient:#HEX:#HEX>
+#  Placeholders available per style:
+#  - Phantom: %speed%, %dodge_time%, %passive_icon%, %cooldown_icons%, %ability_icon%
+#  - Ember:   %speed%, %charge%, %passive_icon%, %cooldown_icons%, %ability_icon%
+#  - Storm:   %speed%, %slowness%, %passive_icon%, %cooldown_icons%, %ability_icon%
+# ================================================================================================
+
+styles:
+  #  NOTE: PLEASE DON'T CHANGE ANYTHING IN  icons and cooldown-animation IF YOU DON'T KNOW WHAT ARE YOU DOING !!!!
+  phantom:
+    icons:
+      #the %passive_icon%
+      passive_icon: "🛡"
+      # dont miss with this if you don't know what are you doing
+      active_ability: "\ue507"
+      inactive_ability: "\ue508"
+      inactive_cooldown: "\ue490"
+      charged_cooldown: "\ue509"
+    # the cooldown animation for the resource pack it start from down to up [ DON'T MISS WITH THIS IF YOU DON'T KNOW WHAT ARE YOU DOING ]
+    cooldown-animation:
+      - "\ue491"
+      - "\ue492"
+      - "\ue493"
+      - "\ue494"
+      - "\ue495"
+      - "\ue496"
+      - "\ue497"
+      - "\ue498"
+      - "\ue499"
+      - "\ue500"
+      - "\ue501"
+      - "\ue502"
+      - "\ue503"
+      - "\ue504"
+      - "\ue505"
+
+    # the action bar that show when the player unlock the passive ability and the ability
+    format: "<#3c455c><bold>%speed% 🏃   |   %dodge_time% %passive_icon%  |</bold></#3c455c> <white>%cooldown_icons% %ability_icon%</white>"
+    # the action bar that show when the player didnt unlock the passive ability
+    inactive-passive-format: "<#3c455c><bold>%speed% 🏃</bold></#3c455c>"
+    # the action bar that show when the player unlocked the passive ability and not the ability
+    inactive-ability-format: "<#3c455c><bold>%speed% 🏃   |   %dodge_time% %passive_icon%</bold></#3c455c>"
+
+  ember:
+    icons:
+      passive_icon: "☄"
+      active_ability: "\ue507"
+      inactive_ability: "\ue508"
+      inactive_cooldown: "\ue490"
+      charged_cooldown: "\ue509"
+    cooldown-animation:
+      - "\ue491"
+      - "\ue492"
+      - "\ue493"
+      - "\ue494"
+      - "\ue495"
+      - "\ue496"
+      - "\ue497"
+      - "\ue498"
+      - "\ue499"
+      - "\ue500"
+      - "\ue501"
+      - "\ue502"
+      - "\ue503"
+      - "\ue504"
+      - "\ue505"
+    format: "<#ffe800><bold>%speed% 🏃   |   %charge% %passive_icon%  |</bold></#ffe800> <white>%cooldown_icons% %ability_icon%</white>"
+    inactive-passive-format: "<#ffe800><bold>%speed% 🏃</bold></#ffe800>"
+    inactive-ability-format: "<#ffe800><bold>%speed% 🏃   |   %charge% %passive_icon%</bold></#ffe800>"
+
+  storm:
+    icons:
+      passive_icon: "⚡"
+      active_ability: "\ue507"
+      inactive_ability: "\ue508"
+      inactive_cooldown: "\ue490"
+      charged_cooldown: "\ue509"
+      true_slowness_icon: "❄"
+      false_slowness_icon: "❌"
+    cooldown-animation:
+      - "\ue491"
+      - "\ue492"
+      - "\ue493"
+      - "\ue494"
+      - "\ue495"
+      - "\ue496"
+      - "\ue497"
+      - "\ue498"
+      - "\ue499"
+      - "\ue500"
+      - "\ue501"
+      - "\ue502"
+      - "\ue503"
+      - "\ue504"
+      - "\ue505"
+    format: "<gradient:#1065C4:#25A0B1><bold>%speed% 🏃   |   %slowness% %passive_icon%  |</bold></gradient> <white>%cooldown_icons% %ability_icon%</white>"
+    inactive-passive-format: "<gradient:#1065C4:#25A0B1><bold>%speed% 🏃</bold></gradient>"
+    inactive-ability-format: "<gradient:#1065C4:#25A0B1><bold>%speed% 🏃   |   %slowness% %passive_icon%</bold></gradient>"

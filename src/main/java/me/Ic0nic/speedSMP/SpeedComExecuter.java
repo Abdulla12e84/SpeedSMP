@@ -69,14 +69,17 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
 
             case "reload":
                 if (sender.hasPermission("speedSMP.reload")) {
+                    // 1. عمل ريلود للكونفيج الأساسي
                     plugin.configManager.reload();
+
+                    // 2. عمل ريلود لملف الـ actionbar.yml المخصص للأشكال والأيقونات
+                    plugin.reloadActionBarConfig();
+
+                    plugin.sendMessage(sender, "Configuration and Actionbar files reloaded successfully!");
                     plugin.messagesManager.reload();
                 }
                 break;
 
-            // =========================================================
-            // 🛠️ تطوير نظام الـ Debug ليدعم تشغيل وإطفاء الأكشن بار
-            // =========================================================
             case "debug":
                 if (args.length == 2) {
                     if (args[1].equalsIgnoreCase("cooldown")) {
@@ -87,7 +90,6 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                     }
                     else if (args[1].equalsIgnoreCase("actionbar")) {
                         if (sender.hasPermission("speedSMP.debug")) {
-                            // عكس حالة الأكشن بار (إذا كان شغال يطفي والعكس)
                             ActionBarListener.enabled = !ActionBarListener.enabled;
                             String status = ActionBarListener.enabled ? "ENABLED" : "DISABLED";
                             plugin.sendMessage(sender, "Action bar has been " + status + "!");
@@ -95,37 +97,6 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                     }
                 } else {
                     plugin.sendMessage(sender, "Usage: /speedsmp debug <cooldown/actionbar>");
-                }
-                break;
-
-            case "setcolor":
-                if (args.length == 3 && sender.hasPermission("speedSMP.setcolor")) {
-                    String styleInput = args[1].toLowerCase();
-                    String colorInput = args[2];
-
-                    if (!styleInput.equals("phantom") && !styleInput.equals("ember") && !styleInput.equals("storm")) {
-                        plugin.sendMessage(sender, "Unknown style! Available styles: phantom, ember, storm");
-                        return true;
-                    }
-
-                    if (colorInput.equalsIgnoreCase("default") || colorInput.equalsIgnoreCase("reset")) {
-                        plugin.getConfig().set("styles." + styleInput + ".color", null);
-                        plugin.saveConfig();
-                        plugin.sendMessage(sender, "Successfully reset " + styleInput.toUpperCase() + " style color to default!");
-                        return true;
-                    }
-
-                    if (!colorInput.startsWith("#") || colorInput.length() != 7) {
-                        plugin.sendMessage(sender, "Error! Hex code must look like: #FF0000 or type 'default'");
-                        return true;
-                    }
-
-                    plugin.getConfig().set("styles." + styleInput + ".color", colorInput);
-                    plugin.saveConfig();
-
-                    plugin.sendMessage(sender, "Successfully changed " + styleInput.toUpperCase() + " style color to " + colorInput + "!");
-                } else if (args.length != 3) {
-                    plugin.sendMessage(sender, "Usage: /speedsmp SetColor <style> <hexcode/default>");
                 }
                 break;
         }
@@ -136,7 +107,7 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
     @Override
     public List<String> onTabComplete(CommandSender sender, Command cmd, String label, String[] args) {
         if (args.length == 1) {
-            return List.of("view", "setSpeed", "setStyle", "SetColor", "withdraw", "reload", "debug");
+            return List.of("view", "setspeed", "setstyle", "withdraw", "reload", "debug");
         }
 
         String currentSubCommand = args[0].toLowerCase();
@@ -147,10 +118,7 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
             } else if (currentSubCommand.equals("withdraw")) {
                 return List.of("<Integer>");
             } else if (currentSubCommand.equals("debug")) {
-                // إضافة التلميح الجديد هنا
                 return List.of("cooldown", "actionbar");
-            } else if (currentSubCommand.equals("setcolor")) {
-                return List.of("phantom", "ember", "storm");
             }
         }
 
@@ -159,8 +127,6 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                 return List.of("<Integer>");
             } else if (currentSubCommand.equals("setstyle")) {
                 return Arrays.stream(Style.values()).map(Style::toString).toList();
-            } else if (currentSubCommand.equals("setcolor")) {
-                return List.of("#HEXCODE", "default", "#FFFFFF");
             }
         }
         return List.of();
