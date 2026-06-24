@@ -65,16 +65,25 @@ public class EventListener implements Listener {
 
         ItemStack item = event.getItem();
 
-        if (!item.getItemMeta().getPersistentDataContainer().has(plugin.speedPointKey)) return;
+        if (item.getItemMeta().getPersistentDataContainer().has(plugin.speedPointKey)) {
 
 
-        Player player = event.getPlayer();
-        if (plugin.dataManager.getPlayerSpeed(player) >= plugin.configManager.maxLevel()) return;
+            Player player = event.getPlayer();
+            if (plugin.dataManager.getPlayerSpeed(player) >= plugin.configManager.maxLevel()) return;
 
-        item.setAmount(item.getAmount()-1);
-        plugin.dataManager.setPlayerSpeed(player, plugin.dataManager.getPlayerSpeed(player)+1);
-        //plugin.sendMessage(player,"You have consumed a speed jar, your new level is " + plugin.dataManager.getPlayerSpeed(player));
-        plugin.sendMessage(player,Messages.USE_SPEED_JAR,null);
+            item.setAmount(item.getAmount() - 1);
+            plugin.dataManager.setPlayerSpeed(player, plugin.dataManager.getPlayerSpeed(player) + 1);
+            //plugin.sendMessage(player,"You have consumed a speed jar, your new level is " + plugin.dataManager.getPlayerSpeed(player));
+            plugin.sendMessage(player, Messages.USE_SPEED_JAR, null);
+
+        } else if (item.getItemMeta().getPersistentDataContainer().has(plugin.styleRerollKey)) {
+
+            Player player = event.getPlayer();
+
+            item.setAmount(item.getAmount() - 1);
+            plugin.dataManager.rerollStyle(player);
+            plugin.sendMessage(player,"You have used a style reroll, your new style is " + plugin.dataManager.getPlayerStyle(player));
+        }
     }
 
     // make the hit counter
