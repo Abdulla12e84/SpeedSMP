@@ -65,7 +65,7 @@ public class EventListener implements Listener {
 
         ItemStack item = event.getItem();
 
-        if (item.getItemMeta().getPersistentDataContainer().has(plugin.speedPointKey)) {
+        if (item.getItemMeta().getPersistentDataContainer().has(plugin.speedPointKey)) { // use speed jar
 
 
             Player player = event.getPlayer();
@@ -76,7 +76,7 @@ public class EventListener implements Listener {
             //plugin.sendMessage(player,"You have consumed a speed jar, your new level is " + plugin.dataManager.getPlayerSpeed(player));
             plugin.sendMessage(player, Messages.USE_SPEED_JAR, null);
 
-        } else if (item.getItemMeta().getPersistentDataContainer().has(plugin.styleRerollKey)) {
+        } else if (item.getItemMeta().getPersistentDataContainer().has(plugin.styleRerollKey)) { // use style Rerolll
 
             Player player = event.getPlayer();
 

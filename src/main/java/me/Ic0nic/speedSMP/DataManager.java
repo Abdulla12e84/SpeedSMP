@@ -123,6 +123,5 @@ public class DataManager {
     public void rerollStyle(Player player) {
         Style style = Style.values()[(new Random()).nextInt(Style.values().length)];
         styleStats.put(player.getUniqueId(), style);
-        plugin.sendMessage(player,"Your starter style is " + style);
     }
 }
