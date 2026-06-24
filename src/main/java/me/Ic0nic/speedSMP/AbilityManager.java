@@ -45,7 +45,7 @@ public class AbilityManager {
                 task.cancel();
             }
             bar.setProgress(remaining.get()/100.);
-            player.getWorld().spawnParticle(Particle.DRAGON_BREATH, player.getLocation(), 3, 0.5, 0.5, 0.5);
+            player.getWorld().spawnParticle(Particle.ASH, player.getLocation().add(0,1,0), 10, 0.5, 0.5, 0.5);
         },0L, 1L);
     }
 
@@ -59,7 +59,7 @@ public class AbilityManager {
 
         plugin.dataManager.updatePlayerSpeed(player);
 
-        Bukkit.getScheduler().runTaskLater(plugin, () -> plugin.dataManager.updatePlayerSpeed(player), 30L);
+        Bukkit.getScheduler().runTaskLater(plugin, () -> plugin.dataManager.updatePlayerSpeed(player), 61L);
 
 
     }
@@ -74,6 +74,13 @@ public class AbilityManager {
         }
 
         return 0.05*current.slowLevel();
+    }
+
+    public int getSlownessLevel(Player player) {
+        slowStack current =  slowedStacks.get(player);
+        if (current != null && Bukkit.getCurrentTick()- current.timeApplied() <= 60)
+            return current.slowLevel();
+        return 0;
     }
 
     public void sprintStarted(Player player) {

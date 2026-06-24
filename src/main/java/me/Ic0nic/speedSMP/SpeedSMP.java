@@ -9,6 +9,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -19,10 +20,15 @@ import java.io.File;
 import java.io.IOException;
 import java.util.List;
 
+import javax.annotation.Nullable;
+import java.util.List;
+
+
 public final class SpeedSMP extends JavaPlugin {
     public DataManager dataManager = new DataManager(this);
     public ConfigManager configManager = new ConfigManager(this);
     public AbilityManager abilityManager = new AbilityManager(this);
+    public MessagesManager messagesManager = new MessagesManager(this);
 
     public SpeedComExecuter executor;
     public final NamespacedKey speedPointKey = new NamespacedKey(this, "speedPoint");
@@ -36,6 +42,8 @@ public final class SpeedSMP extends JavaPlugin {
         // Plugin startup logic
         configManager.start();
         dataManager.start();
+        messagesManager.start();
+
 
         // إنشاء وحفظ ملف actionbar.yml الجديد تلقائياً
         createActionBarConfig();
@@ -115,5 +123,9 @@ public final class SpeedSMP extends JavaPlugin {
 
     public void sendMessage(CommandSender sender, String message) {
         sender.sendMessage(MiniMessage.miniMessage().deserialize("<aqua>" + message));
+    }
+
+    public void sendMessage(Player sender , Messages messageType, @Nullable Player target) {
+        sender.sendMessage(MiniMessage.miniMessage().deserialize("<aqua>"+messagesManager.getMessage(messageType,sender,target)));
     }
 }
