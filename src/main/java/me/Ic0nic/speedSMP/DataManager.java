@@ -105,7 +105,8 @@ public class DataManager {
         if (!data.contains(player.getUniqueId().toString() + ".style")) {
             Style style = Style.values()[(new Random()).nextInt(Style.values().length)];
             styleStats.put(player.getUniqueId(), style);
-            player.sendMessage("Your starter style is " + style);
+            //player.sendMessage("Your starter style is " + style);
+            plugin.sendMessage(player,Messages.STARTER_STYLE,null);
         } else {
             styleStats.put(player.getUniqueId(), Style.valueOf(data.getString(player.getUniqueId().toString()+".style")));
 
