@@ -165,13 +165,16 @@ public class EventListener implements Listener {
     public void onAbilityActivate(PlayerSwapHandItemsEvent event) {
         Player player = event.getPlayer();
         if (!player.isSneaking()) return;
-        if (plugin.dataManager.getPlayerSpeed(player) < plugin.configManager.ultimateLevelRequirement()) return;
-        if (!plugin.abilityManager.isUltimateCooldownActive(player)) {
+        if (plugin.dataManager.getPlayerSpeed(player) < plugin.configManager.ultimateLevelRequirement()) {
+            plugin.sendMessage(player,"your level isn't high enough");
+            return;}
+        if (plugin.abilityManager.isUltimateCooldownActive(player)) {
             plugin.sendMessage(player,"Cooldown is on");
             return;}
 
 
         plugin.abilityManager.activateUltimate(player);
+        event.setCancelled(true);
     }
 
 }

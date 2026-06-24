@@ -128,7 +128,10 @@ public class AbilityManager {
 
     public boolean isUltimateCooldownActive(Player player) {
         AtomicInteger cooldown = ultimateCooldowns.get(player);
+        plugin.getLogger().info("checking for ULTIMATE COOLDOWN ");
         if (cooldown == null) return false;
+        plugin.getLogger().info("the cooldown isn't null");
+        plugin.getLogger().info("the cooldown is "+(Bukkit.getCurrentTick() - cooldown.get()));
         return Bukkit.getCurrentTick()-cooldown.get() <= plugin.dataManager.getPlayerStyle(player).cooldown;
     }
 
