@@ -9,10 +9,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
-import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.event.player.PlayerJoinEvent;
-import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.event.player.PlayerToggleSprintEvent;
+import org.bukkit.event.player.*;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
@@ -162,6 +159,19 @@ public class EventListener implements Listener {
             plugin.abilityManager.sprintStarted(event.getPlayer());
         } else
             plugin.abilityManager.sprintEnded(event.getPlayer());
+    }
+
+    @EventHandler
+    public void onAbilityActivate(PlayerSwapHandItemsEvent event) {
+        Player player = event.getPlayer();
+        if (!player.isSneaking()) return;
+        if (plugin.dataManager.getPlayerSpeed(player) < plugin.configManager.ultimateLevelRequirement()) return;
+        if (!plugin.abilityManager.isUltimateCooldownActive(player)) {
+            plugin.sendMessage(player,"Cooldown is on");
+            return;}
+
+
+        plugin.abilityManager.activateUltimate(player);
     }
 
 }

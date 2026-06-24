@@ -88,8 +88,8 @@ public class DataManager {
     public void updatePlayerSpeed(Player player) { // update their movement speed
         AttributeInstance speed = player.getAttribute(Attribute.MOVEMENT_SPEED);
 
-        // Forumla : Base speed * (1 +(PercentPerLevel*Level)-SlownessApplied)
-        speed.setBaseValue(0.1* (1 + (plugin.configManager.speedPerLevel() * speedStats.get(player.getUniqueId()))-plugin.abilityManager.getAppliedSlowness(player)));
+        // Forumla : Base speed * (1 +(PercentPerLevel*Level(double the level if has double speed))-SlownessApplied)
+        speed.setBaseValue(0.1* (1 + (plugin.configManager.speedPerLevel() * (getPlayerSpeed(player) * (plugin.abilityManager.hasDoubleSpeedOn(player)?2:1)))-plugin.abilityManager.getAppliedSlowness(player)));
     }
 
 

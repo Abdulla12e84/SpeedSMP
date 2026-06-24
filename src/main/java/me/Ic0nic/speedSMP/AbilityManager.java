@@ -12,6 +12,7 @@ import org.bukkit.scheduler.BukkitTask;
 
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class AbilityManager {
@@ -24,6 +25,9 @@ public class AbilityManager {
     private HashMap<Player, slowStack> slowedStacks = new HashMap<>();
     private HashMap<Player, Integer> lastSprinted = new HashMap<>();
     private HashMap<Player, BukkitTask> tasks = new HashMap<>();
+    private HashMap<Player, AtomicInteger> ultimateCooldowns = new HashMap<>();
+    private HashSet<Player> doubleSpeed = new HashSet<>();
+
 
 
     public boolean hasAutoDodge(Player player) {
@@ -110,6 +114,35 @@ public class AbilityManager {
         BukkitTask task =  tasks.remove(player);
         if (task != null) task.cancel();
 
+    }
+
+
+    public void activateUltimate(Player player) {
+        if (plugin.dataManager.getPlayerSpeed(player) < plugin.configManager.ultimateLevelRequirement()) return;
+        if (isUltimateCooldownActive(player)) return;
+
+        if (!plugin.dataManager.getPlayerStyle(player).ultimateAbility(player, plugin)) return;
+        plugin.sendMessage(player,"ULTIMATE ACTIVATED!");
+        ultimateCooldowns.put(player,new AtomicInteger(Bukkit.getCurrentTick()));
+    }
+
+    public boolean isUltimateCooldownActive(Player player) {
+        AtomicInteger cooldown = ultimateCooldowns.get(player);
+        if (cooldown == null) return false;
+        return Bukkit.getCurrentTick()-cooldown.get() <= plugin.dataManager.getPlayerStyle(player).cooldown;
+    }
+
+    public void addDoubleSpeed(Player player) {
+        doubleSpeed.add(player);
+        plugin.dataManager.updatePlayerSpeed(player);
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            doubleSpeed.remove(player);
+            plugin.dataManager.updatePlayerSpeed(player);
+        },300L);
+    }
+
+    public boolean hasDoubleSpeedOn(Player player) {
+        return doubleSpeed.contains(player);
     }
 
 }
