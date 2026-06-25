@@ -90,7 +90,7 @@ public class MessagesManager {
     public String getMessage(Messages messageType, Player player, @Nullable Player target) {
         String message = messagesMap.get(messageType);
 
-        parseReplacements(message, player, target);
+        message = parseReplacements(message, player, target);
         return message;
     }
 
