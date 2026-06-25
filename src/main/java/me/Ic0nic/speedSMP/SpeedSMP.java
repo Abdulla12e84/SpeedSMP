@@ -61,10 +61,10 @@ public final class SpeedSMP extends JavaPlugin {
         Bukkit.addRecipe(recipe);
 
         ShapedRecipe styleRerollRecipe = new ShapedRecipe(styleRerollKey, createStyleRerollJar());
-        recipe.shape("AAA","ABA","CCC");
-        recipe.setIngredient('A', Material.TINTED_GLASS);
-        recipe.setIngredient('B', Material.BEACON);
-        recipe.setIngredient('C', Material.DIAMOND_BLOCK);
+        styleRerollRecipe.shape("AAA","ABA","CCC");
+        styleRerollRecipe.setIngredient('A', Material.TINTED_GLASS);
+        styleRerollRecipe.setIngredient('B', Material.BEACON);
+        styleRerollRecipe.setIngredient('C', Material.DIAMOND_BLOCK);
         Bukkit.addRecipe(styleRerollRecipe);
     }
 
