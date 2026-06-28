@@ -52,7 +52,7 @@ public class MessagesManager {
 
             switch (text.substring(i, j+1)) {
                 case "{player}" : replacement = player.getName(); break;
-                case "{lel}" : replacement = Integer.toString(plugin.dataManager.getPlayerSpeed(player)); break;
+                case "{level}" : replacement = Integer.toString(plugin.dataManager.getPlayerSpeed(player)); break;
                 case "{style}" : replacement = plugin.dataManager.getPlayerStyle(player).toString(); break;
                 case "{slowness}" : replacement = Integer.toString(plugin.abilityManager.getSlownessLevel(player)); break;
                 case  "{target}" :
@@ -90,13 +90,7 @@ public class MessagesManager {
     public String getMessage(Messages messageType, Player player, @Nullable Player target) {
         String message = messagesMap.get(messageType);
 
-        message = message.replace("{player}", player.getName())
-                .replace("{level}", Integer.toString(plugin.dataManager.getPlayerSpeed(player)))
-                .replace("{style}", plugin.dataManager.getPlayerStyle(player).toString());
-        if (target != null)
-            message = message.replace("{target}", target.getName())
-                    .replace("{targetLevel}", Integer.toString(plugin.dataManager.getPlayerSpeed(target)))
-                    .replace("{targetStyle}", plugin.dataManager.getPlayerStyle(target).toString());
+        message = parseReplacements(message, player, target);
         return message;
     }
 

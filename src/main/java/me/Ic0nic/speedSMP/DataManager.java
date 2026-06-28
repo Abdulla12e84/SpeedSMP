@@ -120,4 +120,9 @@ public class DataManager {
         saveData();
         speedStats.remove(player.getUniqueId());
     }
+
+    public void rerollStyle(Player player) {
+        Style style = Style.values()[(new Random()).nextInt(Style.values().length)];
+        styleStats.put(player.getUniqueId(), style);
+    }
 }

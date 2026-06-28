@@ -65,22 +65,25 @@ public class EventListener implements Listener {
 
         ItemStack item = event.getItem();
 
-        if (!item.getItemMeta().getPersistentDataContainer().has(plugin.speedPointKey)) return;
+        if (item.getItemMeta().getPersistentDataContainer().has(plugin.speedPointKey)) { // use speed jar
 
 
-        Player player = event.getPlayer();
-        if (plugin.dataManager.getPlayerSpeed(player) >= plugin.configManager.maxLevel()) {
-            plugin.sendMessage(player,Messages.MAX_SPEED_REACHED,null);
-            player.playSound(player.getLocation(), org.bukkit.Sound.BLOCK_GLASS_BREAK, 2.0f, 1.5f);
-            return;
+            Player player = event.getPlayer();
+            if (plugin.dataManager.getPlayerSpeed(player) >= plugin.configManager.maxLevel()) return;
+
+            item.setAmount(item.getAmount() - 1);
+            plugin.dataManager.setPlayerSpeed(player, plugin.dataManager.getPlayerSpeed(player) + 1);
+            //plugin.sendMessage(player,"You have consumed a speed jar, your new level is " + plugin.dataManager.getPlayerSpeed(player));
+            plugin.sendMessage(player, Messages.USE_SPEED_JAR, null);
+
+        } else if (item.getItemMeta().getPersistentDataContainer().has(plugin.styleRerollKey)) { // use style Rerolll
+
+            Player player = event.getPlayer();
+
+            item.setAmount(item.getAmount() - 1);
+            plugin.dataManager.rerollStyle(player);
+            plugin.sendMessage(player,"You have used a style reroll, your new style is " + plugin.dataManager.getPlayerStyle(player));
         }
-
-        item.setAmount(item.getAmount()-1);
-        player.playSound(player.getLocation(), org.bukkit.Sound.ENTITY_PLAYER_LEVELUP, 1.0f, 1.5f);
-        player.getWorld().spawnParticle(org.bukkit.Particle.HAPPY_VILLAGER, player.getLocation().add(0, 1, 0), 20, 0.5, 0.5, 0.5, 0.1);
-        plugin.dataManager.setPlayerSpeed(player, plugin.dataManager.getPlayerSpeed(player)+1);
-        //plugin.sendMessage(player,"You have consumed a speed jar, your new level is " + plugin.dataManager.getPlayerSpeed(player));
-        plugin.sendMessage(player,Messages.USE_SPEED_JAR,null);
     }
 
     // make the hit counter
