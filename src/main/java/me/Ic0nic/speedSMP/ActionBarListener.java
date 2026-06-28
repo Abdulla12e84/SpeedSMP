@@ -32,10 +32,10 @@ public class ActionBarListener implements Listener {
                 }
 
                 // جلب متطلبات المستويات من ملف config.yml الأساسي
-                int abilityReq = plugin.getConfig().getInt("ability-level-requirment", 5);
-                int passiveReq = plugin.getConfig().getInt("passive-level-requirment", 3);
+                PlayerAbilityState playerAbilityState;
 
                 for (Player player : Bukkit.getOnlinePlayers()) {
+                    playerAbilityState = plugin.abilityManager.getPlayerAbilityState(player);
                     Style playerStyle = plugin.dataManager.getPlayerStyle(player);
 
                     int speedLevel = plugin.dataManager.getPlayerSpeed(player);
@@ -43,8 +43,8 @@ public class ActionBarListener implements Listener {
 
                     // فحص الحالات بشكل منفصل
                     boolean hasCooldown = debugCooldowns.containsKey(player.getUniqueId()) && debugCooldowns.get(player.getUniqueId()) > 0;
-                    boolean isPassiveReady = (speedLevel >= passiveReq);
-                    boolean hasRequiredLevelForAbility = (speedLevel >= abilityReq);
+                    boolean isPassiveReady = (speedLevel >= plugin.configManager.passiveLevelRequirement());
+                    boolean hasRequiredLevelForAbility = (speedLevel >= plugin.configManager.ultimateLevelRequirement());
                     boolean isAbilityReady = hasRequiredLevelForAbility && !hasCooldown;
 
                     // =========================================================
@@ -52,7 +52,7 @@ public class ActionBarListener implements Listener {
                     // =========================================================
                     if (playerStyle == Style.PHANTOM) {
                         double currentDodgeSeconds = 0.0;
-                        if (plugin.abilityManager.hasAutoDodge(player)) {
+                        if (playerAbilityState.hasAutoDodge()) {
                             if (!phantomDodgeTimers.containsKey(player.getUniqueId())) {
                                 phantomDodgeTimers.put(player.getUniqueId(), 5.0);
                             }
@@ -103,7 +103,7 @@ public class ActionBarListener implements Listener {
                     // [2] EMBER Style Section
                     // =========================================================
                     else if (playerStyle == Style.EMBER) {
-                        int sprintCharge = (int) plugin.abilityManager.getSprintBonusDamage(player);
+                        int sprintCharge = (int) playerAbilityState.getSprintBonusDamage();
 
                         String selectedFormat;
                         if (!isPassiveReady) {

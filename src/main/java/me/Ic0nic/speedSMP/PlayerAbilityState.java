@@ -1,0 +1,215 @@
+package me.Ic0nic.speedSMP;
+
+import org.bukkit.Bukkit;
+import org.bukkit.Particle;
+import org.bukkit.boss.BarColor;
+import org.bukkit.boss.BarStyle;
+import org.bukkit.boss.BossBar;
+import org.bukkit.entity.Player;
+import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.scheduler.BukkitTask;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.concurrent.atomic.AtomicInteger;
+
+public class PlayerAbilityState {
+    private boolean autoDodgeActive ;
+    private slowStack slowedStack ;
+    private AtomicInteger lastSprinted ;
+    private BukkitTask chargeTask ;
+    private AtomicInteger ultimateCooldown ;
+    private boolean doubleSpeed;
+    private BukkitTask slownessEffect ;
+    private final Player player;
+    private final SpeedSMP plugin;
+    private HitCount lastHit;
+    private int lastChainedAttack = -1;
+
+    public PlayerAbilityState(Player player, SpeedSMP plugin) {
+        this.player = player;
+        this.plugin = plugin;
+        autoDodgeActive = false;
+        doubleSpeed = false;
+    }
+
+    public boolean hasAutoDodge() {
+        return autoDodgeActive;
+    }
+
+    public void removeAutoDodge() {
+        autoDodgeActive = false;
+    }
+
+    public void addAutoDodge() {
+        AtomicInteger remaining = new AtomicInteger(100);
+        autoDodgeActive = true;
+        BossBar bar = Bukkit.createBossBar("Dodge Ready", BarColor.YELLOW, BarStyle.SOLID);
+        bar.addPlayer(player);
+        Bukkit.getScheduler().runTaskTimer(plugin, task -> {
+            if (remaining.decrementAndGet() == 0 || !autoDodgeActive) {
+                autoDodgeActive=false;
+                bar.removePlayer(player);
+                task.cancel();
+            }
+            bar.setProgress(remaining.get()/100.);
+            player.getWorld().spawnParticle(Particle.ASH, player.getLocation().add(0,1,0), 10, 0.5, 0.5, 0.5);
+        },0L, 1L);
+    }
+
+    public void incrementHitCount() {
+        if (!hasAutoDodge()) {
+            if (lastHit == null) // if there are no records
+                lastHit = new HitCount(0, -1);
+
+            if (lastHit.timeDifference() >= 30) { // if last hit was too long ago
+                plugin.sendMessage(player, "Difference " + lastHit.timeDifference());
+                lastHit = new HitCount(1, Bukkit.getCurrentTick());
+            } else { // if a valid hit
+                if (lastHit.hitNum() == 2) { // aka, about to be 3
+                    addAutoDodge();
+                    plugin.sendMessage(player, "Difference " + lastHit.timeDifference());
+                    lastHit =  null;
+                    //plugin.sendMessage(attacker, "earned your autododge");
+
+                } else {
+                    //plugin.sendMessage(attacker, "your combo counter is " + (lastRecord.hitNum()+1));
+                    plugin.sendMessage(player, "Difference " + lastHit.timeDifference());
+                    lastHit = new HitCount(lastHit.hitNum() + 1, Bukkit.getCurrentTick());
+                }
+
+
+            }
+        }
+    }
+
+    public double getAppliedSlowness() {
+        if (slowedStack == null) return 0;
+        if (slowedStack.timeDifference()> 60) {
+            slowedStack=null;
+            return 0;
+        }
+
+        return 0.05*slowedStack.slowLevel();
+    }
+
+    public void incrementSlowness() {
+        if (slowedStack != null && slowedStack.timeDifference() <= 60)
+            slowedStack = new slowStack(slowedStack.slowLevel()+1, Bukkit.getCurrentTick());
+        else
+            slowedStack = new slowStack(1, Bukkit.getCurrentTick());
+
+
+        if (slownessEffect == null) {
+            slownessEffect = new BukkitRunnable() {
+                @Override
+                public void run() {
+
+                    if (slowedStack == null || slowedStack.slowLevel() == 0) {
+                        this.cancel();
+                        slowedStack = null;
+                    }
+                    player.getWorld().spawnParticle(Particle.INFESTED, player.getLocation().add(0,1,0), slowedStack.slowLevel(), 0.5, 0.5, 0.5);
+                }
+            }.runTaskTimer(plugin, 0L, 3L);
+        }
+
+    }
+
+    public int getSlownessLevel() {
+        if (slowedStack != null && slowedStack.timeDifference() <= 60)
+            return slowedStack.slowLevel();
+        return 0;
+    }
+
+    public void sprintStarted() {
+        //plugin.sendMessage(player, "Sprinting started");
+        lastSprinted = new AtomicInteger(Bukkit.getCurrentTick());
+
+        if (chargeTask!=null)
+            chargeTask.cancel();
+        chargeTask= Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+            // خليناها تعليق هنا بناءً على طلبك لمنع ظهور الجملة النصية وتداخلها
+            // player.sendActionBar(MiniMessage.miniMessage().deserialize("<aqua>+" + ((int)getSprintBonusDamage(player))+" charge"));
+        },0L,20L);
+    }
+
+    public double getSprintBonusDamage() {
+        if (lastSprinted == null)
+            return 0;
+        double rate = 20;
+        rate *= 0.1/(plugin.configManager.speedPerLevel()*plugin.dataManager.getPlayerSpeed(player));
+        double charge = (Bukkit.getCurrentTick() - lastSprinted.get())/rate;
+        return Math.min(charge,getUltimateCooldown() <= 300 ? 10 : 5);
+    }
+
+    public void sprintEnded() {
+        lastSprinted=null;
+        if (chargeTask != null) chargeTask.cancel();
+
+    }
+
+    public void setUltimateCooldown() {
+        if (ultimateCooldown == null)
+            ultimateCooldown = new AtomicInteger(Bukkit.getCurrentTick());
+        else
+            ultimateCooldown.set(Bukkit.getCurrentTick());
+    }
+
+    public boolean isUltimateCooldownActive() {
+        plugin.getLogger().info("checking for ULTIMATE COOLDOWN ");
+        if (ultimateCooldown == null) return false;
+        plugin.getLogger().info("the cooldown isn't null");
+        plugin.getLogger().info("the cooldown is "+(Bukkit.getCurrentTick() - ultimateCooldown.get()));
+        return Bukkit.getCurrentTick()-ultimateCooldown.get() <= plugin.dataManager.getPlayerStyle(player).cooldown;
+    }
+
+    public boolean canChainAttack() {
+        if (lastChainedAttack != ultimateCooldown.get()) return false;
+        lastChainedAttack = -1;
+        return plugin.dataManager.getPlayerStyle(player) == Style.STORM && getUltimateCooldown() <= 30;
+    }
+    public void setChainAttack(int tick) {
+        lastChainedAttack = tick;
+    }
+
+    public int getUltimateCooldown() {
+        if (ultimateCooldown == null) return 1201;
+        plugin.getLogger().info("getting ULTIMATE COOLDOWN ");
+        plugin.getLogger().info("the cooldown isn't null");
+        plugin.getLogger().info("the cooldown is "+(Bukkit.getCurrentTick() - ultimateCooldown.get()));
+        return Bukkit.getCurrentTick()-ultimateCooldown.get();
+    }
+
+    public void addDoubleSpeed() {
+        doubleSpeed=true;
+        plugin.dataManager.updatePlayerSpeed(player);
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            doubleSpeed=false;
+            plugin.dataManager.updatePlayerSpeed(player);
+        },300L);
+    }
+
+    public boolean hasDoubleSpeedOn() {
+        return doubleSpeed;
+    }
+
+    public void removeHitCount() {
+        lastSprinted=null;
+    }
+}
+
+record slowStack (int slowLevel, int timeApplied ) {
+
+    public int timeDifference() {
+        return Bukkit.getCurrentTick()-timeApplied;
+    }
+}
+
+
+
+record HitCount (int hitNum, int hitTime ) {
+    public int timeDifference() {
+        return Bukkit.getCurrentTick()-hitTime;
+    }
+}
