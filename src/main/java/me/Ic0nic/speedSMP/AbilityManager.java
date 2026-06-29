@@ -8,10 +8,12 @@ import org.bukkit.boss.BarStyle;
 import org.bukkit.boss.BossBar;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class AbilityManager {
@@ -20,42 +22,19 @@ public class AbilityManager {
         this.plugin = plugin;
     }
 
-    private HashSet<Player> autoDodgeActive = new HashSet<>();
-    private HashMap<Player, slowStack> slowedStacks = new HashMap<>();
-    private HashMap<Player, Integer> lastSprinted = new HashMap<>();
-    private HashMap<Player, BukkitTask> tasks = new HashMap<>();
+    private final HashMap<Player, PlayerAbilityState> playerAbilityStates = new HashMap<>();
 
 
-    public boolean hasAutoDodge(Player player) {
-        return autoDodgeActive.contains(player);
-    }
-    public void removeAutoDodge(Player player) {
-        autoDodgeActive.remove(player);
+
+    public PlayerAbilityState getPlayerAbilityState(Player player) {
+        return playerAbilityStates.computeIfAbsent(player, (k) -> new PlayerAbilityState(player,plugin));
     }
 
-    public void addAutoDodge(Player player) {
-        AtomicInteger remaining = new AtomicInteger(100);
-        autoDodgeActive.add(player);
-        BossBar bar = Bukkit.createBossBar("Dodge Ready", BarColor.YELLOW, BarStyle.SOLID);
-        bar.addPlayer(player);
-        Bukkit.getScheduler().runTaskTimer(plugin, task -> {
-            if (remaining.decrementAndGet() == 0 || !autoDodgeActive.contains(player)) {
-                autoDodgeActive.remove(player);
-                bar.removePlayer(player);
-                task.cancel();
-            }
-            bar.setProgress(remaining.get()/100.);
-            player.getWorld().spawnParticle(Particle.ASH, player.getLocation().add(0,1,0), 10, 0.5, 0.5, 0.5);
-        },0L, 1L);
-    }
+
 
     public void applySlowness(Player player) {
-        slowStack current =  slowedStacks.get(player);
-        if (current != null && Bukkit.getCurrentTick()- current.timeApplied() <= 60)
-            slowedStacks.put(player, new slowStack(current.slowLevel()+1, Bukkit.getCurrentTick()));
-        else
-            slowedStacks.put(player, new slowStack(1, Bukkit.getCurrentTick()));
 
+        getPlayerAbilityState(player).incrementSlowness();
 
         plugin.dataManager.updatePlayerSpeed(player);
 
@@ -65,53 +44,26 @@ public class AbilityManager {
     }
 
 
-    public double getAppliedSlowness(Player player) {
-        slowStack current =  slowedStacks.get(player);
-        if (current == null) return 0;
-        if (Bukkit.getCurrentTick() -current.timeApplied()> 60) {
-            slowedStacks.remove(player);
-            return 0;
+    public boolean activateUltimate(Player player) {
+
+
+        PlayerAbilityState playerAbilityState = getPlayerAbilityState(player);
+        if (plugin.dataManager.getPlayerSpeed(player) < plugin.configManager.ultimateLevelRequirement()) return false;
+        if (playerAbilityState.isUltimateCooldownActive()) {
+            if (playerAbilityState.canChainAttack()) {
+
+                Style.STORM.ultimateAbility(player,plugin);
+
+                return true;
+            }
+            return false;
         }
 
-        return 0.05*current.slowLevel();
+        if (!plugin.dataManager.getPlayerStyle(player).ultimateAbility(player, plugin)) return false;
+        plugin.sendMessage(player,"ULTIMATE ACTIVATED!");
+        getPlayerAbilityState(player).setUltimateCooldown();
+        return true;
     }
 
-    public int getSlownessLevel(Player player) {
-        slowStack current =  slowedStacks.get(player);
-        if (current != null && Bukkit.getCurrentTick()- current.timeApplied() <= 60)
-            return current.slowLevel();
-        return 0;
-    }
-
-    public void sprintStarted(Player player) {
-        //plugin.sendMessage(player, "Sprinting started");
-        lastSprinted.put(player, Bukkit.getCurrentTick());
-        BukkitTask task =  tasks.get(player);
-        if (task!=null)
-            task.cancel();
-        task= Bukkit.getScheduler().runTaskTimer(plugin, () -> {
-            // خليناها تعليق هنا بناءً على طلبك لمنع ظهور الجملة النصية وتداخلها
-            // player.sendActionBar(MiniMessage.miniMessage().deserialize("<aqua>+" + ((int)getSprintBonusDamage(player))+" charge"));
-        },0L,20L);
-        tasks.put(player,task);
-    }
-
-
-    public double getSprintBonusDamage(Player player) {
-        if (!lastSprinted.containsKey(player))
-            return 0;
-
-        return Math.min((Bukkit.getCurrentTick() - lastSprinted.get(player))/20.,5);
-    }
-
-
-    public void sprintEnded(Player player) {
-        lastSprinted.remove(player);
-        BukkitTask task =  tasks.remove(player);
-        if (task != null) task.cancel();
-
-    }
 
 }
-
-record slowStack (int slowLevel, int timeApplied ) {}

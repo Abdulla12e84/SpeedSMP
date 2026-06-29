@@ -1,5 +1,150 @@
 package me.Ic0nic.speedSMP;
 
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
+import org.bukkit.util.Vector;
+
 public enum Style {
-    STORM, PHANTOM, EMBER;
+    // cooldown is in ticks, 60 secs is 1200 ticks
+    STORM(400) {
+        @Override
+        public boolean ultimateAbility(Player player, SpeedSMP plugin) {
+
+            LivingEntity entity =  null;
+            double closestAngle = 30; // degrees
+
+            for (Entity current: player.getNearbyEntities(15, 15, 15)) {
+                if (!(current instanceof LivingEntity)) continue;
+
+                Vector toTarget = current.getLocation().toVector()
+                        .subtract(player.getLocation().toVector()).normalize();
+                Vector lookDir = player.getLocation().getDirection();
+
+                double angle = Math.toDegrees(Math.acos(toTarget.dot(lookDir)));
+                if (angle < closestAngle) {
+                    closestAngle = angle;
+                    entity = (LivingEntity)current;
+                }
+            }
+
+            if (entity == null) {
+                plugin.sendMessage(player, " missed hahaha");
+                return true;}
+
+
+            Location loc = player.getLocation();
+            loc.set(entity.getLocation().x(), entity.getLocation().y(), entity.getLocation().z());
+            player.teleport(loc);
+            player.getWorld().strikeLightningEffect(entity.getLocation());
+            entity.setHealth(Math.max(0,entity.getHealth() - (entity.getAttribute(Attribute.MAX_HEALTH).getValue()*0.25)));
+            plugin.getLogger().info("Ultimate Damage" +Math.max(0,entity.getAttribute(Attribute.MAX_HEALTH).getValue()*0.25));
+            entity.damage(0.1, player);
+
+            float yaw = (float)Math.toRadians(loc.getYaw() + (Math.random()*45)); // 0 for now, but originally 45
+
+
+            entity.setVelocity(entity.getVelocity().add(new Vector(-Math.sin(yaw),1,Math.cos(yaw))));
+            plugin.abilityManager.getPlayerAbilityState(player).setChainAttack(Bukkit.getCurrentTick());
+
+            return true;
+        }
+
+        @Override
+        public void applyPassive(Player player,EntityDamageByEntityEvent event, SpeedSMP plugin) {
+
+
+            if (event.getDamager() == player) {
+                if (event.getEntity() instanceof Player victim) {
+                    plugin.abilityManager.applySlowness(victim);
+                    plugin.sendMessage(player, "Slowness applied");
+                }
+
+            }
+        }
+    },
+    PHANTOM(400) {
+        @Override
+        public boolean ultimateAbility(Player player, SpeedSMP plugin) {
+            for (Player p : Bukkit.getOnlinePlayers()) {
+                p.hideEntity(plugin, player);
+            }
+            Bukkit.getScheduler().runTaskLater(plugin , () -> {
+                for (Player p : Bukkit.getOnlinePlayers()) {
+                    p.showPlayer(plugin, player);
+                }
+                player.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING,200,0));
+            },200L);
+            return true;
+        }
+
+        @Override
+        public void applyPassive(Player player,EntityDamageByEntityEvent event, SpeedSMP plugin) {
+            PlayerAbilityState playerAbilityState = plugin.abilityManager.getPlayerAbilityState(player);
+            if (event.getEntity() == player) {
+                // If phantom is one being hit
+
+                // Autododge (if possible)
+
+                if (playerAbilityState.hasAutoDodge()) {
+                    event.setCancelled(true);
+                    playerAbilityState.removeAutoDodge();
+                    return;
+                }
+                // Reset Hit Counter
+                playerAbilityState.removeHitCount();
+
+
+            } else if (event.getDamager() == player) {
+                // if phantom is the attacker
+                playerAbilityState.incrementHitCount();
+            }
+        }
+    },
+    EMBER(400) {
+        @Override
+        public boolean ultimateAbility(Player player, SpeedSMP plugin) {
+            plugin.abilityManager.getPlayerAbilityState(player).addDoubleSpeed();
+            return true;
+        }
+
+        @Override
+        public void applyPassive(Player player,EntityDamageByEntityEvent event, SpeedSMP plugin) {
+            PlayerAbilityState playerAbilityState = plugin.abilityManager.getPlayerAbilityState(player);
+            if (event.getEntity() == player) {
+                // If ember is one being hit
+
+                if (player.isSprinting())
+                    playerAbilityState.sprintStarted();
+
+            } else if (event.getDamager() == player) {
+                // if ember is the attacker
+                event.setDamage(event.getDamage() + playerAbilityState.getSprintBonusDamage());
+                playerAbilityState.sprintEnded();
+                //plugin.sendMessage(attacker,"applied damage");
+
+            }
+        }
+    };
+
+
+
+    Style(int cooldown) {
+        this.cooldown = cooldown;
+    }
+
+    public final int cooldown;
+
+    public abstract boolean ultimateAbility(Player player, SpeedSMP plugin);
+
+    public abstract void applyPassive(Player player, EntityDamageByEntityEvent event, SpeedSMP plugin); // When a player hit happens
 }
+
+
+

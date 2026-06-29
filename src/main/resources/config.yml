@@ -2,7 +2,7 @@ max-level: 5
 min-level: 0
 default-level: 1
 speed-per-level: 0.1 # 10% speed increment
-ability-level-requirment: 5
-passive-level-requirment: 3 # don't make passive level higher the ability level it will make action bar glitch
+ultimate-level-requirement: 5
+passive-level-requirement: 3 # don't make passive level higher the ability level it will make action bar glitch
 
 count-entities-hit: true; # if abilities can be used on non-player entities

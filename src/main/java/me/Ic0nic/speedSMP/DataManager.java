@@ -87,9 +87,10 @@ public class DataManager {
 
     public void updatePlayerSpeed(Player player) { // update their movement speed
         AttributeInstance speed = player.getAttribute(Attribute.MOVEMENT_SPEED);
+        PlayerAbilityState playerAbilityState = plugin.abilityManager.getPlayerAbilityState(player);
 
-        // Forumla : Base speed * (1 +(PercentPerLevel*Level)-SlownessApplied)
-        speed.setBaseValue(0.1* (1 + (plugin.configManager.speedPerLevel() * speedStats.get(player.getUniqueId()))-plugin.abilityManager.getAppliedSlowness(player)));
+        // Forumla : Base speed * (1 +(PercentPerLevel*Level(double the level if has double speed))-SlownessApplied)
+        speed.setBaseValue(0.1* (1 + (plugin.configManager.speedPerLevel() * (getPlayerSpeed(player) * (playerAbilityState.hasDoubleSpeedOn()?2:1)))-playerAbilityState.getAppliedSlowness()));
     }
 
 
@@ -98,7 +99,6 @@ public class DataManager {
             //player.sendMessage("i see, it's ur first time playing!");
             speedStats.put(player.getUniqueId(), plugin.configManager.defaultLevel()); // default
         } else {
-            // there is an iisue with loading
             speedStats.put(player.getUniqueId(), data.getInt(player.getUniqueId().toString()+".speed"));
         }
 

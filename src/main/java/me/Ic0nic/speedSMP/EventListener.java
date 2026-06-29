@@ -9,10 +9,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
-import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.event.player.PlayerJoinEvent;
-import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.event.player.PlayerToggleSprintEvent;
+import org.bukkit.event.player.*;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
@@ -87,21 +84,39 @@ public class EventListener implements Listener {
     }
 
     // make the hit counter
-    public HashMap<Player, HitCount> hits = new HashMap<>();
+    //public HashMap<Player, HitCount> hits = new HashMap<>();
 
     @EventHandler
     public void onPlayerHit(EntityDamageByEntityEvent event) {
         //if (event.getEntity() instanceof Player) return;
         //if (event.getDamager() instanceof Player) return;
-        if (!plugin.configManager.countEntitiesHit())
-            if (!(event.getEntity() instanceof Player && event.getDamager() instanceof Player)) return;
 
+        if (event.getEntity() instanceof Player player) {
+            if (plugin.dataManager.getPlayerSpeed(player) >= plugin.configManager.passiveLevelRequirement()) {
+                if (plugin.configManager.countEntitiesHit() || event.getDamager() instanceof Player)
+                    plugin.dataManager.getPlayerStyle(player).applyPassive(player, event, plugin);
+            }
+        }
+        if (event.getDamager() instanceof Player player) {
+            //plugin.getLogger().info("player attacks smth");
+            if (plugin.dataManager.getPlayerSpeed(player) >= plugin.configManager.passiveLevelRequirement()) {
+                //plugin.getLogger().info("enough level for passive");
+                if (plugin.configManager.countEntitiesHit() || event.getEntity() instanceof Player) {
+                    plugin.dataManager.getPlayerStyle(player).applyPassive(player, event, plugin);
+                }
+            }
+        }
+
+        /*if (!plugin.configManager.countEntitiesHit()) {
+            plugin.getLogger().info("count entities is off");
+            if (!(event.getEntity() instanceof Player && event.getDamager() instanceof Player)) return;
+        }
         // Player hits player logic
-        //Player /*victim = (Player) event.getEntity(),*/ attacker = (Player) event.getDamager();
+        //Player /*victim = (Player) event.getEntity(),*/ //attacker = (Player) event.getDamager();
 
 
         // Handle Victim logic
-        if (event.getEntity() instanceof Player victim) {
+        /*if (event.getEntity() instanceof Player victim) {
             if (plugin.dataManager.getPlayerSpeed(victim) >= plugin.configManager.passiveLevelRequirement()) {
                 if (plugin.dataManager.getPlayerStyle(victim) == Style.PHANTOM) {
                     // Autododge (if possible)
@@ -159,7 +174,7 @@ public class EventListener implements Listener {
                     //plugin.sendMessage(attacker,"applied damage");
                 }
             }
-        }
+        }*/
 
 
     }
@@ -167,13 +182,20 @@ public class EventListener implements Listener {
     @EventHandler
     public void onPlayerSprint(PlayerToggleSprintEvent event) {
         if (plugin.dataManager.getPlayerStyle(event.getPlayer()) != Style.EMBER|| plugin.dataManager.getPlayerSpeed(event.getPlayer()) < plugin.configManager.passiveLevelRequirement()) return;
+        PlayerAbilityState playerAbilityState = plugin.abilityManager.getPlayerAbilityState(event.getPlayer());
         if (event.isSprinting()) {
-            plugin.abilityManager.sprintStarted(event.getPlayer());
+            playerAbilityState.sprintStarted();
         } else
-            plugin.abilityManager.sprintEnded(event.getPlayer());
+            playerAbilityState.sprintEnded();
+    }
+
+    @EventHandler
+    public void onAbilityActivate(PlayerSwapHandItemsEvent event) {
+        Player player = event.getPlayer();
+        if (!player.isSneaking()) return;
+
+        if (plugin.abilityManager.activateUltimate(player))
+            event.setCancelled(true);
     }
 
 }
-
-
-record HitCount (int hitNum, int hitTime ) {}
