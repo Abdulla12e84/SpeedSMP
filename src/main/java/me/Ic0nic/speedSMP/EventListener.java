@@ -69,6 +69,8 @@ public class EventListener implements Listener {
             if (plugin.dataManager.getPlayerSpeed(player) >= plugin.configManager.maxLevel()) return;
 
             item.setAmount(item.getAmount() - 1);
+            player.playSound(player.getLocation(), org.bukkit.Sound.ENTITY_PLAYER_LEVELUP, 1.0f, 1.5f);
+            player.getWorld().spawnParticle(org.bukkit.Particle.HAPPY_VILLAGER, player.getLocation().add(0, 1, 0), 20, 0.5, 0.5, 0.5, 0.1);
             plugin.dataManager.setPlayerSpeed(player, plugin.dataManager.getPlayerSpeed(player) + 1);
             //plugin.sendMessage(player,"You have consumed a speed jar, your new level is " + plugin.dataManager.getPlayerSpeed(player));
             plugin.sendMessage(player, Messages.USE_SPEED_JAR, null);
