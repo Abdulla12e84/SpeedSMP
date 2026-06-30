@@ -20,3 +20,6 @@ permissions:
   speedsmp.reload:
     description: Allow reloading config file
     default: op
+  speedsmp.give:
+    description: Allow to give players custom items
+    default: op

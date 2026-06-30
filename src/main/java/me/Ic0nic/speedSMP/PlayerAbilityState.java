@@ -6,6 +6,8 @@ import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
 import org.bukkit.boss.BossBar;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.InventoryView;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
 
@@ -25,6 +27,7 @@ public class PlayerAbilityState {
     private final SpeedSMP plugin;
     private HitCount lastHit;
     private int lastChainedAttack = -1;
+    private Player lastSlowedPlayer;
 
     public PlayerAbilityState(Player player, SpeedSMP plugin) {
         this.player = player;
@@ -138,6 +141,8 @@ public class PlayerAbilityState {
         if (lastSprinted == null)
             return 0;
         double rate = 20;
+        if (getUltimateCooldown() <= 300)
+            rate = 17;
         rate *= 0.1/(plugin.configManager.speedPerLevel()*plugin.dataManager.getPlayerSpeed(player));
         double charge = (Bukkit.getCurrentTick() - lastSprinted.get())/rate;
         return Math.min(charge,getUltimateCooldown() <= 300 ? 10 : 5);
@@ -196,6 +201,19 @@ public class PlayerAbilityState {
 
     public void removeHitCount() {
         lastSprinted=null;
+    }
+
+    public int getLastSlowedPlayerEffect() {
+        if (lastSlowedPlayer == null) return 0;
+        int slownessLevel =  plugin.abilityManager.getPlayerAbilityState(lastSlowedPlayer).getSlownessLevel();
+        if (slownessLevel == 0) lastSlowedPlayer = null;
+        return slownessLevel;
+    }
+
+    public void updateLastSlowedPlayer(Player player) {
+        this.lastSlowedPlayer = player;
+
+
     }
 }
 

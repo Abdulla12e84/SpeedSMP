@@ -1,5 +1,6 @@
 package me.Ic0nic.speedSMP;
 
+import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
@@ -9,6 +10,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.*;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -42,7 +44,10 @@ public class EventListener implements Listener {
         Player victim = event.getEntity();
         Player killer = victim.getKiller();
 
-        if (killer != null && plugin.dataManager.getPlayerSpeed(victim) > plugin.configManager.minLevel() && plugin.dataManager.getPlayerSpeed(killer) < plugin.configManager.maxLevel()) {
+        if (plugin.dataManager.getPlayerSpeed(victim) <= plugin.configManager.minLevel()) return;
+
+
+        if (killer != null && plugin.dataManager.getPlayerSpeed(killer) < plugin.configManager.maxLevel()) {
             plugin.dataManager.setPlayerSpeed(killer, plugin.dataManager.getPlayerSpeed(killer)+1);
             //plugin.sendMessage(killer,"Your new speed level is " + plugin.dataManager.getPlayerSpeed(killer)+".speed");
             plugin.sendMessage(killer,Messages.KILL, null);
@@ -109,74 +114,6 @@ public class EventListener implements Listener {
             }
         }
 
-        /*if (!plugin.configManager.countEntitiesHit()) {
-            plugin.getLogger().info("count entities is off");
-            if (!(event.getEntity() instanceof Player && event.getDamager() instanceof Player)) return;
-        }
-        // Player hits player logic
-        //Player /*victim = (Player) event.getEntity(),*/ //attacker = (Player) event.getDamager();
-
-
-        // Handle Victim logic
-        /*if (event.getEntity() instanceof Player victim) {
-            if (plugin.dataManager.getPlayerSpeed(victim) >= plugin.configManager.passiveLevelRequirement()) {
-                if (plugin.dataManager.getPlayerStyle(victim) == Style.PHANTOM) {
-                    // Autododge (if possible)
-                    if (plugin.abilityManager.hasAutoDodge(victim)) {
-                        event.setCancelled(true);
-                        plugin.abilityManager.removeAutoDodge(victim);
-                        return;
-                    }
-                    // Reset Hit Counter
-                    hits.remove(victim);
-
-                } else if (plugin.dataManager.getPlayerStyle(victim) == Style.EMBER) {
-                    if (victim.isSprinting())
-                        plugin.abilityManager.sprintStarted(victim);
-                }
-            }
-        }
-
-        // Handle Attacker logic
-        if (event.getDamager() instanceof Player attacker) {
-            if (plugin.dataManager.getPlayerSpeed(attacker) >= plugin.configManager.passiveLevelRequirement()) {
-                if (plugin.dataManager.getPlayerStyle(attacker) == Style.PHANTOM) {
-                    if (!plugin.abilityManager.hasAutoDodge(attacker)) {
-                        HitCount lastRecord = hits.get(attacker);
-                        if (lastRecord == null) // if there are no records
-                            lastRecord = new HitCount(0, -1);
-
-                        if (Bukkit.getCurrentTick() - lastRecord.hitTime() >= 30) { // if last hit was too long ago
-                            hits.put(attacker, new HitCount(1, Bukkit.getCurrentTick()));
-                            plugin.sendMessage(attacker, "Difference " + (Bukkit.getCurrentTick() - lastRecord.hitTime()));
-                        } else { // if a valid hit
-                            if (lastRecord.hitNum() == 2) { // aka, about to be 3
-                                plugin.abilityManager.addAutoDodge(attacker);
-                                hits.remove(attacker);
-                                //plugin.sendMessage(attacker, "earned your autododge");
-                                plugin.sendMessage(attacker, "Difference " + (Bukkit.getCurrentTick() - lastRecord.hitTime()));
-                            } else {
-                                //plugin.sendMessage(attacker, "your combo counter is " + (lastRecord.hitNum()+1));
-                                hits.put(attacker, new HitCount(lastRecord.hitNum() + 1, Bukkit.getCurrentTick()));
-                                plugin.sendMessage(attacker, "Difference " + (Bukkit.getCurrentTick() - lastRecord.hitTime()));
-                            }
-
-
-                        }
-                    }
-                } else if (plugin.dataManager.getPlayerStyle(attacker) == Style.STORM) {
-                    if (event.getEntity() instanceof Player victim) {
-                        plugin.abilityManager.applySlowness(victim);
-                        plugin.sendMessage(attacker, "Slowness applied");
-                    }
-
-                } else if (plugin.dataManager.getPlayerStyle(attacker) == Style.EMBER) {
-                    event.setDamage(event.getDamage() + plugin.abilityManager.getSprintBonusDamage(attacker));
-                    plugin.abilityManager.sprintEnded(attacker);
-                    //plugin.sendMessage(attacker,"applied damage");
-                }
-            }
-        }*/
 
 
     }
@@ -197,6 +134,12 @@ public class EventListener implements Listener {
         if (!player.isSneaking()) return;
 
         if (plugin.abilityManager.activateUltimate(player))
+            event.setCancelled(true);
+    }
+
+    @EventHandler
+    public void onInventoryClick(InventoryClickEvent event) {
+        if (event.getView().title().equals(Component.text("Recipe Speed Jar")) || event.getView().title().equals(Component.text("Recipe Style Reroll")))
             event.setCancelled(true);
     }
 

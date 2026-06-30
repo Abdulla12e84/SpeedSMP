@@ -31,12 +31,10 @@ public final class SpeedSMP extends JavaPlugin {
     public MessagesManager messagesManager = new MessagesManager(this);
 
     public SpeedComExecuter executor;
+    public ActionBarListener actionBarListener;
     public final NamespacedKey speedPointKey = new NamespacedKey(this, "speedPoint");
     public final NamespacedKey styleRerollKey = new NamespacedKey(this, "styleReroll");
 
-    // تعريف ملف الأكشن بار الجديد ومتغيراته
-    private File actionBarFile;
-    private FileConfiguration actionBarConfig;
 
     @Override
     public void onEnable() {
@@ -46,26 +44,16 @@ public final class SpeedSMP extends JavaPlugin {
         messagesManager.start();
 
 
-        // إنشاء وحفظ ملف actionbar.yml الجديد تلقائياً
-        createActionBarConfig();
 
-        getServer().getPluginManager().registerEvents(new ActionBarListener(this), this);
+        actionBarListener = new ActionBarListener(this);
+        getServer().getPluginManager().registerEvents(actionBarListener, this);
+        actionBarListener.start();
+
         getServer().getPluginManager().registerEvents(new EventListener(this), this);
         executor = new SpeedComExecuter(this);
 
-        ShapedRecipe recipe = new ShapedRecipe(speedPointKey, createSpeedJar());
-        recipe.shape("BAB","ACA","BAB");
-        recipe.setIngredient('A', Material.GOLD_BLOCK);
-        recipe.setIngredient('B', Material.DIAMOND_BLOCK);
-        recipe.setIngredient('C', Material.NETHERITE_INGOT);
-        Bukkit.addRecipe(recipe);
 
-        ShapedRecipe styleRerollRecipe = new ShapedRecipe(styleRerollKey, createStyleRerollJar());
-        styleRerollRecipe.shape("AAA","ABA","CCC");
-        styleRerollRecipe.setIngredient('A', Material.TINTED_GLASS);
-        styleRerollRecipe.setIngredient('B', Material.BEACON);
-        styleRerollRecipe.setIngredient('C', Material.DIAMOND_BLOCK);
-        Bukkit.addRecipe(styleRerollRecipe);
+
     }
 
     @Override
@@ -74,46 +62,6 @@ public final class SpeedSMP extends JavaPlugin {
         dataManager.end();
     }
 
-    // ====================================================================
-    // 🛠️ نظام إدارة ملف actionbar.yml المخصص
-    // ====================================================================
-
-    // دالة لإنشاء ملف الأكشن بار بنسخه من الـ resources إذا لم يكن موجوداً
-    private void createActionBarConfig() {
-        actionBarFile = new File(getDataFolder(), "actionbar.yml");
-
-        if (!actionBarFile.exists()) {
-            actionBarFile.getParentFile().mkdirs();
-            // سيقوم بنسخ الملف المجهز مسبقاً داخل مجلد resources في مشروعك
-            saveResource("actionbar.yml", false);
-        }
-
-        actionBarConfig = YamlConfiguration.loadConfiguration(actionBarFile);
-    }
-
-    // دالة جلب بيانات ملف الـ actionbar.yml للاستخدام في الأكشن بار أو الكوماندات
-    public FileConfiguration getActionBarConfig() {
-        return this.actionBarConfig;
-    }
-
-    // دالة لحفظ الملف في حال عدلت على إعداداته من داخل اللعبة
-    public void saveActionBarConfig() {
-        try {
-            getActionBarConfig().save(actionBarFile);
-        } catch (IOException e) {
-            getLogger().severe("Could not save actionbar.yml!");
-        }
-    }
-
-    // دالة لعمل ريلود للملف عند كتابة أمر الـ reload
-    public void reloadActionBarConfig() {
-        if (actionBarFile == null) {
-            actionBarFile = new File(getDataFolder(), "actionbar.yml");
-        }
-        actionBarConfig = YamlConfiguration.loadConfiguration(actionBarFile);
-    }
-
-    // ====================================================================
 
     public ItemStack createSpeedJar() { // Method to create custom item
         ItemStack item = new ItemStack(Material.NETHER_STAR);

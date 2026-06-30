@@ -18,7 +18,10 @@ public enum Style {
         public boolean ultimateAbility(Player player, SpeedSMP plugin) {
 
             LivingEntity entity =  null;
+            boolean isChained = plugin.abilityManager.getPlayerAbilityState(player).getUltimateCooldown() <= 30;
             double closestAngle = 30; // degrees
+            if (isChained)
+                closestAngle = 15;
 
             for (Entity current: player.getNearbyEntities(15, 15, 15)) {
                 if (!(current instanceof LivingEntity)) continue;
@@ -28,22 +31,27 @@ public enum Style {
                 Vector lookDir = player.getLocation().getDirection();
 
                 double angle = Math.toDegrees(Math.acos(toTarget.dot(lookDir)));
-                if (angle < closestAngle) {
+                if (angle < closestAngle && player.hasLineOfSight(current)) {
                     closestAngle = angle;
                     entity = (LivingEntity)current;
                 }
-            }
+            } player.getTargetEntity(10);
+
 
             if (entity == null) {
                 plugin.sendMessage(player, " missed hahaha");
                 return true;}
 
-
+            plugin.sendMessage(player, "The Difference in angle is " + closestAngle);
             Location loc = player.getLocation();
             loc.set(entity.getLocation().x(), entity.getLocation().y(), entity.getLocation().z());
             player.teleport(loc);
             player.getWorld().strikeLightningEffect(entity.getLocation());
-            entity.setHealth(Math.max(0,entity.getHealth() - (entity.getAttribute(Attribute.MAX_HEALTH).getValue()*0.25)));
+            if (isChained)
+                entity.setHealth(Math.max(0,entity.getHealth() - (entity.getAttribute(Attribute.MAX_HEALTH).getValue()*0.25)));
+            else
+                entity.setHealth(Math.max(0,entity.getHealth() - (entity.getAttribute(Attribute.MAX_HEALTH).getValue()*0.25)));
+
             plugin.getLogger().info("Ultimate Damage" +Math.max(0,entity.getAttribute(Attribute.MAX_HEALTH).getValue()*0.25));
             entity.damage(0.1, player);
 
@@ -63,6 +71,7 @@ public enum Style {
             if (event.getDamager() == player) {
                 if (event.getEntity() instanceof Player victim) {
                     plugin.abilityManager.applySlowness(victim);
+                    plugin.abilityManager.getPlayerAbilityState(player).updateLastSlowedPlayer(victim);
                     plugin.sendMessage(player, "Slowness applied");
                 }
 
@@ -104,6 +113,9 @@ public enum Style {
             } else if (event.getDamager() == player) {
                 // if phantom is the attacker
                 playerAbilityState.incrementHitCount();
+                if (playerAbilityState.getUltimateCooldown() <= 200) {
+                    event.setDamage(event.getDamage() * 0.5);
+                }
             }
         }
     },
