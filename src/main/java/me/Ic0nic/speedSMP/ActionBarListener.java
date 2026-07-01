@@ -235,7 +235,7 @@ public class ActionBarListener implements Listener {
                         String chargedCooldownIcon = stormStyleData.CHARGED_COOLDOWN;
 
                         int slownessLevel = playerAbilityState.getLastSlowedPlayerEffect();
-                        String slownessDisplay = slownessLevel >0 ? trueSlownessIcon : falseSlownessIcon;
+                        String slownessDisplay = slownessLevel >0 ? slownessLevel+"" : falseSlownessIcon;
 
                         String cooldownIcon = hasCooldown ? getStyleCooldownSymbol(player, plugin, "styles.storm", shouldUpdateCooldown)
                                 : (hasRequiredLevelForAbility ? chargedCooldownIcon : inactiveCooldownIcon);

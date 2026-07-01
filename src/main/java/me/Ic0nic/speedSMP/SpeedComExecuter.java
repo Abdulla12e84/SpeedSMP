@@ -1,6 +1,7 @@
 package me.Ic0nic.speedSMP;
 
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -232,7 +233,7 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
 
             case "info":
                 if (sender instanceof Player player) {
-                    Inventory inventory = Bukkit.createInventory(null, 54, Component.text("\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE000\n"));
+                    Inventory inventory = Bukkit.createInventory(null, 54, Component.text("\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE000").color(NamedTextColor.WHITE));
                     player.openInventory(inventory);
                 } else {
                     sender.sendMessage("§cPack it up, you're not a player");
@@ -255,7 +256,7 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                 }
                 break;
 
-            case "activateUltimate":
+            case "activateultimate":
                 if (sender instanceof Player player) {
                     if (!plugin.abilityManager.activateUltimate(player))
                         sender.sendMessage("The ultimate is in cooldown, or you don't have enough level");
@@ -264,6 +265,7 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                     sender.sendMessage("only a player can run this command");
                     return false;
                 }
+                break;
 
             default:
                 sendUsage(sender);
