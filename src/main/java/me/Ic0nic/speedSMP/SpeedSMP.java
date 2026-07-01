@@ -27,8 +27,10 @@ import java.util.List;
 public final class SpeedSMP extends JavaPlugin {
     public DataManager dataManager = new DataManager(this);
     public ConfigManager configManager = new ConfigManager(this);
+    public SoundsManager soundsManager = new SoundsManager(this);
     public AbilityManager abilityManager = new AbilityManager(this);
     public MessagesManager messagesManager = new MessagesManager(this);
+
 
     public SpeedComExecuter executor;
     public ActionBarListener actionBarListener;
@@ -42,6 +44,7 @@ public final class SpeedSMP extends JavaPlugin {
         configManager.start();
         dataManager.start();
         messagesManager.start();
+        soundsManager.start();
 
 
 
@@ -97,5 +100,10 @@ public final class SpeedSMP extends JavaPlugin {
 
     public void sendMessage(Player sender , Messages messageType, @Nullable Player target) {
         sender.sendMessage(MiniMessage.miniMessage().deserialize("<aqua>"+messagesManager.getMessage(messageType,sender,target)));
+    }
+
+    public void playSound(Player sender , Sounds messageType, float volume, float pitch) {
+
+        sender.playSound(sender.getLocation(),soundsManager.getSound(messageType),volume,pitch);
     }
 }
