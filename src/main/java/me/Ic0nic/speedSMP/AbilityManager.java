@@ -60,7 +60,8 @@ public class AbilityManager {
         }
 
         if (!plugin.dataManager.getPlayerStyle(player).ultimateAbility(player, plugin)) return false;
-        plugin.sendMessage(player,"ULTIMATE ACTIVATED!");
+        //plugin.sendMessage(player,"ULTIMATE ACTIVATED!");
+        plugin.sendMessage(player,Messages.ULTIMATE_ACTIVATED, null);
         getPlayerAbilityState(player).setUltimateCooldown();
         return true;
     }

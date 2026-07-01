@@ -39,3 +39,11 @@ messages:
   STARTER_STYLE: "Your starter style is {style}"
 
   MAX_SPEED_REACHED: "§cYou have already reached the maximum speed level!"
+
+  ERROR_MESSAGE: "&c◆ Error &8» &f%message%"
+
+  SUCCESS_MESSAGE: "&a◆ Success &8» &f%message%"
+
+  ULTIMATE_ACTIVATED: "ULTIMATE ACTIVATED!"
+
+  MISSED_ULTIMATE: "Missed"

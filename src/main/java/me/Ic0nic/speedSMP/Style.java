@@ -39,7 +39,7 @@ public enum Style {
 
 
             if (entity == null) {
-                plugin.sendMessage(player, " missed hahaha");
+                plugin.sendMessage(player,Messages.ULTIMATE_ACTIVATED, null);
                 return true;}
 
             plugin.sendMessage(player, "The Difference in angle is " + closestAngle);
