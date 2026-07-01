@@ -13,15 +13,15 @@ import org.bukkit.util.Vector;
 
 public enum Style {
     // cooldown is in ticks, 60 secs is 1200 ticks
-    STORM(400) {
+    STORM(1200) {
         @Override
         public boolean ultimateAbility(Player player, SpeedSMP plugin) {
 
             LivingEntity entity =  null;
             boolean isChained = plugin.abilityManager.getPlayerAbilityState(player).getUltimateCooldown() <= 30;
-            double closestAngle = 30; // degrees
+            double closestAngle = plugin.configManager.stormUltimateAngleTolerance(); // degrees
             if (isChained)
-                closestAngle = 15;
+                closestAngle = plugin.configManager.stormUltimateChainedAngleTolerance();
 
             for (Entity current: player.getNearbyEntities(15, 15, 15)) {
                 if (!(current instanceof LivingEntity)) continue;
@@ -48,14 +48,14 @@ public enum Style {
             player.teleport(loc);
             player.getWorld().strikeLightningEffect(entity.getLocation());
             if (isChained)
-                entity.setHealth(Math.max(0,entity.getHealth() - (entity.getAttribute(Attribute.MAX_HEALTH).getValue()*0.25)));
+                entity.setHealth(Math.max(0,entity.getHealth() - (entity.getAttribute(Attribute.MAX_HEALTH).getValue()*0.15)));
             else
                 entity.setHealth(Math.max(0,entity.getHealth() - (entity.getAttribute(Attribute.MAX_HEALTH).getValue()*0.25)));
 
             plugin.getLogger().info("Ultimate Damage" +Math.max(0,entity.getAttribute(Attribute.MAX_HEALTH).getValue()*0.25));
             entity.damage(0.1, player);
 
-            float yaw = (float)Math.toRadians(loc.getYaw() + (Math.random()*45)); // 0 for now, but originally 45
+            float yaw = (float)Math.toRadians(loc.getYaw() + (Math.random()*180-90)); // 0 for now, but originally 45
 
 
             entity.setVelocity(entity.getVelocity().add(new Vector(-Math.sin(yaw),1,Math.cos(yaw))));
@@ -78,7 +78,7 @@ public enum Style {
             }
         }
     },
-    PHANTOM(400) {
+    PHANTOM(1200) {
         @Override
         public boolean ultimateAbility(Player player, SpeedSMP plugin) {
             for (Player p : Bukkit.getOnlinePlayers()) {
@@ -119,7 +119,7 @@ public enum Style {
             }
         }
     },
-    EMBER(400) {
+    EMBER(1200) {
         @Override
         public boolean ultimateAbility(Player player, SpeedSMP plugin) {
             plugin.abilityManager.getPlayerAbilityState(player).addDoubleSpeed();

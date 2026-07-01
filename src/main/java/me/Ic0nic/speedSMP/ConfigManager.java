@@ -15,6 +15,7 @@ public class ConfigManager {
     private FileConfiguration config;
 
     private int MAX_LEVEL=5, MIN_LEVEL=1, DEFAULT_LEVEL=1, PASSIVE_LEVEL_REQUIREMENT=3,ULTIMATE_LEVEL_REQUIREMENT=5;
+    private int STORM_ULTIMATE_ANGLE_TOLERANCE=30, STORM_ULTIMATE_CHAINED_ANGLE_TOLERANCE = 15;
     private double SPEED_PER_LEVEL=0.1;
     private boolean COUNT_ENTITIES_HIT=true;
     private Inventory recipeSpeedJarInv, recipeStyleRerollInv;
@@ -64,6 +65,8 @@ public class ConfigManager {
         PASSIVE_LEVEL_REQUIREMENT = config.getInt("passive-level-requirement",3);
         COUNT_ENTITIES_HIT = config.getBoolean("count-entities-hit",true);
         ULTIMATE_LEVEL_REQUIREMENT = config.getInt("ultimate-level-requirement",5);
+        STORM_ULTIMATE_ANGLE_TOLERANCE = config.getInt("storm-ultimate-angle-tolerance",30);
+        STORM_ULTIMATE_CHAINED_ANGLE_TOLERANCE = config.getInt("storm-ultimate-chained-angle-tolerance",15);
 
         Bukkit.removeRecipe(plugin.speedPointKey);
         Bukkit.removeRecipe(plugin.styleRerollKey);
@@ -146,6 +149,9 @@ public class ConfigManager {
 
     public Inventory getRecipeSpeedJarInv() {return  recipeSpeedJarInv;}
     public Inventory getRecipeStyleRerollInv() {return recipeStyleRerollInv;}
+
+    public int stormUltimateAngleTolerance() {return  STORM_ULTIMATE_ANGLE_TOLERANCE;}
+    public int stormUltimateChainedAngleTolerance() {return STORM_ULTIMATE_CHAINED_ANGLE_TOLERANCE;}
 
     public void end() {
 

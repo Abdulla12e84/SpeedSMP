@@ -172,7 +172,8 @@ public class PlayerAbilityState {
     public boolean canChainAttack() {
         if (lastChainedAttack != ultimateCooldown.get()) return false;
         lastChainedAttack = -1;
-        return plugin.dataManager.getPlayerStyle(player) == Style.STORM && getUltimateCooldown() <= 30;
+        int ultimateCooldownWindow = getUltimateCooldown();
+        return plugin.dataManager.getPlayerStyle(player) == Style.STORM && ultimateCooldownWindow <= 30 && ultimateCooldownWindow > 5;
     }
     public void setChainAttack(int tick) {
         lastChainedAttack = tick;
