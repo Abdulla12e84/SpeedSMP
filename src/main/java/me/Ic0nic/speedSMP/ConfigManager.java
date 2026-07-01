@@ -94,7 +94,7 @@ public class ConfigManager {
 
             current = 'A';
             for (int i = 0; i < 3; i++) {
-                materials = config.getStringList("recipes.speed-jar."+rowNames[i]);
+                materials = config.getStringList("recipes.style-reroll."+rowNames[i]);
                 for (int j = 0; j < 3; j++) {
                     recipe.setIngredient(current,Material.getMaterial(materials.get(j)));
                     recipeStyleRerollInv.setItem(2+j+(i*9),new ItemStack(Material.getMaterial(materials.get(j))));

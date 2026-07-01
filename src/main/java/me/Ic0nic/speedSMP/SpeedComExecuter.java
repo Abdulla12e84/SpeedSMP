@@ -241,9 +241,9 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
 
             case "recipe":
                 if (sender instanceof Player player) {
-                    if (args[0].equalsIgnoreCase("speed_jar")) {
+                    if (args[1].equalsIgnoreCase("speed_jar")) {
                         player.openInventory(plugin.configManager.getRecipeSpeedJarInv());
-                    } else if (args[0].equalsIgnoreCase("style_reroll")) {
+                    } else if (args[1].equalsIgnoreCase("style_reroll")) {
                         player.openInventory(plugin.configManager.getRecipeStyleRerollInv());
                     } else {
                         sender.sendMessage("§cNot valid");

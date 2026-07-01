@@ -146,7 +146,7 @@ public class ActionBarListener implements Listener {
                             selectedFormat = phantomStyleData.INACTIVE_PASSIVE_FORMAT;
                         } else if (!hasRequiredLevelForAbility) {
                             // ينتقل هنا فقط إذا كان ليفل اللاعب أقل من المطلوب للقدرة
-                            selectedFormat = phantomStyleData.INACTIVE_PASSIVE_FORMAT;
+                            selectedFormat = phantomStyleData.INACTIVE_ABILITY_FORMAT;
                         } else {
                             // يستعمل الفورمات العادي حتى لو كان الكول داون يشتغل (الديباج شغال)
                             selectedFormat = phantomStyleData.FORMAT;
@@ -184,7 +184,7 @@ public class ActionBarListener implements Listener {
                             selectedFormat = emberStyleData.INACTIVE_PASSIVE_FORMAT;
                         } else if (!hasRequiredLevelForAbility) {
                             // ينتقل هنا فقط إذا كان ليفل اللاعب أقل من المطلوب للقدرة
-                            selectedFormat = emberStyleData.INACTIVE_PASSIVE_FORMAT;
+                            selectedFormat = emberStyleData.INACTIVE_ABILITY_FORMAT;
                         } else {
                             // يستعمل الفورمات العادي حتى لو كان الكول داون يشتغل (الديباج شغال)
                             selectedFormat = emberStyleData.FORMAT;
@@ -220,7 +220,7 @@ public class ActionBarListener implements Listener {
                             selectedFormat = stormStyleData.INACTIVE_PASSIVE_FORMAT;
                         } else if (!hasRequiredLevelForAbility) {
                             // ينتقل هنا فقط إذا كان ليفل اللاعب أقل من المطلوب للقدرة
-                            selectedFormat = stormStyleData.INACTIVE_PASSIVE_FORMAT;
+                            selectedFormat = stormStyleData.INACTIVE_ABILITY_FORMAT;
                         } else {
                             // يستعمل الفورمات العادي حتى لو كان الكول داون يشتغل (الديباج شغال)
                             selectedFormat = stormStyleData.FORMAT;
@@ -241,6 +241,7 @@ public class ActionBarListener implements Listener {
                                 : (hasRequiredLevelForAbility ? chargedCooldownIcon : inactiveCooldownIcon);
                         String abilityIcon = isAbilityReady ? activeAbilityIcon : inactiveAbilityIcon;
 
+
                         String finalBarText = selectedFormat
                                 .replace("%speed%", romanSpeed)
                                 .replace("%slowness%", slownessDisplay)
@@ -252,7 +253,7 @@ public class ActionBarListener implements Listener {
                     }
                 }
             }
-        }.runTaskTimer(plugin, 0L, 1L);
+        }.runTaskTimer(plugin, 0L, 2L);
     }
 
     private String getStyleCooldownSymbol(Player player, SpeedSMP plugin, String stylePath, boolean updatePercentage) {
@@ -307,11 +308,12 @@ class StyleData {
 
     public void load() {
         String prefix = "styles."+style.toString().toLowerCase();
-        PASSIVE_ICON = actionBarListener.actionBarConfig.getString(prefix + ".passive_icon", actionBarListener.defaultActionBarConfig.getString(prefix + ".passive_icon"));
-        ACTIVE_ABILITY = actionBarListener.actionBarConfig.getString(prefix + ".active_ability", actionBarListener.defaultActionBarConfig.getString(prefix + ".active_ability"));
-        INACTIVE_ABILITY = actionBarListener.actionBarConfig.getString(prefix + ".inactive_ability", actionBarListener.defaultActionBarConfig.getString(prefix + ".inactive_ability"));
-        INACTIVE_COOLDOWN = actionBarListener.actionBarConfig.getString(prefix + ".inactive_cooldown", actionBarListener.defaultActionBarConfig.getString(prefix + ".inactive_cooldown"));
-        CHARGED_COOLDOWN = actionBarListener.actionBarConfig.getString(prefix + ".charged_cooldown", actionBarListener.defaultActionBarConfig.getString(prefix + ".charged_cooldown"));
+        PASSIVE_ICON = actionBarListener.actionBarConfig.getString(prefix + ".icons.passive_icon", actionBarListener.defaultActionBarConfig.getString(prefix + ".passive_icon"));
+
+        ACTIVE_ABILITY = actionBarListener.actionBarConfig.getString(prefix + ".icons.active_ability", actionBarListener.defaultActionBarConfig.getString(prefix + ".icons.active_ability"));
+        INACTIVE_ABILITY = actionBarListener.actionBarConfig.getString(prefix + ".icons.inactive_ability", actionBarListener.defaultActionBarConfig.getString(prefix + ".icons.inactive_ability"));
+        INACTIVE_COOLDOWN = actionBarListener.actionBarConfig.getString(prefix + ".icons.inactive_cooldown", actionBarListener.defaultActionBarConfig.getString(prefix + ".icons.inactive_cooldown"));
+        CHARGED_COOLDOWN = actionBarListener.actionBarConfig.getString(prefix + ".icons.charged_cooldown", actionBarListener.defaultActionBarConfig.getString(prefix + ".icons.charged_cooldown"));
         FORMAT = actionBarListener.actionBarConfig.getString(prefix + ".format", actionBarListener.defaultActionBarConfig.getString(prefix + ".format"));
         INACTIVE_PASSIVE_FORMAT = actionBarListener.actionBarConfig.getString(prefix + ".inactive-passive-format",actionBarListener.defaultActionBarConfig.getString(prefix + ".inactive-passive-format"));
         INACTIVE_ABILITY_FORMAT = actionBarListener.actionBarConfig.getString(prefix + ".inactive-ability-format",actionBarListener.defaultActionBarConfig.getString(prefix + ".inactive-ability-format"));

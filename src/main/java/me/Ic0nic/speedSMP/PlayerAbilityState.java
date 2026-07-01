@@ -61,7 +61,7 @@ public class PlayerAbilityState {
     }
 
     public void incrementHitCount() {
-        if (!hasAutoDodge()) {
+        if (!hasAutoDodge() && getUltimateCooldown() > 200) {
             if (lastHit == null) // if there are no records
                 lastHit = new HitCount(0, -1);
 
