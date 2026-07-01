@@ -7,52 +7,79 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 
-import javax.annotation.Nullable;
 import java.io.File;
 import java.io.InputStreamReader;
-import java.util.HashMap;
+import java.util.EnumMap;
+import java.util.Map;
 
 public class SoundsManager {
     private final SpeedSMP plugin;
     private FileConfiguration soundsConfig;
     private File soundsFile;
-    private HashMap<Messages, String> soundsMap =  new HashMap<>();
-    private YamlConfiguration defaultSoundsConfig ;
+    private final Map<Sounds, BukkitSoundWrapper> soundsMap = new EnumMap<>(Sounds.class);
 
-    public SoundsManager(SpeedSMP plugin) {
-        this.plugin = plugin;
-    }
+    public SoundsManager(SpeedSMP plugin) { this.plugin = plugin; }
+
+    public void start() { loadFile(); loadSounds(); }
+
+    public void reload() { soundsConfig = YamlConfiguration.loadConfiguration(soundsFile); loadSounds(); }
 
     private void loadFile() {
-        plugin.saveResource("sounds.yml", false);
         soundsFile = new File(plugin.getDataFolder(), "sounds.yml");
+        if (!soundsFile.exists()) plugin.saveResource("sounds.yml", false);
         soundsConfig = YamlConfiguration.loadConfiguration(soundsFile);
-        defaultSoundsConfig = YamlConfiguration.loadConfiguration(new InputStreamReader(plugin.getResource("sounds.yml")));
     }
 
     private void loadSounds() {
         soundsMap.clear();
-        for (Messages sounds : Messages.values()) {
-            soundsMap.put(sounds, soundsConfig.getString("sounds." + sounds.name(), defaultSoundsConfig.getString("sounds." + sounds.name())));
+        YamlConfiguration defaultSoundsConfig = null;
+        var resourceStream = plugin.getResource("sounds.yml");
+        if (resourceStream != null) defaultSoundsConfig = YamlConfiguration.loadConfiguration(new InputStreamReader(resourceStream));
+
+        for (Sounds soundEnum : Sounds.values()) {
+            String path = "sounds." + soundEnum.name();
+            String idString = soundsConfig.getString(path + ".id", defaultSoundsConfig != null ? defaultSoundsConfig.getString(path + ".id", "ENTITY_WARDEN_SONIC_BOOM") : "ENTITY_WARDEN_SONIC_BOOM");
+            double volume = soundsConfig.getDouble(path + ".volume", defaultSoundsConfig != null ? defaultSoundsConfig.getDouble(path + ".volume", 1.0) : 1.0);
+            double pitch = soundsConfig.getDouble(path + ".pitch", defaultSoundsConfig != null ? defaultSoundsConfig.getDouble(path + ".pitch", 1.2) : 1.2);
+
+            Sound bukkitSound = getSoundFromId(idString);
+            if (bukkitSound == null) {
+                plugin.getLogger().warning("Invalid sound ID: '" + idString + "'. Defaulting to Warden sound.");
+                bukkitSound = Sound.ENTITY_WARDEN_SONIC_BOOM;
+            }
+            soundsMap.put(soundEnum, new BukkitSoundWrapper(bukkitSound, (float) volume, (float) pitch));
         }
     }
 
-    public void start() {
-        loadFile();
-        loadSounds();
+    @SuppressWarnings("deprecation")
+    private Sound getSoundFromId(String id) {
+        try {
+            if (id.contains(":")) {
+                NamespacedKey key = NamespacedKey.fromString(id.toLowerCase());
+                if (key != null) {
+                    Sound sound = Registry.SOUNDS.get(key);
+                    if (sound != null) return sound;
+                }
+            }
+            return Sound.valueOf(id.toUpperCase().replace(".", "_"));
+        } catch (Exception e) { return null; }
     }
 
-    public Sound getSound(Sounds soundType) {
+    public BukkitSoundWrapper getSoundWrapper(Sounds soundType) { return soundsMap.get(soundType); }
 
-        return Registry.SOUNDS.get(NamespacedKey.minecraft(soundsMap.get(soundType).toString().toLowerCase()));
+    public void playSound(Player player, Sounds soundType) {
+        if (player == null || !player.isOnline()) return;
+        BukkitSoundWrapper wrapper = soundsMap.get(soundType);
+        if (wrapper != null) player.playSound(player.getLocation(), wrapper.getSound(), wrapper.getVolume(), wrapper.getPitch());
     }
 
-    public void reload() {
-        soundsConfig = YamlConfiguration.loadConfiguration(soundsFile);
-        loadSounds();
+    public static class BukkitSoundWrapper {
+        private final Sound sound;
+        private final float volume;
+        private final float pitch;
+        public BukkitSoundWrapper(Sound sound, float volume, float pitch) { this.sound = sound; this.volume = volume; this.pitch = pitch; }
+        public Sound getSound() { return sound; }
+        public float getVolume() { return volume; }
+        public float getPitch() { return pitch; }
     }
-}
-
-enum Sounds {
-    VIEW, VIEW_OTHER, SET_SPEED, SET_STYLE, WITHDRAW, KILL, DIE, USE_SPEED_JAR, STARTER_STYLE, MAX_SPEED_REACHED, ERROR_MESSAGE, SUCCESS_MESSAGE, ULTIMATE_ACTIVATED, MISSED_ULTIMATE;
 }

@@ -27,13 +27,9 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
         }
     }
 
-    /**
-     * دالة مساعدة مخصصة لإرسال رسائل الأخطاء الموحدة مع معالجة آمنة للألوان والرموز
-     */
     private void sendErrorMessage(CommandSender sender, String errorDetail) {
-        String errorFormat = "<red>Error  : <gray>%message%"; // القيمة الافتراضية في حال عدم القراءة
+        String errorFormat = "<red>Error  : <gray>%message%";
 
-        // جلب الرسالة المنسقة من ملف المانجر الخاص بالبلوقن لمنع تكرار قراءة الملفات بشكل يدوي
         if (plugin.messagesManager != null) {
             String fromConfig = plugin.messagesManager.getMessage(Messages.ERROR_MESSAGE, sender instanceof Player ? (Player) sender : null, null);
             if (fromConfig != null && !fromConfig.isEmpty()) {
@@ -41,12 +37,12 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
             }
         }
 
-        // استبدال رمز الرسالة بالخطأ الفعلي
         String finalMessage = errorFormat.contains("%message%") ? errorFormat.replace("%message%", errorDetail) : errorFormat + " " + errorDetail;
 
         if (sender instanceof Player player) {
             String legacyConverted = org.bukkit.ChatColor.translateAlternateColorCodes('&', finalMessage);
-            player.playSound(player.getLocation(), org.bukkit.Sound.ENTITY_VILLAGER_NO, 1.0F, 2.0F);
+
+            plugin.playSound(player, Sounds.ERROR);
 
             if (legacyConverted.contains("§")) {
                 player.sendMessage(LegacyComponentSerializer.legacySection().deserialize(legacyConverted));
@@ -60,13 +56,9 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
         }
     }
 
-    /**
-     * دالة مساعدة مخصصة لإرسال رسائل النجاح الموحدة مع معالجة آمنة للألوان والرموز
-     */
     private void sendSuccessMessage(CommandSender sender, String successDetail) {
-        String successFormat = "<green>Success : <gray>%message%"; // القيمة الافتراضية
+        String successFormat = "<green>Success : <gray>%message%";
 
-        // جلب الرسالة المنسقة من ملف المانجر
         if (plugin.messagesManager != null) {
             String fromConfig = plugin.messagesManager.getMessage(Messages.SUCCESS_MESSAGE, sender instanceof Player ? (Player) sender : null, null);
             if (fromConfig != null && !fromConfig.isEmpty()) {
@@ -74,12 +66,10 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
             }
         }
 
-        // استبدال رمز الرسالة بنص النجاح الفعلي
         String finalMessage = successFormat.contains("%message%") ? successFormat.replace("%message%", successDetail) : successFormat + " " + successDetail;
 
         if (sender instanceof Player player) {
-            // 🔊 تشغيل صوت تجميع الـ XP المميز هنا بحدة 1.2F لإضافة حماس
-            player.playSound(player.getLocation(), org.bukkit.Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0F, 1.2F);
+            plugin.playSound(player, Sounds.SUCCESS);
 
             String legacyConverted = org.bukkit.ChatColor.translateAlternateColorCodes('&', finalMessage);
 
@@ -95,9 +85,6 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
         }
     }
 
-    /**
-     * دالة آمنة لاستدعاء plugin.sendMessage تمنع حدوث كراش الكونسول أو القيم الفارغة
-     */
     private void safeSendMessage(CommandSender sender, Messages messageKey, Player target) {
         if (sender instanceof Player player) {
             try {
@@ -147,6 +134,12 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
             case "setspeed":
                 if (args.length == 3) {
                     if (sender.hasPermission("speedSMP.set")) {
+                        // 1. التأكد أن من نفذ الأمر هو لاعب وتعريفه كمتغير player
+                        if (!(sender instanceof Player player)) {
+                            sendErrorMessage(sender, "Only players can use this command.");
+                            return true;
+                        }
+
                         Player target = Bukkit.getPlayer(args[1]);
                         if (target == null) {
                             sendErrorMessage(sender, "Player not found!");
@@ -157,6 +150,10 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                             if (plugin.dataManager != null) {
                                 plugin.dataManager.setPlayerSpeed(target, speed);
                                 safeSendMessage(sender, Messages.SET_SPEED, target);
+
+                                // 2. الآن المتغير player متاح هنا وسيعمل الكود
+                                plugin.playSound(player, Sounds.SUCCESS);
+
                             } else {
                                 sendErrorMessage(sender, "Internal Error: dataManager is null!");
                             }
@@ -165,17 +162,21 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                         }
                     } else {
                         sendErrorMessage(sender, "You don't have permission to set speed.");
-                        return true;
                     }
                 } else {
                     sendErrorMessage(sender, "Usage: /speedsmp setspeed <player> <amount>");
-                    return true;
                 }
                 break;
 
             case "setstyle":
                 if (args.length == 3) {
                     if (sender.hasPermission("speedSMP.set")) {
+                        // 1. تعريف متغير اللاعب بناءً على المرسل
+                        if (!(sender instanceof Player player)) {
+                            sendErrorMessage(sender, "Only players can use this command.");
+                            return true;
+                        }
+
                         Player target = Bukkit.getPlayer(args[1]);
                         if (target == null) {
                             sendErrorMessage(sender, "Player not found!");
@@ -186,6 +187,9 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                             if (plugin.dataManager != null) {
                                 plugin.dataManager.setPlayerStyle(target, style);
                                 safeSendMessage(sender, Messages.SET_STYLE, target);
+
+                                // 2. الآن المتغير 'player' معرف وموجود، سيشتغل الكود بدون أخطاء
+                                plugin.playSound(player, Sounds.SUCCESS);
                             } else {
                                 sendErrorMessage(sender, "Internal Error: dataManager is null!");
                             }
@@ -194,11 +198,9 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                         }
                     } else {
                         sendErrorMessage(sender, "You don't have permission to set style.");
-                        return true;
                     }
                 } else {
                     sendErrorMessage(sender, "Usage: /speedsmp setstyle <player> <style>");
-                    return true;
                 }
                 break;
 
@@ -225,6 +227,7 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                                     player.getInventory().addItem(itemStack);
                                     plugin.dataManager.setPlayerSpeed(player, plugin.dataManager.getPlayerSpeed(player) - amount);
                                     safeSendMessage(player, Messages.WITHDRAW, null);
+                                    plugin.playSound(player, Sounds.WITHDRAW);
                                 } else {
                                     sendErrorMessage(sender, "Internal Error: Speed Jar item is not configured!");
                                 }
@@ -248,6 +251,7 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                         if (plugin.configManager != null) plugin.configManager.reload();
                         if (plugin.actionBarListener != null) plugin.actionBarListener.reloadActionBarConfig();
                         if (plugin.messagesManager != null) plugin.messagesManager.reload();
+                        if (plugin.soundsManager != null) plugin.soundsManager.reload();
                         sendSuccessMessage(sender, "Speed SMP configuration and messages reloaded!");
                     } catch (Exception e) {
                         sendErrorMessage(sender, "An error occurred during reload. Check server log.");
@@ -361,12 +365,14 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                     if (args[1].equalsIgnoreCase("speed_jar")) {
                         if (plugin.configManager != null && plugin.configManager.getRecipeSpeedJarInv() != null) {
                             player.openInventory(plugin.configManager.getRecipeSpeedJarInv());
+                            plugin.playSound(player, Sounds.OPEN);
                         } else {
                             sendErrorMessage(sender, "Recipe inventory is not initialized!");
                         }
                     } else if (args[1].equalsIgnoreCase("style_reroll")) {
                         if (plugin.configManager != null && plugin.configManager.getRecipeStyleRerollInv() != null) {
                             player.openInventory(plugin.configManager.getRecipeStyleRerollInv());
+                            plugin.playSound(player, Sounds.OPEN);
                         } else {
                             sendErrorMessage(sender, "Recipe inventory is not initialized!");
                         }
@@ -408,7 +414,8 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
             MiniMessage mm = MiniMessage.miniMessage();
 
             player.sendMessage(mm.deserialize(""));
-            player.playSound(player.getLocation(), org.bukkit.Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0F, 2.0F);
+            plugin.soundsManager.playSound(player, Sounds.SUCCESS);
+
             player.sendMessage(mm.deserialize("<dark_gray>╭─────── <gradient:#00E5FF:#0099FF><bold>SpeedSMP</bold></gradient> <dark_gray>──────────"));
             player.sendMessage(mm.deserialize("<gray>◆ <aqua>/speedsmp view <gray>[player] <dark_gray>» <white>View a player's speed"));
             player.sendMessage(mm.deserialize("<gray>◆ <aqua>/speedsmp withdraw <gray><amount> <dark_gray>» <white>Withdraw speed into a jar"));
