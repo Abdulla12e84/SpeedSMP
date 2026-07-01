@@ -255,6 +255,16 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                 }
                 break;
 
+            case "activateUltimate":
+                if (sender instanceof Player player) {
+                    if (!plugin.abilityManager.activateUltimate(player))
+                        sender.sendMessage("The ultimate is in cooldown, or you don't have enough level");
+
+                } else {
+                    sender.sendMessage("only a player can run this command");
+                    return false;
+                }
+
             default:
                 sendUsage(sender);
                 break;
@@ -283,7 +293,7 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
     @Override
     public List<String> onTabComplete(CommandSender sender, Command cmd, String label, String[] args) {
         if (args.length == 1) {
-            return List.of("view", "setSpeed", "setStyle", "withdraw", "reload", "debug", "give", "info", "recipe");
+            return List.of("view", "setSpeed", "setStyle", "withdraw", "reload", "debug", "give", "info", "recipe", "activateUltimate");
         }
 
         String currentSubCommand = args[0].toLowerCase();
