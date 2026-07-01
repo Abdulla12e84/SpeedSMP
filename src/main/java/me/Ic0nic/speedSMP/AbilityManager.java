@@ -56,6 +56,7 @@ public class AbilityManager {
 
                 return true;
             }
+            plugin.sendMessage(player, "<red>Ultimate is in cooldown : " + playerAbilityState.getUltimateCooldownRemaining()+"s left");
             return false;
         }
 

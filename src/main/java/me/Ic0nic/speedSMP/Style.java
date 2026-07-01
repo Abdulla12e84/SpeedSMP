@@ -2,6 +2,7 @@ package me.Ic0nic.speedSMP;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.Particle;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
@@ -15,7 +16,7 @@ public enum Style {
     // cooldown is in ticks, 60 secs is 1200 ticks
     STORM(1200) {
         @Override
-        public boolean ultimateAbility(Player player, SpeedSMP plugin) {
+        public boolean ultimateAbility(Player player, SpeedSMP plugin)  {
 
             LivingEntity entity =  null;
             boolean isChained = plugin.abilityManager.getPlayerAbilityState(player).getUltimateCooldown() <= 30;
@@ -84,10 +85,14 @@ public enum Style {
             for (Player p : Bukkit.getOnlinePlayers()) {
                 p.hideEntity(plugin, player);
             }
+
+            player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 200, 1));
+            player.getWorld().spawnParticle(Particle.EXPLOSION_EMITTER,player.getLocation(),10,0.5,0.5,0.5);
             Bukkit.getScheduler().runTaskLater(plugin , () -> {
                 for (Player p : Bukkit.getOnlinePlayers()) {
                     p.showPlayer(plugin, player);
                 }
+                player.getWorld().spawnParticle(Particle.EXPLOSION_EMITTER,player.getLocation(),10,0.5,0.5,0.5);
                 player.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING,200,0));
             },200L);
             return true;

@@ -187,12 +187,19 @@ public class PlayerAbilityState {
         return Bukkit.getCurrentTick()-ultimateCooldown.get();
     }
 
+    public double getUltimateCooldownRemaining() {
+        if (ultimateCooldown == null) return 0;
+        return Math.floor((plugin.dataManager.getPlayerStyle(player).cooldown-(Bukkit.getCurrentTick()-ultimateCooldown.get()))/2.)/10;
+    }
+
     public void addDoubleSpeed() {
         doubleSpeed=true;
         plugin.dataManager.updatePlayerSpeed(player);
+        player.getWorld().spawnParticle(Particle.FIREFLY,player.getLocation(),10,0.5,0.5,0.5,1);
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             doubleSpeed=false;
             plugin.dataManager.updatePlayerSpeed(player);
+            player.getWorld().spawnParticle(Particle.CAMPFIRE_COSY_SMOKE,player.getLocation(),10,0.5,0.5,0.5,1);
         },300L);
     }
 
