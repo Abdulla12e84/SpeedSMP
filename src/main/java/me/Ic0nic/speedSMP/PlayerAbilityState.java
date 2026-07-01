@@ -6,6 +6,8 @@ import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
 import org.bukkit.boss.BossBar;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.InventoryView;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
 
@@ -25,6 +27,7 @@ public class PlayerAbilityState {
     private final SpeedSMP plugin;
     private HitCount lastHit;
     private int lastChainedAttack = -1;
+    private Player lastSlowedPlayer;
 
     public PlayerAbilityState(Player player, SpeedSMP plugin) {
         this.player = player;
@@ -58,7 +61,7 @@ public class PlayerAbilityState {
     }
 
     public void incrementHitCount() {
-        if (!hasAutoDodge()) {
+        if (!hasAutoDodge() && getUltimateCooldown() > 200) {
             if (lastHit == null) // if there are no records
                 lastHit = new HitCount(0, -1);
 
@@ -138,6 +141,8 @@ public class PlayerAbilityState {
         if (lastSprinted == null)
             return 0;
         double rate = 20;
+        if (getUltimateCooldown() <= 300)
+            rate = 17;
         rate *= 0.1/(plugin.configManager.speedPerLevel()*plugin.dataManager.getPlayerSpeed(player));
         double charge = (Bukkit.getCurrentTick() - lastSprinted.get())/rate;
         return Math.min(charge,getUltimateCooldown() <= 300 ? 10 : 5);
@@ -167,7 +172,8 @@ public class PlayerAbilityState {
     public boolean canChainAttack() {
         if (lastChainedAttack != ultimateCooldown.get()) return false;
         lastChainedAttack = -1;
-        return plugin.dataManager.getPlayerStyle(player) == Style.STORM && getUltimateCooldown() <= 30;
+        int ultimateCooldownWindow = getUltimateCooldown();
+        return plugin.dataManager.getPlayerStyle(player) == Style.STORM && ultimateCooldownWindow <= 30 && ultimateCooldownWindow > 5;
     }
     public void setChainAttack(int tick) {
         lastChainedAttack = tick;
@@ -196,6 +202,19 @@ public class PlayerAbilityState {
 
     public void removeHitCount() {
         lastSprinted=null;
+    }
+
+    public int getLastSlowedPlayerEffect() {
+        if (lastSlowedPlayer == null) return 0;
+        int slownessLevel =  plugin.abilityManager.getPlayerAbilityState(lastSlowedPlayer).getSlownessLevel();
+        if (slownessLevel == 0) lastSlowedPlayer = null;
+        return slownessLevel;
+    }
+
+    public void updateLastSlowedPlayer(Player player) {
+        this.lastSlowedPlayer = player;
+
+
     }
 }
 

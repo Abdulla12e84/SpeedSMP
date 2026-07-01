@@ -64,6 +64,4 @@ public class AbilityManager {
         getPlayerAbilityState(player).setUltimateCooldown();
         return true;
     }
-
-
 }

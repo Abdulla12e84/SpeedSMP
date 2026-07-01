@@ -3,23 +3,97 @@ package me.Ic0nic.speedSMP;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
+import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
+
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.util.HashMap;
 import java.util.List;
 import java.util.UUID;
 
 public class ActionBarListener implements Listener {
 
+    public SpeedSMP plugin;
     public static boolean enabled = true;
 
     public static final HashMap<UUID, Integer> debugCooldowns = new HashMap<>();
     private final HashMap<UUID, Double> phantomDodgeTimers = new HashMap<>();
     private int cooldownTickCounter = 0;
 
+    // تعريف ملف الأكشن بار الجديد ومتغيراته
+    private File actionBarFile;
+    FileConfiguration actionBarConfig;
+    YamlConfiguration defaultActionBarConfig;
+
+
+    public StyleData phantomStyleData, stormStyleData, emberStyleData;
+    private String trueSlownessIcon, falseSlownessIcon;
+
     public ActionBarListener(SpeedSMP plugin) {
+        this.plugin = plugin;
+
+        // إنشاء وحفظ ملف actionbar.yml الجديد تلقائياً
+        createActionBarConfig();
+
+        phantomStyleData = new StyleData(Style.PHANTOM,this);
+        stormStyleData = new StyleData(Style.STORM,this);
+        emberStyleData = new StyleData(Style.EMBER,this);
+        defaultActionBarConfig = YamlConfiguration.loadConfiguration(new InputStreamReader(plugin.getResource("actionbar.yml")));
+        reloadActionBarConfig();
+    }
+
+    // ====================================================================
+    // 🛠️ نظام إدارة ملف actionbar.yml المخصص
+    // ====================================================================
+
+    // دالة لإنشاء ملف الأكشن بار بنسخه من الـ resources إذا لم يكن موجوداً
+    private void createActionBarConfig() {
+        actionBarFile = new File(plugin.getDataFolder(), "actionbar.yml");
+
+        if (!actionBarFile.exists()) {
+            actionBarFile.getParentFile().mkdirs();
+            // سيقوم بنسخ الملف المجهز مسبقاً داخل مجلد resources في مشروعك
+            plugin.saveResource("actionbar.yml", false);
+        }
+
+        actionBarConfig = YamlConfiguration.loadConfiguration(actionBarFile);
+    }
+
+    // دالة جلب بيانات ملف الـ actionbar.yml للاستخدام في الأكشن بار أو الكوماندات
+
+
+    // دالة لحفظ الملف في حال عدلت على إعداداته من داخل اللعبة
+    public void saveActionBarConfig() {  // useless method
+        try {
+            actionBarConfig.save(actionBarFile);
+        } catch (IOException e) {
+            plugin.getLogger().severe("Could not save actionbar.yml!");
+        }
+    }
+
+    // دالة لعمل ريلود للملف عند كتابة أمر الـ reload
+    public void reloadActionBarConfig() {
+        if (actionBarFile == null) {
+            actionBarFile = new File(plugin.getDataFolder(), "actionbar.yml");
+        }
+        actionBarConfig = YamlConfiguration.loadConfiguration(actionBarFile);
+        phantomStyleData.load();
+        stormStyleData.load();
+        emberStyleData.load();
+        trueSlownessIcon = actionBarConfig.getString("styles.storm.icons.true_slowness_icon", "❄");
+        falseSlownessIcon = actionBarConfig.getString("styles.storm.icons.false_slowness_icon", "❌");
+    }
+
+    // ====================================================================
+
+    public void start() {
         new BukkitRunnable() {
             @Override
             public void run() {
@@ -69,22 +143,22 @@ public class ActionBarListener implements Listener {
 
                         String selectedFormat;
                         if (!isPassiveReady) {
-                            selectedFormat = plugin.getActionBarConfig().getString("styles.phantom.inactive-passive-format");
+                            selectedFormat = phantomStyleData.INACTIVE_PASSIVE_FORMAT;
                         } else if (!hasRequiredLevelForAbility) {
                             // ينتقل هنا فقط إذا كان ليفل اللاعب أقل من المطلوب للقدرة
-                            selectedFormat = plugin.getActionBarConfig().getString("styles.phantom.inactive-ability-format");
+                            selectedFormat = phantomStyleData.INACTIVE_ABILITY_FORMAT;
                         } else {
                             // يستعمل الفورمات العادي حتى لو كان الكول داون يشتغل (الديباج شغال)
-                            selectedFormat = plugin.getActionBarConfig().getString("styles.phantom.format");
+                            selectedFormat = phantomStyleData.FORMAT;
                         }
 
                         if (selectedFormat == null) selectedFormat = "%speed% | %dodge_time% %passive_icon% | %cooldown_icons% %ability_icon%";
 
-                        String passiveIcon = plugin.getActionBarConfig().getString("styles.phantom.icons.passive_icon", "🛡");
-                        String activeAbilityIcon = plugin.getActionBarConfig().getString("styles.phantom.icons.active_ability", "\ue507");
-                        String inactiveAbilityIcon = plugin.getActionBarConfig().getString("styles.phantom.icons.inactive_ability", "\ue508");
-                        String inactiveCooldownIcon = plugin.getActionBarConfig().getString("styles.phantom.icons.inactive_cooldown", "\ue490");
-                        String chargedCooldownIcon = plugin.getActionBarConfig().getString("styles.phantom.icons.charged_cooldown", "\ue509");
+                        String passiveIcon = phantomStyleData.PASSIVE_ICON;
+                        String activeAbilityIcon = phantomStyleData.ACTIVE_ABILITY;
+                        String inactiveAbilityIcon = phantomStyleData.INACTIVE_ABILITY;
+                        String inactiveCooldownIcon = phantomStyleData.INACTIVE_COOLDOWN;
+                        String chargedCooldownIcon = phantomStyleData.CHARGED_COOLDOWN;
 
                         String cooldownIcon = hasCooldown ? getStyleCooldownSymbol(player, plugin, "styles.phantom", shouldUpdateCooldown)
                                 : (hasRequiredLevelForAbility ? chargedCooldownIcon : inactiveCooldownIcon);
@@ -107,20 +181,22 @@ public class ActionBarListener implements Listener {
 
                         String selectedFormat;
                         if (!isPassiveReady) {
-                            selectedFormat = plugin.getActionBarConfig().getString("styles.ember.inactive-passive-format");
+                            selectedFormat = emberStyleData.INACTIVE_PASSIVE_FORMAT;
                         } else if (!hasRequiredLevelForAbility) {
-                            selectedFormat = plugin.getActionBarConfig().getString("styles.ember.inactive-ability-format");
+                            // ينتقل هنا فقط إذا كان ليفل اللاعب أقل من المطلوب للقدرة
+                            selectedFormat = emberStyleData.INACTIVE_ABILITY_FORMAT;
                         } else {
-                            selectedFormat = plugin.getActionBarConfig().getString("styles.ember.format");
+                            // يستعمل الفورمات العادي حتى لو كان الكول داون يشتغل (الديباج شغال)
+                            selectedFormat = emberStyleData.FORMAT;
                         }
 
                         if (selectedFormat == null) selectedFormat = "%speed% | %charge% %passive_icon% | %cooldown_icons% %ability_icon%";
 
-                        String passiveIcon = plugin.getActionBarConfig().getString("styles.ember.icons.passive_icon", "☄");
-                        String activeAbilityIcon = plugin.getActionBarConfig().getString("styles.ember.icons.active_ability", "\ue507");
-                        String inactiveAbilityIcon = plugin.getActionBarConfig().getString("styles.ember.icons.inactive_ability", "\ue508");
-                        String inactiveCooldownIcon = plugin.getActionBarConfig().getString("styles.ember.icons.inactive_cooldown", "\ue490");
-                        String chargedCooldownIcon = plugin.getActionBarConfig().getString("styles.ember.icons.charged_cooldown", "\ue509");
+                        String passiveIcon = emberStyleData.PASSIVE_ICON;
+                        String activeAbilityIcon = emberStyleData.ACTIVE_ABILITY;
+                        String inactiveAbilityIcon = emberStyleData.INACTIVE_ABILITY;
+                        String inactiveCooldownIcon = emberStyleData.INACTIVE_COOLDOWN;
+                        String chargedCooldownIcon = emberStyleData.CHARGED_COOLDOWN;
 
                         String cooldownIcon = hasCooldown ? getStyleCooldownSymbol(player, plugin, "styles.ember", shouldUpdateCooldown)
                                 : (hasRequiredLevelForAbility ? chargedCooldownIcon : inactiveCooldownIcon);
@@ -141,30 +217,30 @@ public class ActionBarListener implements Listener {
                     else if (playerStyle == Style.STORM) {
                         String selectedFormat;
                         if (!isPassiveReady) {
-                            selectedFormat = plugin.getActionBarConfig().getString("styles.storm.inactive-passive-format");
+                            selectedFormat = stormStyleData.INACTIVE_PASSIVE_FORMAT;
                         } else if (!hasRequiredLevelForAbility) {
-                            selectedFormat = plugin.getActionBarConfig().getString("styles.storm.inactive-ability-format");
+                            // ينتقل هنا فقط إذا كان ليفل اللاعب أقل من المطلوب للقدرة
+                            selectedFormat = stormStyleData.INACTIVE_ABILITY_FORMAT;
                         } else {
-                            selectedFormat = plugin.getActionBarConfig().getString("styles.storm.format");
+                            // يستعمل الفورمات العادي حتى لو كان الكول داون يشتغل (الديباج شغال)
+                            selectedFormat = stormStyleData.FORMAT;
                         }
 
                         if (selectedFormat == null) selectedFormat = "%speed% | %slowness% %passive_icon% | %cooldown_icons% %ability_icon%";
 
-                        String passiveIcon = plugin.getActionBarConfig().getString("styles.storm.icons.passive_icon", "⚡");
-                        String activeAbilityIcon = plugin.getActionBarConfig().getString("styles.storm.icons.active_ability", "\ue507");
-                        String inactiveAbilityIcon = plugin.getActionBarConfig().getString("styles.storm.icons.inactive_ability", "\ue508");
-                        String inactiveCooldownIcon = plugin.getActionBarConfig().getString("styles.storm.icons.inactive_cooldown", "\ue490");
-                        String chargedCooldownIcon = plugin.getActionBarConfig().getString("styles.storm.icons.charged_cooldown", "\ue509");
+                        String passiveIcon = stormStyleData.PASSIVE_ICON;
+                        String activeAbilityIcon = stormStyleData.ACTIVE_ABILITY;
+                        String inactiveAbilityIcon = stormStyleData.INACTIVE_ABILITY;
+                        String inactiveCooldownIcon = stormStyleData.INACTIVE_COOLDOWN;
+                        String chargedCooldownIcon = stormStyleData.CHARGED_COOLDOWN;
 
-                        String trueSlownessIcon = plugin.getActionBarConfig().getString("styles.storm.icons.true_slowness_icon", "❄");
-                        String falseSlownessIcon = plugin.getActionBarConfig().getString("styles.storm.icons.false_slowness_icon", "❌");
-
-                        boolean hasSlownessEffect = player.hasPotionEffect(PotionEffectType.SLOWNESS);
-                        String slownessDisplay = hasSlownessEffect ? trueSlownessIcon : falseSlownessIcon;
+                        int slownessLevel = playerAbilityState.getLastSlowedPlayerEffect();
+                        String slownessDisplay = slownessLevel >0 ? slownessLevel+"" : falseSlownessIcon;
 
                         String cooldownIcon = hasCooldown ? getStyleCooldownSymbol(player, plugin, "styles.storm", shouldUpdateCooldown)
                                 : (hasRequiredLevelForAbility ? chargedCooldownIcon : inactiveCooldownIcon);
                         String abilityIcon = isAbilityReady ? activeAbilityIcon : inactiveAbilityIcon;
+
 
                         String finalBarText = selectedFormat
                                 .replace("%speed%", romanSpeed)
@@ -177,11 +253,11 @@ public class ActionBarListener implements Listener {
                     }
                 }
             }
-        }.runTaskTimer(plugin, 0L, 1L);
+        }.runTaskTimer(plugin, 0L, 2L);
     }
 
     private String getStyleCooldownSymbol(Player player, SpeedSMP plugin, String stylePath, boolean updatePercentage) {
-        List<String> cooldownIcons = plugin.getActionBarConfig().getStringList(stylePath + ".cooldown-animation");
+        List<String> cooldownIcons = actionBarConfig.getStringList(stylePath + ".cooldown-animation");
 
         if (cooldownIcons.isEmpty()) {
             return "\ue491";
@@ -216,5 +292,31 @@ public class ActionBarListener implements Listener {
             return initials[number];
         }
         return String.valueOf(number);
+    }
+}
+
+class StyleData {
+
+    public String PASSIVE_ICON,ACTIVE_ABILITY,INACTIVE_ABILITY,INACTIVE_COOLDOWN,CHARGED_COOLDOWN, FORMAT, INACTIVE_PASSIVE_FORMAT,INACTIVE_ABILITY_FORMAT;
+    public List<String> COOLDOWN_ANIMATIONS;
+    private final Style style;
+    private final ActionBarListener actionBarListener;
+    public StyleData(Style style, ActionBarListener listener) {
+        this.style = style;
+        this.actionBarListener = listener;
+    }
+
+    public void load() {
+        String prefix = "styles."+style.toString().toLowerCase();
+        PASSIVE_ICON = actionBarListener.actionBarConfig.getString(prefix + ".icons.passive_icon", actionBarListener.defaultActionBarConfig.getString(prefix + ".passive_icon"));
+
+        ACTIVE_ABILITY = actionBarListener.actionBarConfig.getString(prefix + ".icons.active_ability", actionBarListener.defaultActionBarConfig.getString(prefix + ".icons.active_ability"));
+        INACTIVE_ABILITY = actionBarListener.actionBarConfig.getString(prefix + ".icons.inactive_ability", actionBarListener.defaultActionBarConfig.getString(prefix + ".icons.inactive_ability"));
+        INACTIVE_COOLDOWN = actionBarListener.actionBarConfig.getString(prefix + ".icons.inactive_cooldown", actionBarListener.defaultActionBarConfig.getString(prefix + ".icons.inactive_cooldown"));
+        CHARGED_COOLDOWN = actionBarListener.actionBarConfig.getString(prefix + ".icons.charged_cooldown", actionBarListener.defaultActionBarConfig.getString(prefix + ".icons.charged_cooldown"));
+        FORMAT = actionBarListener.actionBarConfig.getString(prefix + ".format", actionBarListener.defaultActionBarConfig.getString(prefix + ".format"));
+        INACTIVE_PASSIVE_FORMAT = actionBarListener.actionBarConfig.getString(prefix + ".inactive-passive-format",actionBarListener.defaultActionBarConfig.getString(prefix + ".inactive-passive-format"));
+        INACTIVE_ABILITY_FORMAT = actionBarListener.actionBarConfig.getString(prefix + ".inactive-ability-format",actionBarListener.defaultActionBarConfig.getString(prefix + ".inactive-ability-format"));
+        COOLDOWN_ANIMATIONS = actionBarListener.actionBarConfig.getStringList(prefix + ".cooldown-animations");
     }
 }

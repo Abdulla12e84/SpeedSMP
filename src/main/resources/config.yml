@@ -5,4 +5,36 @@ speed-per-level: 0.1 # 10% speed increment
 ultimate-level-requirement: 5
 passive-level-requirement: 3 # don't make passive level higher the ability level it will make action bar glitch
 
-count-entities-hit: true; # if abilities can be used on non-player entities
+count-entities-hit: true # if abilities can be used on non-player entities
+
+storm-ultimate-angle-tolerance: 30
+storm-ultimate-chained-angle-tolerance: 15
+
+
+recipes:
+  speed-jar:
+    first-row:
+      - "GOLD_BLOCK"
+      - "DIAMOND_BLOCK"
+      - "GOLD_BLOCK"
+    second-row:
+      - "DIAMOND_BLOCK"
+      - "NETHERITE_INGOT"
+      - "DIAMOND_BLOCK"
+    third-row:
+      - "GOLD_BLOCK"
+      - "DIAMOND_BLOCK"
+      - "GOLD_BLOCK"
+  style-reroll:
+    first-row:
+      - "TINTED_GLASS"
+      - "TINTED_GLASS"
+      - "TINTED_GLASS"
+    second-row:
+      - "TINTED_GLASS"
+      - "BEACON"
+      - "TINTED_GLASS"
+    third-row:
+      - "DIAMOND_BLOCK"
+      - "DIAMOND_BLOCK"
+      - "DIAMOND_BLOCK"

@@ -6,6 +6,7 @@ import org.bukkit.entity.Player;
 
 import javax.annotation.Nullable;
 import java.io.File;
+import java.io.InputStreamReader;
 import java.util.HashMap;
 
 public class MessagesManager {
@@ -13,6 +14,7 @@ public class MessagesManager {
     private FileConfiguration messagesConfig;
     private File messagesFile;
     private HashMap<Messages, String> messagesMap =  new HashMap<>();
+    private YamlConfiguration defaultMessagesConfig ;
 
     public MessagesManager(SpeedSMP plugin) {
         this.plugin = plugin;
@@ -21,11 +23,12 @@ public class MessagesManager {
         plugin.saveResource("messages.yml",false);
         messagesFile = new File(plugin.getDataFolder(), "messages.yml");
         messagesConfig = YamlConfiguration.loadConfiguration(messagesFile);
+        defaultMessagesConfig = YamlConfiguration.loadConfiguration(new InputStreamReader(plugin.getResource("messages.yml")));
     }
     private void loadMessages() {
         messagesMap.clear();
         for (Messages messages : Messages.values()) {
-            messagesMap.put(messages, messagesConfig.getString("messages."+messages.name()));
+            messagesMap.put(messages, messagesConfig.getString("messages."+messages.name(),defaultMessagesConfig.getString("messages."+messages.name())));
         }
     }
     public void start() {
