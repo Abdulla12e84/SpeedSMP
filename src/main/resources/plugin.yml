@@ -23,3 +23,6 @@ permissions:
   speedsmp.give:
     description: Allow to give players custom items
     default: op
+  speedsmp.debug:
+    description: Allow user to run debug commands
+    default: op

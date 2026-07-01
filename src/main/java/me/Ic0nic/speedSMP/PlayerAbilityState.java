@@ -195,11 +195,11 @@ public class PlayerAbilityState {
     public void addDoubleSpeed() {
         doubleSpeed=true;
         plugin.dataManager.updatePlayerSpeed(player);
-        player.getWorld().spawnParticle(Particle.FIREFLY,player.getLocation(),10,0.5,0.5,0.5,1);
+        player.getWorld().spawnParticle(Particle.FLAME,player.getLocation().add(0,0.5,0),20,0.5,0.5,0.5,0.01);
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             doubleSpeed=false;
             plugin.dataManager.updatePlayerSpeed(player);
-            player.getWorld().spawnParticle(Particle.CAMPFIRE_COSY_SMOKE,player.getLocation(),10,0.5,0.5,0.5,1);
+            player.getWorld().spawnParticle(Particle.CAMPFIRE_COSY_SMOKE,player.getLocation().add(0,0.5,0),20,0.5,0.5,0.5,0.01);
         },300L);
     }
 

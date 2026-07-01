@@ -30,6 +30,10 @@ public class AbilityManager {
         return playerAbilityStates.computeIfAbsent(player, (k) -> new PlayerAbilityState(player,plugin));
     }
 
+    public void unRegister(Player player) {
+        playerAbilityStates.remove(player);
+    }
+
 
 
     public void applySlowness(Player player) {

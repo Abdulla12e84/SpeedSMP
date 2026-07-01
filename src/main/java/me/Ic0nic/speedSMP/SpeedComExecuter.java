@@ -12,6 +12,7 @@ import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -295,35 +296,96 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
     @Override
     public List<String> onTabComplete(CommandSender sender, Command cmd, String label, String[] args) {
         if (args.length == 1) {
-            return List.of("view", "setSpeed", "setStyle", "withdraw", "reload", "debug", "give", "info", "recipe", "activateUltimate");
+            List<String> completions = new ArrayList<>(List.of("view"));
+            if (sender.hasPermission("speedsmp.set")) {
+                completions.add("setSpeed");
+                completions.add("setStyle");
+            }
+            if (sender.hasPermission("speedSMP.reload")) {
+                completions.add("reload");
+            }
+            if (sender.hasPermission("speedSMP.debug")) {
+                completions.add("debug");
+            }
+            if (sender.hasPermission("speedsmp.give")) {
+                completions.add("give");
+            }
+            if (sender instanceof Player player) {
+                completions.add("info");
+                completions.add("recipe");
+                int level = plugin.dataManager.getPlayerSpeed(player);
+                if (level > plugin.configManager.minLevel())
+                    completions.add("withdraw");
+                if (level >= plugin.configManager.ultimateLevelRequirement())
+                    completions.add("activateUltimate");
+            }
+            return completions;
         }
 
         String currentSubCommand = args[0].toLowerCase();
 
         if (args.length == 2) {
-            if (currentSubCommand.equals("view") || currentSubCommand.equals("setstyle") || currentSubCommand.equals("setspeed") || currentSubCommand.equals("give")) {
-                return Bukkit.getOnlinePlayers().stream().map(Player::getName).toList();
-            } else if (currentSubCommand.equals("withdraw")) {
-                return List.of("<Integer>");
-            } else if (currentSubCommand.equals("debug")) {
-                return List.of("cooldown", "actionbar", "configmessage");
-            } else if (currentSubCommand.equals("recipe")) {
-                return List.of("speed_Jar", "style_Reroll");
+            switch (currentSubCommand) {
+                case "view":
+                    if (sender.hasPermission("speedSMP.view")) {
+                        return Bukkit.getOnlinePlayers().stream().map(Player::getName).toList();
+                    }
+                    break;
+                case "setspeed", "setstyle":
+                    if (sender.hasPermission("speedSMP.set")) {
+                        return Bukkit.getOnlinePlayers().stream().map(Player::getName).toList();
+                    }
+                    break;
+                case "give":
+                    if (sender.hasPermission("speedSMP.give")) {
+                        return Bukkit.getOnlinePlayers().stream().map(Player::getName).toList();
+                    }
+                    break;
+                case "withdraw":
+                    if (sender instanceof Player player) {
+                        if (plugin.dataManager.getPlayerSpeed(player) > plugin.configManager.minLevel())
+                            return List.of("<Integer>");
+                    }
+                    break;
+                case "debug":
+                    if (sender.hasPermission("speedSMP.debug")) {
+                        return List.of("cooldown", "actionbar", "configmessage");
+                    }
+                    break;
+                case "recipe" :
+                    if (sender instanceof Player) {
+                        return List.of("speed_Jar", "style_Reroll");
+                    }
+                    break;
             }
         }
 
         if (args.length == 3) {
-            if (currentSubCommand.equals("setspeed")) {
-                return List.of("<Integer>");
-            } else if (currentSubCommand.equals("setstyle")) {
-                return Arrays.stream(Style.values()).map(Style::toString).toList();
+
+            switch (currentSubCommand) {
+                case "setspeed":
+                    if (sender.hasPermission("speedSMP.set")) {
+                        return List.of("<Integer>");
+                    }
+                    break;
+                case "setstyle":
+                    if (sender.hasPermission("speedSMP.set")) {
+                        return Arrays.stream(Style.values()).map(Style::toString).toList();
+                    }
+                    break;
+                case "debug","configmessage":
+                    // اقتراح تلقائي للمفاتيح الموجودة في الـ Messages Enum عند كتابة أمر الـ configmessage
+                    if (sender.hasPermission("speedSMP.debug")) {
+                        return Arrays.stream(Messages.values()).map(Messages::toString).toList();
+                    }
+                    break;
+                case "give":
+                    if (sender.hasPermission("speedSMP.give")) {
+                        return List.of("speed_Jar", "style_Reroll");
+                    }
+                    break;
             }
-            // اقتراح تلقائي للمفاتيح الموجودة في الـ Messages Enum عند كتابة أمر الـ configmessage
-            else if (currentSubCommand.equals("debug") && args[1].equalsIgnoreCase("configmessage")) {
-                return Arrays.stream(Messages.values()).map(Messages::toString).toList();
-            } else if (currentSubCommand.equals("give")) {
-                return List.of("speed_Jar", "style_Reroll");
-            }
+
         }
         return List.of();
     }

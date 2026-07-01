@@ -37,11 +37,11 @@ styles:
       - "\ue505"
 
     # the action bar that show when the player unlock the passive ability and the ability
-    format: "<#3c455c><bold>%speed% 🏃   |   %dodge_time% %passive_icon%  |</bold></#3c455c> <white>%cooldown_icons% %ability_icon%</white>"
+    format: "<#3c455c><bold>%speed% 🏃   |   %passive_num% %passive_icon%  |</bold></#3c455c> <white>%cooldown_icons% %ability_icon%</white>"
     # the action bar that show when the player didnt unlock the passive ability
     inactive-passive-format: "<#3c455c><bold>%speed% 🏃</bold></#3c455c>"
     # the action bar that show when the player unlocked the passive ability and not the ability
-    inactive-ability-format: "<#3c455c><bold>%speed% 🏃   |   %dodge_time% %passive_icon%</bold></#3c455c>"
+    inactive-ability-format: "<#3c455c><bold>%speed% 🏃   |   %passive_num% %passive_icon%</bold></#3c455c>"
 
   ember:
     icons:
@@ -66,9 +66,9 @@ styles:
       - "\ue503"
       - "\ue504"
       - "\ue505"
-    format: "<#ffe800><bold>%speed% 🏃   |   %charge% %passive_icon%  |</bold></#ffe800> <white>%cooldown_icons% %ability_icon%</white>"
+    format: "<#ffe800><bold>%speed% 🏃   |   %passive_num% %passive_icon%  |</bold></#ffe800> <white>%cooldown_icons% %ability_icon%</white>"
     inactive-passive-format: "<#ffe800><bold>%speed% 🏃</bold></#ffe800>"
-    inactive-ability-format: "<#ffe800><bold>%speed% 🏃   |   %charge% %passive_icon%</bold></#ffe800>"
+    inactive-ability-format: "<#ffe800><bold>%speed% 🏃   |   %passive_num% %passive_icon%</bold></#ffe800>"
 
   storm:
     icons:
@@ -95,6 +95,6 @@ styles:
       - "\ue503"
       - "\ue504"
       - "\ue505"
-    format: "<gradient:#1065C4:#25A0B1><bold>%speed% 🏃   |   %slowness% %passive_icon%  |</bold></gradient> <white>%cooldown_icons% %ability_icon%</white>"
+    format: "<gradient:#1065C4:#25A0B1><bold>%speed% 🏃   |   %passive_num% %passive_icon%  |</bold></gradient> <white>%cooldown_icons% %ability_icon%</white>"
     inactive-passive-format: "<gradient:#1065C4:#25A0B1><bold>%speed% 🏃</bold></gradient>"
-    inactive-ability-format: "<gradient:#1065C4:#25A0B1><bold>%speed% 🏃   |   %slowness% %passive_icon%</bold></gradient>"
+    inactive-ability-format: "<gradient:#1065C4:#25A0B1><bold>%speed% 🏃   |   %passive_num% %passive_icon%</bold></gradient>"
