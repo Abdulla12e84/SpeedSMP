@@ -159,15 +159,7 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                 if (args.length >= 2) {
                     String subDebug = args[1].toLowerCase();
 
-                    if (subDebug.equals("cooldown")) {
-                        if (sender instanceof Player player) {
-                            ActionBarListener.debugCooldowns.put(player.getUniqueId(), 100);
-                            plugin.sendMessage(player, "Debug cooldown countdown started!");
-                        } else {
-                            sender.sendMessage("Only players can debug cooldowns!");
-                        }
-                    }
-                    else if (subDebug.equals("actionbar")) {
+                    if (subDebug.equals("actionbar")) {
                         ActionBarListener.enabled = !ActionBarListener.enabled;
                         String status = ActionBarListener.enabled ? "§aEnabled" : "§cDisabled";
                         sender.sendMessage("§7Action bar has been " + status + "§7!");
@@ -195,11 +187,11 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                         }
                     }
                     else {
-                        sender.sendMessage("§cUsage: /speedsmp debug <cooldown/actionbar/configmessage>");
+                        sender.sendMessage("§cUsage: /speedsmp debug <actionbar/configmessage>");
                         return false;
                     }
                 } else {
-                    sender.sendMessage("§cUsage: /speedsmp debug <cooldown/actionbar/configmessage>");
+                    sender.sendMessage("§cUsage: /speedsmp debug <actionbar/configmessage>");
                     return false;
                 }
                 break;
@@ -288,7 +280,7 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
             sender.sendMessage("§7/speedsmp reload §8- §eReload plugin files");
         }
         if (sender.hasPermission("speedSMP.debug")) {
-            sender.sendMessage("§7/speedsmp debug <cooldown/actionbar/configmessage> §8- §eDebug options");
+            sender.sendMessage("§7/speedsmp debug <actionbar/configmessage> §8- §eDebug options");
         }
         sender.sendMessage("§8=================================================");
     }
@@ -349,7 +341,7 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                     break;
                 case "debug":
                     if (sender.hasPermission("speedSMP.debug")) {
-                        return List.of("cooldown", "actionbar", "configmessage");
+                        return List.of( "actionbar", "configmessage");
                     }
                     break;
                 case "recipe" :
