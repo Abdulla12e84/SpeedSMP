@@ -1,0 +1,45 @@
+# SpeedSMP Sounds Configuration
+# Use standard Bukkit sound names (e.g., ENTITY_BLAZE_SHOOT)
+# For custom resource pack sounds, use the namespace (e.g., custom:skills.ultimate_roar)
+
+sounds:
+  EMBER_ULTIMATE:
+    id: "ITEM_TOTEM_USE"
+    volume: 1.6
+    pitch: 1.6
+  PHANTOM_ULTIMATE:
+    id: "ENTITY_WARDEN_SONIC_CHARGE"
+    volume: 1.0
+    pitch: 1.7
+  STORM_ULTIMATE:
+    id: "ITEM_TRIDENT_THUNDER"
+    volume: 1.4
+    pitch: 1.0
+  SUCCESS:
+    id: "BLOCK_NOTE_BLOCK_PLING"
+    volume: 0.4
+    pitch: 1.2
+  ERROR:
+    id: "ENTITY_VILLAGER_NO"
+    volume: 0.4
+    pitch: 2.0
+  JAR_USE:
+    id: "ENTITY_PLAYER_LEVELUP"
+    volume: 1.0
+    pitch: 1.5
+  WITHDRAW:
+    id: "BLOCK_ENCHANTMENT_TABLE_USE"
+    volume: 1.0
+    pitch: 1.4
+  OPEN:
+    id: "BLOCK_BARREL_OPEN"
+    volume: 1.0
+    pitch: 1.4
+  PHANTOM_ULTIMATE_END:
+    id: "ENTITY_ALLAY_AMBIENT_WITHOUT_ITEM"
+    volume: 1.4
+    pitch: 0.6
+  EMBER_ULTIMATE_END:
+    id: "ENTITY_BLAZE_DEATH"
+    volume: 1.4
+    pitch: 1.2

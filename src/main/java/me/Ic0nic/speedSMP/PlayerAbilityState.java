@@ -2,6 +2,7 @@ package me.Ic0nic.speedSMP;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Particle;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
 import org.bukkit.boss.BossBar;
@@ -47,7 +48,7 @@ public class PlayerAbilityState {
     public void addAutoDodge() {
         AtomicInteger remaining = new AtomicInteger(100);
         autoDodgeActive = true;
-        BossBar bar = Bukkit.createBossBar("Dodge Ready", BarColor.YELLOW, BarStyle.SOLID);
+        BossBar bar = Bukkit.createBossBar("Dodge Ready",  BarColor.PURPLE, BarStyle.SOLID);
         bar.addPlayer(player);
         Bukkit.getScheduler().runTaskTimer(plugin, task -> {
             if (remaining.decrementAndGet() == 0 || !autoDodgeActive) {
