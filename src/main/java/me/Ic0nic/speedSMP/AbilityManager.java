@@ -14,7 +14,7 @@ public class AbilityManager {
     private final HashMap<Player, PlayerAbilityState> playerAbilityStates = new HashMap<>();
 
     public PlayerAbilityState getPlayerAbilityState(Player player) {
-        return playerAbilityStates.computeIfAbsent(player, () -> new PlayerAbilityState(player, plugin));
+        return playerAbilityStates.computeIfAbsent(player, (key) -> new PlayerAbilityState(key, plugin));
     }
 
     public void unRegister(Player player) {
