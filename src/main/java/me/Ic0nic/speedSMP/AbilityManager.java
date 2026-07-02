@@ -14,8 +14,14 @@ public class AbilityManager {
     private final HashMap<Player, PlayerAbilityState> playerAbilityStates = new HashMap<>();
 
     public PlayerAbilityState getPlayerAbilityState(Player player) {
-        return playerAbilityStates.computeIfAbsent(player, (k) -> new PlayerAbilityState(player, plugin));
+        return playerAbilityStates.computeIfAbsent(player, () -> new PlayerAbilityState(player, plugin));
     }
+
+    public void unRegister(Player player) {
+        playerAbilityStates.remove(player);
+    }
+
+
 
     public void applySlowness(Player player) {
         getPlayerAbilityState(player).incrementSlowness();
@@ -38,6 +44,7 @@ public class AbilityManager {
                 Style.STORM.ultimateAbility(player, plugin);
                 return true;
             }
+            plugin.sendMessage(player, "<red>Ultimate is in cooldown : " + playerAbilityState.getUltimateCooldownRemaining()+"s left");
             return false;
         }
 
@@ -53,6 +60,7 @@ public class AbilityManager {
 
         // تفعيل الكولداون
         playerAbilityState.setUltimateCooldown();
+        Bukkit.getScheduler().runTaskLater(plugin, () -> plugin.sendMessage(player,Messages.ULTIMATE_COOLDOWN_ENDED,null),plugin.dataManager.getPlayerStyle(player).cooldown);
         return true;
     }
 }

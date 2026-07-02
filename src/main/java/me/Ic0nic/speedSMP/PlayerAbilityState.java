@@ -182,18 +182,25 @@ public class PlayerAbilityState {
 
     public int getUltimateCooldown() {
         if (ultimateCooldown == null) return 1201;
-        plugin.getLogger().info("getting ULTIMATE COOLDOWN ");
-        plugin.getLogger().info("the cooldown isn't null");
-        plugin.getLogger().info("the cooldown is "+(Bukkit.getCurrentTick() - ultimateCooldown.get()));
+        //plugin.getLogger().info("getting ULTIMATE COOLDOWN ");
+        //plugin.getLogger().info("the cooldown isn't null");
+        //plugin.getLogger().info("the cooldown is "+(Bukkit.getCurrentTick() - ultimateCooldown.get()));
         return Bukkit.getCurrentTick()-ultimateCooldown.get();
+    }
+
+    public double getUltimateCooldownRemaining() {
+        if (ultimateCooldown == null) return 0;
+        return Math.floor((plugin.dataManager.getPlayerStyle(player).cooldown-(Bukkit.getCurrentTick()-ultimateCooldown.get()))/2.)/10;
     }
 
     public void addDoubleSpeed() {
         doubleSpeed=true;
         plugin.dataManager.updatePlayerSpeed(player);
+        player.getWorld().spawnParticle(Particle.FLAME,player.getLocation().add(0,0.5,0),20,0.5,0.5,0.5,0.01);
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             doubleSpeed=false;
             plugin.dataManager.updatePlayerSpeed(player);
+            player.getWorld().spawnParticle(Particle.CAMPFIRE_COSY_SMOKE,player.getLocation().add(0,0.5,0),20,0.5,0.5,0.5,0.01);
         },300L);
     }
 

@@ -38,6 +38,7 @@ public class EventListener implements Listener {
     public void onPlayerQuit(PlayerQuitEvent event) {
         Player player = event.getPlayer();
         plugin.dataManager.unRegisterPlayer(player);
+        plugin.abilityManager.unRegister(player);
     }
 
     @EventHandler

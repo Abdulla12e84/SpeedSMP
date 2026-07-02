@@ -49,3 +49,5 @@ messages:
   EMBER_ULTIMATE: "<#555555>◆ <gradient:#d7af36:#93751d><bold>The flames awaken within you.</bold></gradient>"
   PHANTOM_ULTIMATE_END: "<#555555>◆ <gradient:#616e90:#3c455c><bold>Your location has been revealed.</bold></gradient>"
   EMBER_ULTIMATE_END: "<#555555>◆ <gradient:#d7af36:#93751d><bold>The flames have died out.</bold></gradient>"
+
+  ULTIMATE_COOLDOWN_ENDED: "Your ultimate is ready"

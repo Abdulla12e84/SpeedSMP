@@ -14,6 +14,7 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.UUID;
@@ -116,14 +117,38 @@ public class ActionBarListener implements Listener {
                     String romanSpeed = convertToRoman(speedLevel);
 
                     // فحص الحالات بشكل منفصل
-                    boolean hasCooldown = debugCooldowns.containsKey(player.getUniqueId()) && debugCooldowns.get(player.getUniqueId()) > 0;
+                    boolean hasCooldown = playerAbilityState.isUltimateCooldownActive();
                     boolean isPassiveReady = (speedLevel >= plugin.configManager.passiveLevelRequirement());
                     boolean hasRequiredLevelForAbility = (speedLevel >= plugin.configManager.ultimateLevelRequirement());
                     boolean isAbilityReady = hasRequiredLevelForAbility && !hasCooldown;
 
-                    // =========================================================
-                    // [1] PHANTOM Style Section
-                    // =========================================================
+
+                    StyleData styleData = phantomStyleData;
+                    if (playerStyle == Style.STORM) {
+                        styleData = stormStyleData;
+                    } else if (playerStyle == Style.EMBER) {
+                        styleData = emberStyleData;
+                    }
+
+
+                    String selectedFormat;
+                    if (!isPassiveReady) {
+                        selectedFormat = styleData.INACTIVE_PASSIVE_FORMAT;
+                    } else if (!hasRequiredLevelForAbility) {
+                        // ينتقل هنا فقط إذا كان ليفل اللاعب أقل من المطلوب للقدرة
+                        selectedFormat = styleData.INACTIVE_ABILITY_FORMAT;
+                    } else {
+                        // يستعمل الفورمات العادي حتى لو كان الكول داون يشتغل (الديباج شغال)
+                        selectedFormat = styleData.FORMAT;
+                    }
+
+                    if (selectedFormat == null) {
+                        selectedFormat = "%speed% | %passive_num% %passive_icon% | %cooldown_icons% %ability_icon%";
+                    }
+
+                    String passiveNum="";
+
+
                     if (playerStyle == Style.PHANTOM) {
                         double currentDodgeSeconds = 0.0;
                         if (playerAbilityState.hasAutoDodge()) {
@@ -133,156 +158,56 @@ public class ActionBarListener implements Listener {
                             double timeLeft = phantomDodgeTimers.get(player.getUniqueId());
                             if (timeLeft > 0.0) {
                                 currentDodgeSeconds = timeLeft;
-                                phantomDodgeTimers.put(player.getUniqueId(), Math.max(0.0, timeLeft - 0.05));
+                                phantomDodgeTimers.put(player.getUniqueId(), Math.max(0.0, timeLeft - 0.1));
                             }
                         } else {
                             phantomDodgeTimers.remove(player.getUniqueId());
                         }
 
-                        String formattedTime = String.format("%.1f", currentDodgeSeconds);
-
-                        String selectedFormat;
-                        if (!isPassiveReady) {
-                            selectedFormat = phantomStyleData.INACTIVE_PASSIVE_FORMAT;
-                        } else if (!hasRequiredLevelForAbility) {
-                            // ينتقل هنا فقط إذا كان ليفل اللاعب أقل من المطلوب للقدرة
-                            selectedFormat = phantomStyleData.INACTIVE_ABILITY_FORMAT;
-                        } else {
-                            // يستعمل الفورمات العادي حتى لو كان الكول داون يشتغل (الديباج شغال)
-                            selectedFormat = phantomStyleData.FORMAT;
-                        }
-
-                        if (selectedFormat == null) selectedFormat = "%speed% | %dodge_time% %passive_icon% | %cooldown_icons% %ability_icon%";
-
-                        String passiveIcon = phantomStyleData.PASSIVE_ICON;
-                        String activeAbilityIcon = phantomStyleData.ACTIVE_ABILITY;
-                        String inactiveAbilityIcon = phantomStyleData.INACTIVE_ABILITY;
-                        String inactiveCooldownIcon = phantomStyleData.INACTIVE_COOLDOWN;
-                        String chargedCooldownIcon = phantomStyleData.CHARGED_COOLDOWN;
-
-                        String cooldownIcon = hasCooldown ? getStyleCooldownSymbol(player, plugin, "styles.phantom", shouldUpdateCooldown)
-                                : (hasRequiredLevelForAbility ? chargedCooldownIcon : inactiveCooldownIcon);
-                        String abilityIcon = isAbilityReady ? activeAbilityIcon : inactiveAbilityIcon;
-
-                        String finalBarText = selectedFormat
-                                .replace("%speed%", romanSpeed)
-                                .replace("%dodge_time%", formattedTime)
-                                .replace("%passive_icon%", passiveIcon)
-                                .replace("%cooldown_icons%", cooldownIcon)
-                                .replace("%ability_icon%", abilityIcon);
-
-                        player.sendActionBar(MiniMessage.miniMessage().deserialize(finalBarText));
-                    }
-                    // =========================================================
-                    // [2] EMBER Style Section
-                    // =========================================================
-                    else if (playerStyle == Style.EMBER) {
-                        int sprintCharge = (int) playerAbilityState.getSprintBonusDamage();
-
-                        String selectedFormat;
-                        if (!isPassiveReady) {
-                            selectedFormat = emberStyleData.INACTIVE_PASSIVE_FORMAT;
-                        } else if (!hasRequiredLevelForAbility) {
-                            // ينتقل هنا فقط إذا كان ليفل اللاعب أقل من المطلوب للقدرة
-                            selectedFormat = emberStyleData.INACTIVE_ABILITY_FORMAT;
-                        } else {
-                            // يستعمل الفورمات العادي حتى لو كان الكول داون يشتغل (الديباج شغال)
-                            selectedFormat = emberStyleData.FORMAT;
-                        }
-
-                        if (selectedFormat == null) selectedFormat = "%speed% | %charge% %passive_icon% | %cooldown_icons% %ability_icon%";
-
-                        String passiveIcon = emberStyleData.PASSIVE_ICON;
-                        String activeAbilityIcon = emberStyleData.ACTIVE_ABILITY;
-                        String inactiveAbilityIcon = emberStyleData.INACTIVE_ABILITY;
-                        String inactiveCooldownIcon = emberStyleData.INACTIVE_COOLDOWN;
-                        String chargedCooldownIcon = emberStyleData.CHARGED_COOLDOWN;
-
-                        String cooldownIcon = hasCooldown ? getStyleCooldownSymbol(player, plugin, "styles.ember", shouldUpdateCooldown)
-                                : (hasRequiredLevelForAbility ? chargedCooldownIcon : inactiveCooldownIcon);
-                        String abilityIcon = isAbilityReady ? activeAbilityIcon : inactiveAbilityIcon;
-
-                        String finalBarText = selectedFormat
-                                .replace("%speed%", romanSpeed)
-                                .replace("%charge%", String.valueOf(sprintCharge))
-                                .replace("%passive_icon%", passiveIcon)
-                                .replace("%cooldown_icons%", cooldownIcon)
-                                .replace("%ability_icon%", abilityIcon);
-
-                        player.sendActionBar(MiniMessage.miniMessage().deserialize(finalBarText));
-                    }
-                    // =========================================================
-                    // [3] STORM Style Section
-                    // =========================================================
-                    else if (playerStyle == Style.STORM) {
-                        String selectedFormat;
-                        if (!isPassiveReady) {
-                            selectedFormat = stormStyleData.INACTIVE_PASSIVE_FORMAT;
-                        } else if (!hasRequiredLevelForAbility) {
-                            // ينتقل هنا فقط إذا كان ليفل اللاعب أقل من المطلوب للقدرة
-                            selectedFormat = stormStyleData.INACTIVE_ABILITY_FORMAT;
-                        } else {
-                            // يستعمل الفورمات العادي حتى لو كان الكول داون يشتغل (الديباج شغال)
-                            selectedFormat = stormStyleData.FORMAT;
-                        }
-
-                        if (selectedFormat == null) selectedFormat = "%speed% | %slowness% %passive_icon% | %cooldown_icons% %ability_icon%";
-
-                        String passiveIcon = stormStyleData.PASSIVE_ICON;
-                        String activeAbilityIcon = stormStyleData.ACTIVE_ABILITY;
-                        String inactiveAbilityIcon = stormStyleData.INACTIVE_ABILITY;
-                        String inactiveCooldownIcon = stormStyleData.INACTIVE_COOLDOWN;
-                        String chargedCooldownIcon = stormStyleData.CHARGED_COOLDOWN;
-
+                        passiveNum = String.format("%.1f", currentDodgeSeconds);
+                    } else if (playerStyle == Style.EMBER) {
+                        passiveNum = String.valueOf((int) playerAbilityState.getSprintBonusDamage());
+                    } else if (playerStyle == Style.STORM) {
                         int slownessLevel = playerAbilityState.getLastSlowedPlayerEffect();
-                        String slownessDisplay = slownessLevel >0 ? slownessLevel+"" : falseSlownessIcon;
-
-                        String cooldownIcon = hasCooldown ? getStyleCooldownSymbol(player, plugin, "styles.storm", shouldUpdateCooldown)
-                                : (hasRequiredLevelForAbility ? chargedCooldownIcon : inactiveCooldownIcon);
-                        String abilityIcon = isAbilityReady ? activeAbilityIcon : inactiveAbilityIcon;
-
-
-                        String finalBarText = selectedFormat
-                                .replace("%speed%", romanSpeed)
-                                .replace("%slowness%", slownessDisplay)
-                                .replace("%passive_icon%", passiveIcon)
-                                .replace("%cooldown_icons%", cooldownIcon)
-                                .replace("%ability_icon%", abilityIcon);
-
-                        player.sendActionBar(MiniMessage.miniMessage().deserialize(finalBarText));
+                        passiveNum = slownessLevel >0 ? slownessLevel+"" : falseSlownessIcon;
                     }
+
+                    String passiveIcon = styleData.PASSIVE_ICON;
+                    String activeAbilityIcon = styleData.ACTIVE_ABILITY;
+                    String inactiveAbilityIcon = styleData.INACTIVE_ABILITY;
+                    String inactiveCooldownIcon = styleData.INACTIVE_COOLDOWN;
+                    String chargedCooldownIcon = styleData.CHARGED_COOLDOWN;
+
+                    String cooldownIcon = hasCooldown ? getStyleCooldownSymbol(playerStyle,playerAbilityState, styleData.COOLDOWN_ANIMATIONS, shouldUpdateCooldown)
+                            : (hasRequiredLevelForAbility ? chargedCooldownIcon : inactiveCooldownIcon);
+                    String abilityIcon = isAbilityReady ? activeAbilityIcon : inactiveAbilityIcon;
+
+                    String finalBarText = selectedFormat
+                            .replace("%speed%", romanSpeed)
+                            .replace("%passive_num%", passiveNum)
+                            .replace("%passive_icon%", passiveIcon)
+                            .replace("%cooldown_icons%", cooldownIcon)
+                            .replace("%ability_icon%", abilityIcon);
+
+                    player.sendActionBar(MiniMessage.miniMessage().deserialize(finalBarText));
                 }
             }
         }.runTaskTimer(plugin, 0L, 2L);
     }
 
-    private String getStyleCooldownSymbol(Player player, SpeedSMP plugin, String stylePath, boolean updatePercentage) {
-        List<String> cooldownIcons = actionBarConfig.getStringList(stylePath + ".cooldown-animation");
+    private String getStyleCooldownSymbol(Style style, PlayerAbilityState PAS, List<String> cooldownIcons, boolean updatePercentage) {
 
         if (cooldownIcons.isEmpty()) {
             return "\ue491";
         }
+        double ticksPassed = PAS.getUltimateCooldown();
 
-        String symbol = cooldownIcons.get(cooldownIcons.size() - 1);
+        double percentage = 1-  (ticksPassed/style.cooldown);
 
-        if (debugCooldowns.containsKey(player.getUniqueId())) {
-            int cooldownPercentage = debugCooldowns.get(player.getUniqueId());
+        int index = (int)Math.floor(percentage * cooldownIcons.size());
 
-            if (cooldownPercentage > 0) {
-                double factor = cooldownPercentage / 100.0;
-                int index = (int) (factor * (cooldownIcons.size() - 1));
-                index = Math.max(0, Math.min(index, cooldownIcons.size() - 1));
-
-                symbol = cooldownIcons.get(index);
-
-                if (updatePercentage) {
-                    debugCooldowns.put(player.getUniqueId(), cooldownPercentage - 10);
-                }
-            } else {
-                debugCooldowns.remove(player.getUniqueId());
-            }
-        }
-        return symbol;
+        index = Math.clamp(index, 0, cooldownIcons.size()-1);
+        return cooldownIcons.get(index);
     }
 
     private String convertToRoman(int number) {
@@ -317,6 +242,9 @@ class StyleData {
         FORMAT = actionBarListener.actionBarConfig.getString(prefix + ".format", actionBarListener.defaultActionBarConfig.getString(prefix + ".format"));
         INACTIVE_PASSIVE_FORMAT = actionBarListener.actionBarConfig.getString(prefix + ".inactive-passive-format",actionBarListener.defaultActionBarConfig.getString(prefix + ".inactive-passive-format"));
         INACTIVE_ABILITY_FORMAT = actionBarListener.actionBarConfig.getString(prefix + ".inactive-ability-format",actionBarListener.defaultActionBarConfig.getString(prefix + ".inactive-ability-format"));
-        COOLDOWN_ANIMATIONS = actionBarListener.actionBarConfig.getStringList(prefix + ".cooldown-animations");
+        COOLDOWN_ANIMATIONS = actionBarListener.actionBarConfig.getStringList(prefix + ".cooldown-animation");
+        if (COOLDOWN_ANIMATIONS.isEmpty()) {
+            COOLDOWN_ANIMATIONS = actionBarListener.defaultActionBarConfig.getStringList(prefix + ".cooldown-animation");
+        }
     }
 }

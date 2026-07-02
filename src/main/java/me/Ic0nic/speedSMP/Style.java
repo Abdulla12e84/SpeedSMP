@@ -2,6 +2,7 @@ package me.Ic0nic.speedSMP;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.Particle;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
@@ -14,8 +15,9 @@ import org.bukkit.util.Vector;
 public enum Style {
     STORM(1200) {
         @Override
-        public boolean ultimateAbility(Player player, SpeedSMP plugin) {
-            LivingEntity entity = null;
+        public boolean ultimateAbility(Player player, SpeedSMP plugin)  {
+
+            LivingEntity entity =  null;
             boolean isChained = plugin.abilityManager.getPlayerAbilityState(player).getUltimateCooldown() <= 30;
             double closestAngle = plugin.configManager.stormUltimateAngleTolerance();
             if (isChained) closestAngle = plugin.configManager.stormUltimateChainedAngleTolerance();
@@ -63,13 +65,21 @@ public enum Style {
     PHANTOM(1200) {
         @Override
         public boolean ultimateAbility(Player player, SpeedSMP plugin) {
-            for (Player p : Bukkit.getOnlinePlayers()) p.hideEntity(plugin, player);
-            Bukkit.getScheduler().runTaskLater(plugin, () -> {
-                for (Player p : Bukkit.getOnlinePlayers()) p.showPlayer(plugin, player);
-                player.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING, 200, 0));
+            for (Player p : Bukkit.getOnlinePlayers()) {
+                p.hideEntity(plugin, player);
+            }
+
+            player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 200, 1));
+            player.getWorld().spawnParticle(Particle.EXPLOSION_EMITTER,player.getLocation(),10,0.5,0.5,0.5);
+            Bukkit.getScheduler().runTaskLater(plugin , () -> {
+                for (Player p : Bukkit.getOnlinePlayers()) {
+                    p.showPlayer(plugin, player);
+                }
                 plugin.playSound(player, Sounds.PHANTOM_ULTIMATE_END);
                 plugin.sendMessage(player, Messages.PHANTOM_ULTIMATE_END, null);
-            }, 200L);
+                player.getWorld().spawnParticle(Particle.EXPLOSION_EMITTER,player.getLocation(),10,0.5,0.5,0.5);
+                player.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING,200,0));
+            },200L);
             return true;
         }
 
