@@ -117,7 +117,7 @@ public class ActionBarListener implements Listener {
                     String romanSpeed = convertToRoman(speedLevel);
 
                     // فحص الحالات بشكل منفصل
-                    boolean hasCooldown = debugCooldowns.containsKey(player.getUniqueId()) && debugCooldowns.get(player.getUniqueId()) > 0;
+                    boolean hasCooldown = playerAbilityState.isUltimateCooldownActive();
                     boolean isPassiveReady = (speedLevel >= plugin.configManager.passiveLevelRequirement());
                     boolean hasRequiredLevelForAbility = (speedLevel >= plugin.configManager.ultimateLevelRequirement());
                     boolean isAbilityReady = hasRequiredLevelForAbility && !hasCooldown;
@@ -178,7 +178,7 @@ public class ActionBarListener implements Listener {
                     String inactiveCooldownIcon = styleData.INACTIVE_COOLDOWN;
                     String chargedCooldownIcon = styleData.CHARGED_COOLDOWN;
 
-                    String cooldownIcon = hasCooldown ? getStyleCooldownSymbol(player, styleData.COOLDOWN_ANIMATIONS, shouldUpdateCooldown)
+                    String cooldownIcon = hasCooldown ? getStyleCooldownSymbol(playerStyle,playerAbilityState, styleData.COOLDOWN_ANIMATIONS, shouldUpdateCooldown)
                             : (hasRequiredLevelForAbility ? chargedCooldownIcon : inactiveCooldownIcon);
                     String abilityIcon = isAbilityReady ? activeAbilityIcon : inactiveAbilityIcon;
 
@@ -195,32 +195,19 @@ public class ActionBarListener implements Listener {
         }.runTaskTimer(plugin, 0L, 2L);
     }
 
-    private String getStyleCooldownSymbol(Player player, List<String> cooldownIcons, boolean updatePercentage) {
+    private String getStyleCooldownSymbol(Style style, PlayerAbilityState PAS, List<String> cooldownIcons, boolean updatePercentage) {
 
         if (cooldownIcons.isEmpty()) {
             return "\ue491";
         }
+        double ticksPassed = PAS.getUltimateCooldown();
 
-        String symbol = cooldownIcons.get(cooldownIcons.size() - 1);
+        double percentage = 1-  (ticksPassed/style.cooldown);
 
-        if (debugCooldowns.containsKey(player.getUniqueId())) {
-            int cooldownPercentage = debugCooldowns.get(player.getUniqueId());
+        int index = (int)Math.floor(percentage * cooldownIcons.size());
 
-            if (cooldownPercentage > 0) {
-                double factor = cooldownPercentage / 100.0;
-                int index = (int) (factor * (cooldownIcons.size() - 1));
-                index = Math.max(0, Math.min(index, cooldownIcons.size() - 1));
-
-                symbol = cooldownIcons.get(index);
-
-                if (updatePercentage) {
-                    debugCooldowns.put(player.getUniqueId(), cooldownPercentage - 10);
-                }
-            } else {
-                debugCooldowns.remove(player.getUniqueId());
-            }
-        }
-        return symbol;
+        index = Math.clamp(index, 0, cooldownIcons.size()-1);
+        return cooldownIcons.get(index);
     }
 
     private String convertToRoman(int number) {
@@ -255,6 +242,9 @@ class StyleData {
         FORMAT = actionBarListener.actionBarConfig.getString(prefix + ".format", actionBarListener.defaultActionBarConfig.getString(prefix + ".format"));
         INACTIVE_PASSIVE_FORMAT = actionBarListener.actionBarConfig.getString(prefix + ".inactive-passive-format",actionBarListener.defaultActionBarConfig.getString(prefix + ".inactive-passive-format"));
         INACTIVE_ABILITY_FORMAT = actionBarListener.actionBarConfig.getString(prefix + ".inactive-ability-format",actionBarListener.defaultActionBarConfig.getString(prefix + ".inactive-ability-format"));
-        COOLDOWN_ANIMATIONS = actionBarListener.actionBarConfig.getStringList(prefix + ".cooldown-animations");
+        COOLDOWN_ANIMATIONS = actionBarListener.actionBarConfig.getStringList(prefix + ".cooldown-animation");
+        if (COOLDOWN_ANIMATIONS.isEmpty()) {
+            COOLDOWN_ANIMATIONS = actionBarListener.defaultActionBarConfig.getStringList(prefix + ".cooldown-animation");
+        }
     }
 }

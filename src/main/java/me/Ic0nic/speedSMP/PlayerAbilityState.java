@@ -181,9 +181,9 @@ public class PlayerAbilityState {
 
     public int getUltimateCooldown() {
         if (ultimateCooldown == null) return 1201;
-        plugin.getLogger().info("getting ULTIMATE COOLDOWN ");
-        plugin.getLogger().info("the cooldown isn't null");
-        plugin.getLogger().info("the cooldown is "+(Bukkit.getCurrentTick() - ultimateCooldown.get()));
+        //plugin.getLogger().info("getting ULTIMATE COOLDOWN ");
+        //plugin.getLogger().info("the cooldown isn't null");
+        //plugin.getLogger().info("the cooldown is "+(Bukkit.getCurrentTick() - ultimateCooldown.get()));
         return Bukkit.getCurrentTick()-ultimateCooldown.get();
     }
 

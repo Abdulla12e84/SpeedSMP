@@ -39,3 +39,4 @@ messages:
   STARTER_STYLE: "Your starter style is {style}"
 
   MAX_SPEED_REACHED: "§cYou have already reached the maximum speed level!"
+  ULTIMATE_COOLDOWN_ENDED: "Your ultimate is ready"

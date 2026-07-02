@@ -67,6 +67,8 @@ public class AbilityManager {
         if (!plugin.dataManager.getPlayerStyle(player).ultimateAbility(player, plugin)) return false;
         plugin.sendMessage(player,"ULTIMATE ACTIVATED!");
         getPlayerAbilityState(player).setUltimateCooldown();
+        Bukkit.getScheduler().runTaskLater(plugin, () -> plugin.sendMessage(player,Messages.ULTIMATE_COOLDOWN_ENDED,null),plugin.dataManager.getPlayerStyle(player).cooldown);
+
         return true;
     }
 }
