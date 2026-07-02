@@ -13,71 +13,54 @@ import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.Vector;
 
 public enum Style {
-    // cooldown is in ticks, 60 secs is 1200 ticks
     STORM(1200) {
         @Override
         public boolean ultimateAbility(Player player, SpeedSMP plugin)  {
 
             LivingEntity entity =  null;
             boolean isChained = plugin.abilityManager.getPlayerAbilityState(player).getUltimateCooldown() <= 30;
-            double closestAngle = plugin.configManager.stormUltimateAngleTolerance(); // degrees
-            if (isChained)
-                closestAngle = plugin.configManager.stormUltimateChainedAngleTolerance();
+            double closestAngle = plugin.configManager.stormUltimateAngleTolerance();
+            if (isChained) closestAngle = plugin.configManager.stormUltimateChainedAngleTolerance();
 
-            for (Entity current: player.getNearbyEntities(15, 15, 15)) {
+            for (Entity current : player.getNearbyEntities(15, 15, 15)) {
                 if (!(current instanceof LivingEntity)) continue;
-
-                Vector toTarget = current.getLocation().toVector()
-                        .subtract(player.getLocation().toVector()).normalize();
+                Vector toTarget = current.getLocation().toVector().subtract(player.getLocation().toVector()).normalize();
                 Vector lookDir = player.getLocation().getDirection();
-
                 double angle = Math.toDegrees(Math.acos(toTarget.dot(lookDir)));
                 if (angle < closestAngle && player.hasLineOfSight(current)) {
                     closestAngle = angle;
-                    entity = (LivingEntity)current;
+                    entity = (LivingEntity) current;
                 }
-            } player.getTargetEntity(10);
-
-
+            }
             if (entity == null) {
-                plugin.sendMessage(player, " missed hahaha");
-                return true;}
-
-            plugin.sendMessage(player, "The Difference in angle is " + closestAngle);
+                plugin.sendMessage(player, Messages.MISSED_STORM_ULTIMATE, null);
+                return true;
+            }
             Location loc = player.getLocation();
             loc.set(entity.getLocation().x(), entity.getLocation().y(), entity.getLocation().z());
             player.teleport(loc);
             player.getWorld().strikeLightningEffect(entity.getLocation());
-            if (isChained)
-                entity.setHealth(Math.max(0,entity.getHealth() - (entity.getAttribute(Attribute.MAX_HEALTH).getValue()*0.15)));
-            else
-                entity.setHealth(Math.max(0,entity.getHealth() - (entity.getAttribute(Attribute.MAX_HEALTH).getValue()*0.25)));
-
-            plugin.getLogger().info("Ultimate Damage" +Math.max(0,entity.getAttribute(Attribute.MAX_HEALTH).getValue()*0.25));
+            if (isChained) entity.setHealth(Math.max(0, entity.getHealth() - (entity.getAttribute(Attribute.MAX_HEALTH).getValue() * 0.15)));
+            else entity.setHealth(Math.max(0, entity.getHealth() - (entity.getAttribute(Attribute.MAX_HEALTH).getValue() * 0.25)));
             entity.damage(0.1, player);
-
-            float yaw = (float)Math.toRadians(loc.getYaw() + (Math.random()*180-90)); // 0 for now, but originally 45
-
-
-            entity.setVelocity(entity.getVelocity().add(new Vector(-Math.sin(yaw),1,Math.cos(yaw))));
+            float yaw = (float) Math.toRadians(loc.getYaw() + (Math.random() * 180 - 90));
+            entity.setVelocity(entity.getVelocity().add(new Vector(-Math.sin(yaw), 1, Math.cos(yaw))));
             plugin.abilityManager.getPlayerAbilityState(player).setChainAttack(Bukkit.getCurrentTick());
-
             return true;
         }
 
         @Override
-        public void applyPassive(Player player,EntityDamageByEntityEvent event, SpeedSMP plugin) {
-
-
-            if (event.getDamager() == player) {
-                if (event.getEntity() instanceof Player victim) {
-                    plugin.abilityManager.applySlowness(victim);
-                    plugin.abilityManager.getPlayerAbilityState(player).updateLastSlowedPlayer(victim);
-                    plugin.sendMessage(player, "Slowness applied");
-                }
-
+        public void applyPassive(Player player, EntityDamageByEntityEvent event, SpeedSMP plugin) {
+            if (event.getDamager() == player && event.getEntity() instanceof Player victim) {
+                plugin.abilityManager.applySlowness(victim);
+                plugin.abilityManager.getPlayerAbilityState(player).updateLastSlowedPlayer(victim);
             }
         }
+
+        @Override
+        public Sounds getUltimateSound() { return Sounds.STORM_ULTIMATE; }
+        @Override
+        public Messages getUltimateMessage() { return Messages.STORM_ULTIMATE; }
     },
     PHANTOM(1200) {
         @Override
@@ -92,6 +75,8 @@ public enum Style {
                 for (Player p : Bukkit.getOnlinePlayers()) {
                     p.showPlayer(plugin, player);
                 }
+                plugin.playSound(player, Sounds.PHANTOM_ULTIMATE_END);
+                plugin.sendMessage(player, Messages.PHANTOM_ULTIMATE_END, null);
                 player.getWorld().spawnParticle(Particle.EXPLOSION_EMITTER,player.getLocation(),10,0.5,0.5,0.5);
                 player.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING,200,0));
             },200L);
@@ -99,69 +84,57 @@ public enum Style {
         }
 
         @Override
-        public void applyPassive(Player player,EntityDamageByEntityEvent event, SpeedSMP plugin) {
+        public void applyPassive(Player player, EntityDamageByEntityEvent event, SpeedSMP plugin) {
             PlayerAbilityState playerAbilityState = plugin.abilityManager.getPlayerAbilityState(player);
             if (event.getEntity() == player) {
-                // If phantom is one being hit
-
-                // Autododge (if possible)
-
-                if (playerAbilityState.hasAutoDodge()) {
-                    event.setCancelled(true);
-                    playerAbilityState.removeAutoDodge();
-                    return;
-                }
-                // Reset Hit Counter
+                if (playerAbilityState.hasAutoDodge()) { event.setCancelled(true); playerAbilityState.removeAutoDodge(); return; }
                 playerAbilityState.removeHitCount();
-
-
             } else if (event.getDamager() == player) {
-                // if phantom is the attacker
                 playerAbilityState.incrementHitCount();
-                if (playerAbilityState.getUltimateCooldown() <= 200) {
-                    event.setDamage(event.getDamage() * 0.5);
-                }
+                if (playerAbilityState.getUltimateCooldown() <= 200) event.setDamage(event.getDamage() * 0.5);
             }
         }
+
+        @Override
+        public Sounds getUltimateSound() { return Sounds.PHANTOM_ULTIMATE; }
+        @Override
+        public Messages getUltimateMessage() { return Messages.PHANTOM_ULTIMATE; }
     },
     EMBER(1200) {
         @Override
         public boolean ultimateAbility(Player player, SpeedSMP plugin) {
             plugin.abilityManager.getPlayerAbilityState(player).addDoubleSpeed();
+            Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                plugin.playSound(player, Sounds.EMBER_ULTIMATE_END);
+                plugin.sendMessage(player, Messages.EMBER_ULTIMATE_END, null);
+
+
+
+            }, 300L);
+
             return true;
         }
 
         @Override
-        public void applyPassive(Player player,EntityDamageByEntityEvent event, SpeedSMP plugin) {
+        public void applyPassive(Player player, EntityDamageByEntityEvent event, SpeedSMP plugin) {
             PlayerAbilityState playerAbilityState = plugin.abilityManager.getPlayerAbilityState(player);
-            if (event.getEntity() == player) {
-                // If ember is one being hit
-
-                if (player.isSprinting())
-                    playerAbilityState.sprintStarted();
-
-            } else if (event.getDamager() == player) {
-                // if ember is the attacker
+            if (event.getEntity() == player && player.isSprinting()) playerAbilityState.sprintStarted();
+            else if (event.getDamager() == player) {
                 event.setDamage(event.getDamage() + playerAbilityState.getSprintBonusDamage());
                 playerAbilityState.sprintEnded();
-                //plugin.sendMessage(attacker,"applied damage");
-
             }
         }
+
+        @Override
+        public Sounds getUltimateSound() { return Sounds.EMBER_ULTIMATE; }
+        @Override
+        public Messages getUltimateMessage() { return Messages.EMBER_ULTIMATE; }
     };
 
-
-
-    Style(int cooldown) {
-        this.cooldown = cooldown;
-    }
-
+    Style(int cooldown) { this.cooldown = cooldown; }
     public final int cooldown;
-
     public abstract boolean ultimateAbility(Player player, SpeedSMP plugin);
-
-    public abstract void applyPassive(Player player, EntityDamageByEntityEvent event, SpeedSMP plugin); // When a player hit happens
+    public abstract void applyPassive(Player player, EntityDamageByEntityEvent event, SpeedSMP plugin);
+    public abstract Sounds getUltimateSound();
+    public abstract Messages getUltimateMessage();
 }
-
-
-

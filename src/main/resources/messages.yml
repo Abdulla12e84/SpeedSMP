@@ -4,39 +4,50 @@
 messages:
   # Triggered when a player runs '/speedsmp view' to check their own stats.
   # {level}: The player's current speed level | {style}: The player's active action bar style.
-  VIEW: "Your speed is {level} with {style} Style"
+  VIEW: "<#555555>◆ <white>Speed Level:</white> <gradient:#12D1E2:#AEC4CA>{level}</gradient> <dark_gray>•</dark_gray> <white>Style:</white> <gradient:#12D1E2:#AEC4CA>{style}</gradient>"
 
   # Triggered when an admin/player checks someone else's stats using '/speedsmp view <player>'.
-  # {target}: The target player's name | {targetLevel}: Their speed | {targetStyle}: Their style.
-  VIEW_OTHER: "{target}'s speed is {targetLevel} with {targetStyle} Style"
+  # {target}: The target player's name | {targetLevel}: Their speed level | {targetStyle}: Their active style.
+  VIEW_OTHER: "<#555555>◆ <gradient:#12D1E2:#AEC4CA>{target}</gradient><white>'s Speed</white> <dark_gray>•</dark_gray> <white>Level:</white> <gradient:#12D1E2:#AEC4CA>{targetLevel}</gradient> <dark_gray>•</dark_gray> <white>Style:</white> <gradient:#12D1E2:#AEC4CA>{targetStyle}</gradient>"
 
   # Triggered when an admin successfully changes a player's speed via '/speedsmp setspeed <player> <amount>'.
   # {target}: The target player's name | {targetLevel}: The new speed level assigned to them.
-  SET_SPEED: "{target}'s speed is set to {targetLevel}"
+  SET_SPEED: "<#555555>◆ <white>Updated</white> <gradient:#12D1E2:#AEC4CA>{target}</gradient><white>'s speed to</white> <gradient:#12D1E2:#AEC4CA>{targetLevel}</gradient><white>.</white>"
 
   # Triggered when an admin successfully changes a player's style via '/speedsmp setstyle <player> <style>'.
-  # {target}: The target player's name | {targetStyle}: The name of the newly set style.
-  SET_STYLE: "{target}'s style is set to {targetStyle}"
+  # {target}: The target player's name | {targetStyle}: The newly assigned style.
+  SET_STYLE: "<#555555>◆ <white>Updated</white> <gradient:#12D1E2:#AEC4CA>{target}</gradient><white>'s style to</white> <gradient:#12D1E2:#AEC4CA>{targetStyle}</gradient><white>.</white>"
 
-  # Triggered when a player successfully converts their speed into an item using '/speedsmp withdraw <amount>'.
+  # Triggered when a player successfully converts their speed into a Speed Jar using '/speedsmp withdraw <amount>'.
   # {level}: The player's remaining speed level after the withdrawal.
-  WITHDRAW: "You withdrew speed point! Your new speed is set to {level}"
+  WITHDRAW: "<#555555>◆ <white>Speed withdrawn.</white> <white>Current Level:</white> <gradient:#12D1E2:#AEC4CA>{level}</gradient>"
 
-  # Triggered for the killer when they defeat another player and steal/gain speed from them.
-  # {level}: The killer's new, increased speed level.
-  KILL: "You got a kill! Your new speed level is {level}"
+  # Triggered for the killer when they defeat another player and gain speed.
+  # {level}: The killer's new speed level.
+  KILL: "<#555555>◆ <green>Speed gained.</green> <white>Current Level:</white> <gradient:#12D1E2:#AEC4CA>{level}</gradient>"
 
-  # Triggered for the victim when they die and lose a portion of their speed.
-  # {level}: The dead player's new, decreased speed level.
-  DIE: "You died! Your new speed level is {level}"
+  # Triggered for the victim when they die and lose speed.
+  # {level}: The player's new speed level after death.
+  DIE: "<#555555>◆ <red>Speed lost.</red> <white>Current Level:</white> <gradient:#12D1E2:#AEC4CA>{level}</gradient>"
 
-  # Triggered when a player right-clicks and consumes a Speed Jar from their inventory to claim its speed.
-  # {level}: The player's new total speed level after consuming the jar.
-  USE_SPEED_JAR: "You have consumed a speed jar, your new level is {level}"
+  # Triggered when a player consumes a Speed Jar.
+  # {level}: The player's new total speed level.
+  USE_SPEED_JAR: "<#555555>◆ <white>Speed Jar consumed.</white> <white>Current Level:</white> <gradient:#12D1E2:#AEC4CA>{level}</gradient>"
 
-  # Triggered when a player first join
-  # {style}: The player's active action bar style.
-  STARTER_STYLE: "Your starter style is {style}"
+  # Triggered when a player joins the server for the first time.
+  # {style}: The player's style.
+  STARTER_STYLE: "<#555555>◆ <white>Your starter style is</white> <gradient:#12D1E2:#AEC4CA>{style}</gradient><white>.</white>"
 
-  MAX_SPEED_REACHED: "§cYou have already reached the maximum speed level!"
+  # Triggered when a player tries to exceed the maximum speed level.
+  MAX_SPEED_REACHED: "<#555555>◆ <red>You have reached the maximum speed level.</red>"
+
+  ERROR_MESSAGE: "&c◆ Error &8» &f%message%"
+  SUCCESS_MESSAGE: "&a◆ Success &8» &f%message%"
+  MISSED_STORM_ULTIMATE: "<#555555>◆ <gradient:#1065C4:#25A0B1><bold>Your storm missed its target.</bold></gradient>"
+  STORM_ULTIMATE: "<#555555>◆ <gradient:#1065C4:#25A0B1><bold>The storm answers your call.</bold></gradient>"
+  PHANTOM_ULTIMATE: "<#555555>◆ <gradient:#616e90:#3c455c><bold>You step into the shadows.</bold></gradient>"
+  EMBER_ULTIMATE: "<#555555>◆ <gradient:#d7af36:#93751d><bold>The flames awaken within you.</bold></gradient>"
+  PHANTOM_ULTIMATE_END: "<#555555>◆ <gradient:#616e90:#3c455c><bold>Your location has been revealed.</bold></gradient>"
+  EMBER_ULTIMATE_END: "<#555555>◆ <gradient:#d7af36:#93751d><bold>The flames have died out.</bold></gradient>"
+
   ULTIMATE_COOLDOWN_ENDED: "Your ultimate is ready"
