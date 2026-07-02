@@ -51,17 +51,15 @@ public class SoundsManager {
         }
     }
 
-    @SuppressWarnings("deprecation")
     private Sound getSoundFromId(String id) {
         try {
             if (id.contains(":")) {
                 NamespacedKey key = NamespacedKey.fromString(id.toLowerCase());
                 if (key != null) {
-                    Sound sound = Registry.SOUNDS.get(key);
-                    if (sound != null) return sound;
+                    return Registry.SOUNDS.get(key);
                 }
             }
-            return Sound.valueOf(id.toUpperCase().replace(".", "_"));
+            return null;
         } catch (Exception e) { return null; }
     }
 
