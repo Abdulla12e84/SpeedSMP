@@ -41,6 +41,7 @@ messages:
   # Triggered when a player tries to exceed the maximum speed level.
   MAX_SPEED_REACHED: "<#555555>◆ <red>You have reached the maximum speed level.</red>"
 
+  # for the ultimate abilitys
   ERROR_MESSAGE: "&c◆ Error &8» &f%message%"
   SUCCESS_MESSAGE: "&a◆ Success &8» &f%message%"
   MISSED_STORM_ULTIMATE: "<#555555>◆ <gradient:#1065C4:#25A0B1><bold>Your storm missed its target.</bold></gradient>"
@@ -49,5 +50,4 @@ messages:
   EMBER_ULTIMATE: "<#555555>◆ <gradient:#d7af36:#93751d><bold>The flames awaken within you.</bold></gradient>"
   PHANTOM_ULTIMATE_END: "<#555555>◆ <gradient:#616e90:#3c455c><bold>Your location has been revealed.</bold></gradient>"
   EMBER_ULTIMATE_END: "<#555555>◆ <gradient:#d7af36:#93751d><bold>The flames have died out.</bold></gradient>"
-
-  ULTIMATE_COOLDOWN_ENDED: "Your ultimate is ready"
+  ULTIMATE_COOLDOWN_ENDED: "<#555555>◆ <white>Your ultimate is </white><gradient:#28A061:#84EC87>ready</gradient>"

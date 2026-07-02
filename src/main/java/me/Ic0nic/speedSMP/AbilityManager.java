@@ -14,14 +14,13 @@ public class AbilityManager {
     private final HashMap<Player, PlayerAbilityState> playerAbilityStates = new HashMap<>();
 
     public PlayerAbilityState getPlayerAbilityState(Player player) {
-        return playerAbilityStates.computeIfAbsent(player, () -> new PlayerAbilityState(player, plugin));
+        // التصحيح: أضفنا (k -> ...) لاستقبال المفتاح (اللاعب)
+        return playerAbilityStates.computeIfAbsent(player, k -> new PlayerAbilityState(player, plugin));
     }
 
     public void unRegister(Player player) {
         playerAbilityStates.remove(player);
     }
-
-
 
     public void applySlowness(Player player) {
         getPlayerAbilityState(player).incrementSlowness();
@@ -56,11 +55,18 @@ public class AbilityManager {
 
         // إرسال الرسالة والصوت المخصصين لكل ستايل
         plugin.sendMessage(player, style.getUltimateMessage(), null);
-        plugin.playSound(player, style.getUltimateSound());
+
+        // تعديل: استخدام الـ soundsManager مباشرة كما هو موجود في SpeedSMP.java الخاص بك
+        if (plugin.soundsManager != null) {
+            plugin.soundsManager.playSound(player, style.getUltimateSound());
+        }
 
         // تفعيل الكولداون
         playerAbilityState.setUltimateCooldown();
-        Bukkit.getScheduler().runTaskLater(plugin, () -> plugin.sendMessage(player,Messages.ULTIMATE_COOLDOWN_ENDED,null),plugin.dataManager.getPlayerStyle(player).cooldown);
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            plugin.sendMessage(player, Messages.ULTIMATE_COOLDOWN_ENDED, null);
+        }, plugin.dataManager.getPlayerStyle(player).cooldown);
+
         return true;
     }
 }

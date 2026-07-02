@@ -9,6 +9,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.components.CustomModelDataComponent;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -55,7 +56,9 @@ public final class SpeedSMP extends JavaPlugin {
         ItemMeta meta = item.getItemMeta();
         meta.displayName(Component.text("Speed Jar", NamedTextColor.AQUA));
         meta.lore(List.of(Component.text("Right click to get a speed point", NamedTextColor.GRAY)));
-        meta.setCustomModelData(1);
+        CustomModelDataComponent speedJarCmd = meta.getCustomModelDataComponent();
+        speedJarCmd.setFloats(List.of(1.0f));
+        meta.setCustomModelDataComponent(speedJarCmd);
         meta.getPersistentDataContainer().set(speedPointKey, PersistentDataType.BOOLEAN, true);
         item.setItemMeta(meta);
         return item;
@@ -66,7 +69,9 @@ public final class SpeedSMP extends JavaPlugin {
         ItemMeta meta = item.getItemMeta();
         meta.displayName(Component.text("Style Reroll", NamedTextColor.AQUA));
         meta.lore(List.of(Component.text("Right click to randomly change your style", NamedTextColor.GRAY)));
-        meta.setCustomModelData(2);
+        CustomModelDataComponent styleRerollCmd = meta.getCustomModelDataComponent();
+        styleRerollCmd.setFloats(List.of(2.0f));
+        meta.setCustomModelDataComponent(styleRerollCmd);
         meta.getPersistentDataContainer().set(styleRerollKey, PersistentDataType.BOOLEAN, true);
         item.setItemMeta(meta);
         return item;
