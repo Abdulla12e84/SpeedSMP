@@ -19,6 +19,7 @@ public class DataManager {
     private YamlConfiguration data;
     private final HashMap<UUID, Integer> speedStats = new HashMap<>();
     private final HashMap<UUID, Style> styleStats = new HashMap<>();
+    private final HashMap<UUID, Boolean> ultimateHotkeyStats = new HashMap<>();
 
     public  DataManager(SpeedSMP plugin) {
         this.plugin = plugin;
@@ -56,6 +57,10 @@ public class DataManager {
 
         for (Map.Entry<UUID, Style> entry : styleStats.entrySet()) {
             this.data.set(entry.getKey().toString() + ".style", entry.getValue().toString());
+        }
+
+        for (Map.Entry<UUID, Boolean> entry : ultimateHotkeyStats.entrySet()) {
+            this.data.set(entry.getKey().toString() + ".ultimateHotkeyEnabled", entry.getValue());
         }
 
         try {
@@ -112,6 +117,8 @@ public class DataManager {
 
         }
 
+        ultimateHotkeyStats.put(player.getUniqueId(), data.getBoolean(player.getUniqueId().toString() + ".ultimateHotkeyEnabled", true));
+
         updatePlayerSpeed(player);
     }
 
@@ -124,5 +131,15 @@ public class DataManager {
     public void rerollStyle(Player player) {
         Style style = Style.values()[(new Random()).nextInt(Style.values().length)];
         styleStats.put(player.getUniqueId(), style);
+    }
+
+    public boolean isUltimateHotkeyEnabled(Player player) { // whether shift+F activates the ultimate for this player
+        return ultimateHotkeyStats.getOrDefault(player.getUniqueId(), true);
+    }
+
+    public boolean toggleUltimateHotkey(Player player) { // flips the preference and returns the new state
+        boolean newState = !isUltimateHotkeyEnabled(player);
+        ultimateHotkeyStats.put(player.getUniqueId(), newState);
+        return newState;
     }
 }

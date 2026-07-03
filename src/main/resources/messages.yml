@@ -36,7 +36,7 @@ messages:
 
   # Triggered when a player consumes a Style Reroll.
   # {style}: The player's new style.
-  USE_STYLE_REROLL: "<#555555>◆ <white>You have used a style reroll, your new style is</white> <gradient:#12D1E2:#AEC4CA>{style}</gradient><white>.</white>";
+  USE_STYLE_REROLL: "<#555555>◆ <white>You have used a style reroll, your new style is</white> <gradient:#12D1E2:#AEC4CA>{style}</gradient><white>.</white>"
 
   # Triggered when a player joins the server for the first time.
   # {style}: The player's style.
@@ -55,3 +55,13 @@ messages:
   PHANTOM_ULTIMATE_END: "<#555555>◆ <gradient:#616e90:#3c455c><bold>Your location has been revealed.</bold></gradient>"
   EMBER_ULTIMATE_END: "<#555555>◆ <gradient:#d7af36:#93751d><bold>The flames have died out.</bold></gradient>"
   ULTIMATE_COOLDOWN_ENDED: "<#555555>◆ <white>Your ultimate is </white><gradient:#28A061:#84EC87>ready</gradient>"
+
+  # Triggered when a player tries to use their ultimate while it's still on cooldown.
+  # {time}: Seconds remaining until the ultimate is ready again.
+  ULTIMATE_COOLDOWN: "<#555555><red><bold>◆ Ultimate is in cooldown :</bold> </red><gradient:#D14C4C:#E28A8A>{time}</gradient><red>s left</red>"
+
+  # Triggered when a player runs '/speedsmp togglehotkey' and it becomes enabled.
+  ULTIMATE_HOTKEY_ENABLED: "<#555555>◆ <white>Shift + F ultimate activation is now </white><gradient:#28A061:#84EC87>enabled</gradient><white>.</white>"
+
+  # Triggered when a player runs '/speedsmp togglehotkey' and it becomes disabled.
+  ULTIMATE_HOTKEY_DISABLED: "<#555555>◆ <white>Shift + F ultimate activation is now </white><gradient:#D14C4C:#E28A8A>disabled</gradient><white>. Use </white><gradient:#12D1E2:#AEC4CA>/speedsmp activateultimate</gradient><white> instead.</white>"

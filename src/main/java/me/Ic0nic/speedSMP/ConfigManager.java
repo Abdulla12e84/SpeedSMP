@@ -92,8 +92,8 @@ public class ConfigManager {
             for (int i = 0; i < 3; i++) {
                 materials = config.getStringList("recipes.speed-jar."+rowNames[i]);
                 for (int j = 0; j < 3; j++) {
-                    recipe.setIngredient(current,Material.getMaterial(materials.get(j)));
-                    recipeSpeedJarInv.setItem(2+j+(i*9),new ItemStack(Material.getMaterial(materials.get(j))));
+                    recipe.setIngredient(current,Material.matchMaterial(materials.get(j)));
+                    recipeSpeedJarInv.setItem(2+j+(i*9),new ItemStack(Material.matchMaterial(materials.get(j))));
                     current++;
                 }
             }
@@ -108,8 +108,8 @@ public class ConfigManager {
             for (int i = 0; i < 3; i++) {
                 materials = config.getStringList("recipes.style-reroll."+rowNames[i]);
                 for (int j = 0; j < 3; j++) {
-                    recipe.setIngredient(current,Material.getMaterial(materials.get(j)));
-                    recipeStyleRerollInv.setItem(2+j+(i*9),new ItemStack(Material.getMaterial(materials.get(j))));
+                    recipe.setIngredient(current,Material.matchMaterial(materials.get(j)));
+                    recipeStyleRerollInv.setItem(2+j+(i*9),new ItemStack(Material.matchMaterial(materials.get(j))));
                     current++;
                 }
             }
@@ -212,7 +212,7 @@ public class ConfigManager {
             try {
                 // Material
                 String materialName = itemSection.getString("material", "STONE");
-                Material material = Material.getMaterial(materialName.toUpperCase());
+                Material material = Material.matchMaterial(materialName.toUpperCase());
                 if (material == null) {
                     plugin.getLogger().warning("[info_menu] Invalid material '" + materialName + "' for item '" + key + "', skipping.");
                     continue;
@@ -254,7 +254,9 @@ public class ConfigManager {
                 // Custom model data
                 int customModelData = itemSection.getInt("custom-model-data", 0);
                 if (customModelData != 0) {
-                    meta.setCustomModelData(customModelData);
+                    org.bukkit.inventory.meta.components.CustomModelDataComponent cmd = meta.getCustomModelDataComponent();
+                    cmd.setFloats(List.of((float) customModelData));
+                    meta.setCustomModelDataComponent(cmd);
                 }
 
                 // Glowing effect - uses enchantment glint override (Paper 1.20.5+)

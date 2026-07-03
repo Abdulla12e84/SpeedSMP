@@ -43,7 +43,8 @@ public class AbilityManager {
                 Style.STORM.ultimateAbility(player, plugin);
                 return true;
             }
-            plugin.sendMessage(player, "<red>Ultimate is in cooldown : " + playerAbilityState.getUltimateCooldownRemaining()+"s left");
+            plugin.sendMessage(player, Messages.ULTIMATE_COOLDOWN, null);
+            plugin.playSound(player, Sounds.STILL_COOLDOWN);
             return false;
         }
 
