@@ -67,18 +67,18 @@ public class PlayerAbilityState {
                 lastHit = new HitCount(0, -1);
 
             if (lastHit.timeDifference() >= 30) { // if last hit was too long ago
-                plugin.sendMessage(player, "Difference " + lastHit.timeDifference());
+                //plugin.sendMessage(player, "Difference " + lastHit.timeDifference());
                 lastHit = new HitCount(1, Bukkit.getCurrentTick());
             } else { // if a valid hit
                 if (lastHit.hitNum() == 2) { // aka, about to be 3
                     addAutoDodge();
-                    plugin.sendMessage(player, "Difference " + lastHit.timeDifference());
+                    //plugin.sendMessage(player, "Difference " + lastHit.timeDifference());
                     lastHit =  null;
                     //plugin.sendMessage(attacker, "earned your autododge");
 
                 } else {
                     //plugin.sendMessage(attacker, "your combo counter is " + (lastRecord.hitNum()+1));
-                    plugin.sendMessage(player, "Difference " + lastHit.timeDifference());
+                    //plugin.sendMessage(player, "Difference " + lastHit.timeDifference());
                     lastHit = new HitCount(lastHit.hitNum() + 1, Bukkit.getCurrentTick());
                 }
 

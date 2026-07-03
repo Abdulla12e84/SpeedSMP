@@ -5,11 +5,13 @@
 #   min-level:     Minimum speed level (below this, no speed jar is dropped on death)
 #   default-level: Speed level assigned to new players on first join
 #   speed-per-level: Walk speed multiplier added per level (0.1 = 10% per level)
+#   action-bar-update: per how many ticks does the action bar update (min = 1, max = 20) --- REQUIRES RESTARTING
 #
 max-level: 5
 min-level: 0
 default-level: 1
 speed-per-level: 0.1
+action-bar-update: 2
 
 # ─── Abilities ───────────────────────────────────────────
 # Controls ability activation requirements and settings.

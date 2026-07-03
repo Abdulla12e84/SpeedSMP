@@ -89,7 +89,7 @@ public class EventListener implements Listener {
 
             item.setAmount(item.getAmount() - 1);
             plugin.dataManager.rerollStyle(player);
-            plugin.sendMessage(player,"You have used a style reroll, your new style is " + plugin.dataManager.getPlayerStyle(player));
+            plugin.sendMessage(player, Messages.USE_STYLE_REROLL, null);
         }
     }
 

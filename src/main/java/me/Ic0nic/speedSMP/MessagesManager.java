@@ -200,6 +200,8 @@ enum Messages {
 
     USE_SPEED_JAR,
 
+    USE_STYLE_REROLL,
+
     STARTER_STYLE,
 
     MAX_SPEED_REACHED,

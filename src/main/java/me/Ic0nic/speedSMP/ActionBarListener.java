@@ -35,7 +35,7 @@ public class ActionBarListener implements Listener {
     YamlConfiguration defaultActionBarConfig;
 
 
-    public StyleData phantomStyleData, stormStyleData, emberStyleData;
+    private final StyleData phantomStyleData, stormStyleData, emberStyleData;
     private String trueSlownessIcon, falseSlownessIcon;
 
     public ActionBarListener(SpeedSMP plugin) {
@@ -95,7 +95,7 @@ public class ActionBarListener implements Listener {
 
     // ====================================================================
 
-    public void start() {
+    public void     start() {
         new BukkitRunnable() {
             @Override
             public void run() {
@@ -198,7 +198,7 @@ public class ActionBarListener implements Listener {
                     player.sendActionBar(lastCycle.display());
                 }
             }
-        }.runTaskTimer(plugin, 0L, 2L);
+        }.runTaskTimer(plugin, 0L, plugin.configManager.actionBarUpdate());
     }
 
     private String getStyleCooldownSymbol(Style style, PlayerAbilityState PAS, List<String> cooldownIcons, boolean updatePercentage) {

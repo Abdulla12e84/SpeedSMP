@@ -34,6 +34,10 @@ messages:
   # {level}: The player's new total speed level.
   USE_SPEED_JAR: "<#555555>◆ <white>Speed Jar consumed.</white> <white>Current Level:</white> <gradient:#12D1E2:#AEC4CA>{level}</gradient>"
 
+  # Triggered when a player consumes a Style Reroll.
+  # {style}: The player's new style.
+  USE_STYLE_REROLL: "<#555555>◆ <white>You have used a style reroll, your new style is</white> <gradient:#12D1E2:#AEC4CA>{style}</gradient><white>.</white>";
+
   # Triggered when a player joins the server for the first time.
   # {style}: The player's style.
   STARTER_STYLE: "<#555555>◆ <white>Your starter style is</white> <gradient:#12D1E2:#AEC4CA>{style}</gradient><white>.</white>"
