@@ -15,7 +15,7 @@ public class AbilityManager {
 
     public PlayerAbilityState getPlayerAbilityState(Player player) {
         // التصحيح: أضفنا (k -> ...) لاستقبال المفتاح (اللاعب)
-        return playerAbilityStates.computeIfAbsent(player, k -> new PlayerAbilityState(player, plugin));
+        return playerAbilityStates.computeIfAbsent(player, (key) -> new PlayerAbilityState(key, plugin));
     }
 
     public void unRegister(Player player) {
