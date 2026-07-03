@@ -1,5 +1,7 @@
 name: SpeedSMP
 version: '${version}'
+authors: [TheIc0nic_]
+website: https://modrinth.com/plugin/speedsmp
 
 main: me.Ic0nic.speedSMP.SpeedSMP
 api-version: '1.21.11'

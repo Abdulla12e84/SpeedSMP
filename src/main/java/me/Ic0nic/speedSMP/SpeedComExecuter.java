@@ -1,7 +1,6 @@
 package me.Ic0nic.speedSMP;
 
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
@@ -10,7 +9,6 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
@@ -411,10 +409,30 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                 if (sender instanceof Player player) {
                     if (plugin.abilityManager != null) {
                         if (!plugin.abilityManager.activateUltimate(player)) {
-                            sendErrorMessage(sender, "The ultimate is in cooldown, or you don't have enough level");
+                            plugin.playSound(player, Sounds.STILL_COOLDOWN);
                         }
                     } else {
                         sendErrorMessage(sender, "Internal Error: abilityManager is null!");
+                    }
+                } else {
+                    sendErrorMessage(sender, "Only a player can run this command");
+                    return true;
+                }
+                break;
+
+            case "control":
+                if (sender instanceof Player player) {
+                    if (plugin.dataManager != null) {
+                        boolean nowEnabled = plugin.dataManager.toggleUltimateHotkey(player);
+                        if (nowEnabled) {
+                            safeSendMessage(player, Messages.ULTIMATE_HOTKEY_ENABLED, null);
+                            plugin.playSound(player, Sounds.HOTKEY_ENABLED);
+                        } else {
+                            safeSendMessage(player, Messages.ULTIMATE_HOTKEY_DISABLED, null);
+                            plugin.playSound(player, Sounds.HOTKEY_DISABLED);
+                        }
+                    } else {
+                        sendErrorMessage(sender, "Internal Error: dataManager is null!");
                     }
                 } else {
                     sendErrorMessage(sender, "Only a player can run this command");
@@ -443,6 +461,7 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
             player.sendMessage(mm.deserialize("<gray>◆ <aqua>/speedsmp recipe <gray><type> <dark_gray>» <white>View custom recipes"));
             player.sendMessage(mm.deserialize("<gray>◆ <aqua>/speedsmp info <dark_gray>» <white>Open your status menu"));
             player.sendMessage(mm.deserialize("<gray>◆ <aqua>/speedsmp activateultimate <dark_gray>» <white>Activate your ultimate"));
+            player.sendMessage(mm.deserialize("<gray>◆ <aqua>/speedsmp control <dark_gray>» <white>Toggle Shift + F ultimate activation"));
 
             if (sender.hasPermission("speedSMP.set")) {
                 player.sendMessage(mm.deserialize("<gray>◆ <aqua>/speedsmp setspeed <gray><player> <amount> <dark_gray>» <white>Set player's speed"));
@@ -469,6 +488,7 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
             sender.sendMessage("§7◆ §b/speedsmp recipe <type> §8» §fView custom recipes");
             sender.sendMessage("§7◆ §b/speedsmp info §8» §fOpen your status menu");
             sender.sendMessage("§7◆ §b/speedsmp activateultimate §8» §fActivate your ultimate");
+            sender.sendMessage("§7◆ §b/speedsmp control §8» §fToggle Shift + F ultimate activation");
             sender.sendMessage("§7◆ §b/speedsmp setspeed <player> <amount> §8» §fSet player's speed");
             sender.sendMessage("§7◆ §b/speedsmp setstyle <player> <style> §8» §fSet player's style");
             sender.sendMessage("§7◆ §b/speedsmp give <player> <item> §8» §fGive custom items");
@@ -498,6 +518,7 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
             if (sender instanceof Player player) {
                 completions.add("info");
                 completions.add("recipe");
+                completions.add("control");
                 int level = plugin.dataManager.getPlayerSpeed(player);
                 if (level > plugin.configManager.minLevel())
                     completions.add("withdraw");

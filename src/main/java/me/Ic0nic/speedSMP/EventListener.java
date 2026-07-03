@@ -2,9 +2,6 @@ package me.Ic0nic.speedSMP;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.bukkit.Bukkit;
-import org.bukkit.attribute.Attribute;
-import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -14,10 +11,6 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.*;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
-
-import java.util.HashMap;
-import java.util.Map;
 
 public class EventListener implements Listener {
     private SpeedSMP plugin;
@@ -135,6 +128,7 @@ public class EventListener implements Listener {
     public void onAbilityActivate(PlayerSwapHandItemsEvent event) {
         Player player = event.getPlayer();
         if (!player.isSneaking()) return;
+        if (!plugin.dataManager.isUltimateHotkeyEnabled(player)) return;
 
         if (plugin.abilityManager.activateUltimate(player))
             event.setCancelled(true);

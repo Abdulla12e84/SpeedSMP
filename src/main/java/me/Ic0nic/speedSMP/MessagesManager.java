@@ -107,6 +107,8 @@ public class MessagesManager {
 
                 case "{slowness}" : replacement = Integer.toString(plugin.abilityManager.getPlayerAbilityState(player).getSlownessLevel()); break;
 
+                case "{time}" : replacement = String.valueOf(plugin.abilityManager.getPlayerAbilityState(player).getUltimateCooldownRemaining()); break;
+
                 case "{target}" :
 
                     if (target == null) break;
@@ -212,6 +214,8 @@ enum Messages {
 
     ULTIMATE_ACTIVATED,
 
+    ULTIMATE_COOLDOWN,
+
     MISSED_STORM_ULTIMATE,
 
     EMBER_ULTIMATE,
@@ -223,6 +227,9 @@ enum Messages {
     PHANTOM_ULTIMATE_END,
     ULTIMATE_COOLDOWN_ENDED,
 
+    ULTIMATE_HOTKEY_ENABLED,
+
+    ULTIMATE_HOTKEY_DISABLED,
 
     STORM_ULTIMATE;
 
