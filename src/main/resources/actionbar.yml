@@ -48,7 +48,7 @@ styles:
     icons:
       passive_icon: "☄"
       active_ability: "\ue715"
-      inactive_ability: "\ue715"
+      inactive_ability: "\ue718"
       inactive_cooldown: "\ue716"
       charged_cooldown: "\ue717"
 

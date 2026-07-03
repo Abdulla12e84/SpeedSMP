@@ -14,14 +14,13 @@ public class AbilityManager {
     private final HashMap<Player, PlayerAbilityState> playerAbilityStates = new HashMap<>();
 
     public PlayerAbilityState getPlayerAbilityState(Player player) {
+        // التصحيح: أضفنا (k -> ...) لاستقبال المفتاح (اللاعب)
         return playerAbilityStates.computeIfAbsent(player, (key) -> new PlayerAbilityState(key, plugin));
     }
 
     public void unRegister(Player player) {
         playerAbilityStates.remove(player);
     }
-
-
 
     public void applySlowness(Player player) {
         getPlayerAbilityState(player).incrementSlowness();
@@ -50,17 +49,23 @@ public class AbilityManager {
 
         // جلب الستايل الخاص باللاعب وتنفيذ قدرته
         Style style = plugin.dataManager.getPlayerStyle(player);
-        if (!style.ultimateAbility(player, plugin)) {
-            return false;
+        if (style.ultimateAbility(player, plugin)) {
+            plugin.sendMessage(player, style.getUltimateMessage(), null);
         }
 
         // إرسال الرسالة والصوت المخصصين لكل ستايل
-        plugin.sendMessage(player, style.getUltimateMessage(), null);
-        plugin.playSound(player, style.getUltimateSound());
+
+        // تعديل: استخدام الـ soundsManager مباشرة كما هو موجود في SpeedSMP.java الخاص بك
+        if (plugin.soundsManager != null) {
+            plugin.soundsManager.playSound(player, style.getUltimateSound());
+        }
 
         // تفعيل الكولداون
         playerAbilityState.setUltimateCooldown();
-        Bukkit.getScheduler().runTaskLater(plugin, () -> plugin.sendMessage(player,Messages.ULTIMATE_COOLDOWN_ENDED,null),plugin.dataManager.getPlayerStyle(player).cooldown);
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            plugin.sendMessage(player, Messages.ULTIMATE_COOLDOWN_ENDED, null);
+        }, plugin.dataManager.getPlayerStyle(player).cooldown);
+
         return true;
     }
 }

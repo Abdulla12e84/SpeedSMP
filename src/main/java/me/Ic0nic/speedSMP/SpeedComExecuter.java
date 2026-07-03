@@ -20,6 +20,13 @@ import java.util.List;
 public class SpeedComExecuter implements CommandExecutor, TabCompleter {
     private final SpeedSMP plugin;
 
+    // بديل غير قديم (non-deprecated) لـ ChatColor.translateAlternateColorCodes:
+    // يحول أكواد الألوان بصيغة &x إلى §x بدون استخدام API قديم
+    private static String translateAmpersandCodes(String text) {
+        if (text == null) return null;
+        return text.replaceAll("(?i)&([0-9A-FK-OR])", "\u00A7$1");
+    }
+
     public SpeedComExecuter(SpeedSMP plugin) {
         this.plugin = plugin;
         if (plugin.getCommand("speedsmp") != null) {
@@ -41,7 +48,7 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
         String finalMessage = errorFormat.contains("%message%") ? errorFormat.replace("%message%", errorDetail) : errorFormat + " " + errorDetail;
 
         if (sender instanceof Player player) {
-            String legacyConverted = org.bukkit.ChatColor.translateAlternateColorCodes('&', finalMessage);
+            String legacyConverted = translateAmpersandCodes(finalMessage);
 
             plugin.playSound(player, Sounds.ERROR);
 
@@ -72,7 +79,7 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
         if (sender instanceof Player player) {
             plugin.playSound(player, Sounds.SUCCESS);
 
-            String legacyConverted = org.bukkit.ChatColor.translateAlternateColorCodes('&', finalMessage);
+            String legacyConverted = translateAmpersandCodes(finalMessage);
 
             if (legacyConverted.contains("§")) {
                 player.sendMessage(LegacyComponentSerializer.legacySection().deserialize(legacyConverted));
@@ -295,12 +302,31 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                             return true;
                         }
                     }
+                    else if (subDebug.equals("sound")) {
+                        if (args.length == 3) {
+                            if (sender instanceof Player player) {
+                                try {
+                                    Sounds targetSound = Sounds.valueOf(args[2].toUpperCase());
+                                    plugin.playSound(player, targetSound);
+                                    sendSuccessMessage(sender, "Playing sound: " + targetSound.name());
+                                } catch (IllegalArgumentException e) {
+                                    sendErrorMessage(sender, "Invalid sound name! Please look closely at sounds.yml.");
+                                }
+                            } else {
+                                sendErrorMessage(sender, "Only players can test sounds!");
+                                return true;
+                            }
+                        } else {
+                            sendErrorMessage(sender, "Usage: /speedsmp debug sound <SOUND_KEY>");
+                            return true;
+                        }
+                    }
                     else {
-                        sendErrorMessage(sender, "Usage: /speedsmp debug <cooldown/actionbar/configmessage>");
+                        sendErrorMessage(sender, "Usage: /speedsmp debug <actionbar/configmessage/sound>");
                         return true;
                     }
                 } else {
-                    sendErrorMessage(sender, "Usage: /speedsmp debug <cooldown/actionbar/configmessage>");
+                    sendErrorMessage(sender, "Usage: /speedsmp debug <actionbar/configmessage/sound>");
                     return true;
                 }
                 break;
@@ -508,10 +534,10 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                     break;
                 case "debug":
                     if (sender.hasPermission("speedSMP.debug")) {
-                        return List.of( "actionbar", "configmessage");
+                        return List.of("actionbar", "configmessage", "sound");
                     }
                     break;
-                case "recipe" :
+                case "recipe":
                     if (sender instanceof Player) {
                         return List.of("speed_Jar", "style_Reroll");
                     }
@@ -532,10 +558,15 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                         return Arrays.stream(Style.values()).map(Style::toString).toList();
                     }
                     break;
-                case "debug","configmessage":
-                    // اقتراح تلقائي للمفاتيح الموجودة في الـ Messages Enum عند كتابة أمر الـ configmessage
+                case "debug":
+                    // نميز حسب النوع الفرعي (args[1]) بدل ما نخلط configmessage و sound فنفس السويتش
                     if (sender.hasPermission("speedSMP.debug")) {
-                        return Arrays.stream(Messages.values()).map(Messages::toString).toList();
+                        String debugSub = args[1].toLowerCase();
+                        if (debugSub.equals("configmessage")) {
+                            return Arrays.stream(Messages.values()).map(Messages::toString).toList();
+                        } else if (debugSub.equals("sound")) {
+                            return Arrays.stream(Sounds.values()).map(Sounds::toString).toList();
+                        }
                     }
                     break;
                 case "give":

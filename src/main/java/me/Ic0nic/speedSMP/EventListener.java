@@ -68,6 +68,7 @@ public class EventListener implements Listener {
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK && event.getAction() != Action.RIGHT_CLICK_AIR) return;
 
         ItemStack item = event.getItem();
+        if (item == null) return;
 
         if (item.getItemMeta().getPersistentDataContainer().has(plugin.speedPointKey)) { // use speed jar
 
