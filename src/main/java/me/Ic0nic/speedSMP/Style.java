@@ -34,7 +34,7 @@ public enum Style {
             }
             if (entity == null) {
                 plugin.sendMessage(player, Messages.MISSED_STORM_ULTIMATE, null);
-                return true;
+                return false;
             }
             Location loc = player.getLocation();
             loc.set(entity.getLocation().x(), entity.getLocation().y(), entity.getLocation().z());

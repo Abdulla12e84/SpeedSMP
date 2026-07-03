@@ -49,12 +49,11 @@ public class AbilityManager {
 
         // جلب الستايل الخاص باللاعب وتنفيذ قدرته
         Style style = plugin.dataManager.getPlayerStyle(player);
-        if (!style.ultimateAbility(player, plugin)) {
-            return false;
+        if (style.ultimateAbility(player, plugin)) {
+            plugin.sendMessage(player, style.getUltimateMessage(), null);
         }
 
         // إرسال الرسالة والصوت المخصصين لكل ستايل
-        plugin.sendMessage(player, style.getUltimateMessage(), null);
 
         // تعديل: استخدام الـ soundsManager مباشرة كما هو موجود في SpeedSMP.java الخاص بك
         if (plugin.soundsManager != null) {
