@@ -24,9 +24,10 @@ public class ActionBarListener implements Listener {
     public SpeedSMP plugin;
     public static boolean enabled = true;
 
-    public static final HashMap<UUID, Integer> debugCooldowns = new HashMap<>();
+    private static final HashMap<UUID, ActionBarDisplay> lastCycleMessage = new HashMap<>();
     private final HashMap<UUID, Double> phantomDodgeTimers = new HashMap<>();
     private int cooldownTickCounter = 0;
+    private final MiniMessage miniMessage = MiniMessage.miniMessage();
 
     // تعريف ملف الأكشن بار الجديد ومتغيراته
     private File actionBarFile;
@@ -115,7 +116,6 @@ public class ActionBarListener implements Listener {
 
                     int speedLevel = plugin.dataManager.getPlayerSpeed(player);
                     String romanSpeed = convertToRoman(speedLevel);
-
                     // فحص الحالات بشكل منفصل
                     boolean hasCooldown = playerAbilityState.isUltimateCooldownActive();
                     boolean isPassiveReady = (speedLevel >= plugin.configManager.passiveLevelRequirement());
@@ -189,7 +189,13 @@ public class ActionBarListener implements Listener {
                             .replace("%cooldown_icons%", cooldownIcon)
                             .replace("%ability_icon%", abilityIcon);
 
-                    player.sendActionBar(MiniMessage.miniMessage().deserialize(finalBarText));
+                    ActionBarDisplay lastCycle = lastCycleMessage.get(player.getUniqueId());
+                    if (lastCycle == null || !lastCycle.format().equals(finalBarText)) {
+                        lastCycle = new ActionBarDisplay(finalBarText, miniMessage.deserialize(finalBarText));
+                        lastCycleMessage.put(player.getUniqueId(), lastCycle);
+                    }
+
+                    player.sendActionBar(lastCycle.display());
                 }
             }
         }.runTaskTimer(plugin, 0L, 2L);
@@ -248,3 +254,5 @@ class StyleData {
         }
     }
 }
+
+record ActionBarDisplay(String format, Component display) {}

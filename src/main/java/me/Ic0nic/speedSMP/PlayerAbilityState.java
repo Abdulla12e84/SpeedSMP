@@ -112,6 +112,7 @@ public class PlayerAbilityState {
                     if (slowedStack == null || slowedStack.slowLevel() == 0) {
                         this.cancel();
                         slowedStack = null;
+                        return;
                     }
                     player.getWorld().spawnParticle(Particle.INFESTED, player.getLocation().add(0,1,0), slowedStack.slowLevel(), 0.5, 0.5, 0.5);
                 }
@@ -163,10 +164,10 @@ public class PlayerAbilityState {
     }
 
     public boolean isUltimateCooldownActive() {
-        plugin.getLogger().info("checking for ULTIMATE COOLDOWN ");
+        //plugin.getLogger().info("checking for ULTIMATE COOLDOWN ");
         if (ultimateCooldown == null) return false;
-        plugin.getLogger().info("the cooldown isn't null");
-        plugin.getLogger().info("the cooldown is "+(Bukkit.getCurrentTick() - ultimateCooldown.get()));
+        //plugin.getLogger().info("the cooldown isn't null");
+        //plugin.getLogger().info("the cooldown is "+(Bukkit.getCurrentTick() - ultimateCooldown.get()));
         return Bukkit.getCurrentTick()-ultimateCooldown.get() <= plugin.dataManager.getPlayerStyle(player).cooldown;
     }
 

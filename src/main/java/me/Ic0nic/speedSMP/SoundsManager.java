@@ -38,7 +38,7 @@ public class SoundsManager {
 
         for (Sounds soundEnum : Sounds.values()) {
             String path = "sounds." + soundEnum.name();
-            String idString = soundsConfig.getString(path + ".id", defaultSoundsConfig != null ? defaultSoundsConfig.getString(path + ".id", "ENTITY_WARDEN_SONIC_BOOM") : "ENTITY_WARDEN_SONIC_BOOM");
+            String idString = soundsConfig.getString(path + ".id", defaultSoundsConfig != null ? defaultSoundsConfig.getString(path + ".id", "ENTITY.WARDEN.SONIC_BOOM") : "ENTITY.WARDEN.SONIC_BOOM");
             double volume = soundsConfig.getDouble(path + ".volume", defaultSoundsConfig != null ? defaultSoundsConfig.getDouble(path + ".volume", 1.0) : 1.0);
             double pitch = soundsConfig.getDouble(path + ".pitch", defaultSoundsConfig != null ? defaultSoundsConfig.getDouble(path + ".pitch", 1.2) : 1.2);
 
@@ -53,11 +53,9 @@ public class SoundsManager {
 
     private Sound getSoundFromId(String id) {
         try {
-            if (id.contains(":")) {
-                NamespacedKey key = NamespacedKey.fromString(id.toLowerCase());
-                if (key != null) {
-                    return Registry.SOUNDS.get(key);
-                }
+            NamespacedKey key = NamespacedKey.fromString(id.toLowerCase());
+            if (key != null) {
+                return Registry.SOUNDS.get(key);
             }
             return null;
         } catch (Exception e) { return null; }
@@ -68,7 +66,7 @@ public class SoundsManager {
     public void playSound(Player player, Sounds soundType) {
         if (player == null || !player.isOnline()) return;
         BukkitSoundWrapper wrapper = soundsMap.get(soundType);
-        if (wrapper != null) player.playSound(player.getLocation(), wrapper.getSound(), wrapper.getVolume(), wrapper.getPitch());
+        if (wrapper != null) player.getWorld().playSound(player.getLocation(), wrapper.getSound(), wrapper.getVolume(), wrapper.getPitch());
     }
 
     public static class BukkitSoundWrapper {
