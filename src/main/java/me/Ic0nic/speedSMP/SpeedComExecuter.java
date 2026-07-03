@@ -339,8 +339,12 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
 
             case "info":
                 if (sender instanceof Player player) {
-                    Inventory inventory = Bukkit.createInventory(null, 54, Component.text("\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE000").color(NamedTextColor.WHITE));
-                    player.openInventory(inventory);
+                    if (plugin.configManager != null && plugin.configManager.getInfoMenuInv() != null) {
+                        player.openInventory(plugin.configManager.getInfoMenuInv());
+                        plugin.playSound(player, Sounds.OPEN);
+                    } else {
+                        sendErrorMessage(sender, "Info menu is not initialized!");
+                    }
                 } else {
                     sendErrorMessage(sender, "Pack it up, you're not a player");
                 }

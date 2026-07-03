@@ -1,16 +1,46 @@
+# ─── Speed Levels ────────────────────────────────────────
+# Controls the speed system boundaries and progression.
+#
+#   max-level:     Maximum speed level a player can reach
+#   min-level:     Minimum speed level (below this, no speed jar is dropped on death)
+#   default-level: Speed level assigned to new players on first join
+#   speed-per-level: Walk speed multiplier added per level (0.1 = 10% per level)
+#
 max-level: 5
 min-level: 0
 default-level: 1
-speed-per-level: 0.1 # 10% speed increment
+speed-per-level: 0.1
+
+# ─── Abilities ───────────────────────────────────────────
+# Controls ability activation requirements and settings.
+#
+#   ultimate-level-requirement:  Minimum level needed to activate ultimate ability
+#   passive-level-requirement:   Minimum level needed for passive ability to trigger
+#                                (don't set higher than ultimate-level-requirement,
+#                                 it will cause action bar glitches)
+#   count-entities-hit:          If true, abilities can be triggered on non-player
+#                                entities (mobs). If false, only player hits count.
+#
 ultimate-level-requirement: 5
-passive-level-requirement: 3 # don't make passive level higher the ability level it will make action bar glitch
+passive-level-requirement: 3
+count-entities-hit: true
 
-count-entities-hit: true # if abilities can be used on non-player entities
-
+# ─── Storm Ultimate Tuning ───────────────────────────────
+# Fine-tune the Storm style's ultimate ability targeting.
+#
+#   storm-ultimate-angle-tolerance:          Max angle (degrees) between player's look
+#                                           direction and the target for the initial strike
+#   storm-ultimate-chained-angle-tolerance:  Max angle (degrees) for chained lightning
+#                                           to jump to nearby targets
+#
 storm-ultimate-angle-tolerance: 30
 storm-ultimate-chained-angle-tolerance: 15
 
-
+# ─── Crafting Recipes ────────────────────────────────────
+# Define the 3x3 crafting grid for each custom item.
+# Each row is a list of 3 Bukkit Material names (e.g. GOLD_BLOCK, DIAMOND_BLOCK).
+# Rows are: first-row (top), second-row (middle), third-row (bottom).
+#
 recipes:
   speed-jar:
     first-row:
@@ -38,3 +68,74 @@ recipes:
       - "DIAMOND_BLOCK"
       - "DIAMOND_BLOCK"
       - "DIAMOND_BLOCK"
+
+# ─── Info Menu ───────────────────────────────────────────
+# Configure the items shown in the /speedsmp info menu.
+# Each item key (e.g. "storm") is just a label, you can name it anything.
+# You can add or remove items freely.
+#
+# Options per item:
+#   material:          Bukkit Material name (e.g. DIAMOND, NETHER_STAR)
+#   slot:              Inventory slot (0-53)
+#   name:              Display name (supports MiniMessage & legacy &-color codes)
+#   lore:              List of lore lines (supports MiniMessage & legacy &-color codes)
+#   custom-model-data: Custom model data integer (optional, default: 0)
+#   glowing:           true/false - adds enchant glow (optional, default: false)
+#   amount:            Stack amount (optional, default: 1)
+#
+info_menu:
+  items:
+    storm:
+      material: "NETHER_STAR"
+      slot: 22
+      name: "<gradient:#2f729e:#24465c>ѕᴛᴏʀᴍ</gradient>"
+      lore:
+        - ""
+        - "<gradient:#2f729e:#24465c>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#1065C4>◆</#1065C4> <white>ʜɪᴛᴛɪɴɢ ᴛʜᴇ ᴇɴᴇᴍʏ ᴀᴘᴘʟɪᴇѕ ѕʟᴏᴡɴᴇѕѕ ꜰᴏʀ ₂ ѕᴇᴄᴏɴᴅѕ"
+        - "<#1065C4>◆</#1065C4> <white>ᴇᴠᴇʀʏ ᴀᴅᴅɪᴛɪᴏɴᴀʟ ʜɪᴛ ᴏɴ ᴛʜᴇ ѕᴀᴍᴇ ᴛᴀʀɢᴇᴛ ɪɴᴄʀᴇᴀѕᴇѕ ᴛʜᴇ ѕʟᴏᴡɴᴇѕѕ ʟᴠʟ"
+        - ""
+        - "<gradient:#2f729e:#24465c>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#1065C4>◆</#1065C4> <white>ᴛᴇʟᴇᴘᴏʀᴛ ᴅɪʀᴇᴄᴛʟʏ ᴛᴏ ᴛʜᴇ ᴛᴀʀɢᴇᴛ ʏᴏᴜ ᴀʀᴇ ᴀɪᴍɪɴɢ ᴀᴛ"
+        - "<#1065C4>◆</#1065C4> <white>ѕᴛʀɪᴋɪɴɢ ᴛʜᴇᴍ ᴡɪᴛʜ ʟɪɢʜᴛɴɪɴɢ ʙʟᴀѕᴛɪɴɢ ᴛʜᴇ ᴇɴᴇᴍʏ ᴀᴡᴀʏ"
+        - "<#1065C4>◆</#1065C4> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴅᴇᴀʟѕ ᴅᴀᴍᴀɢᴇ ᴇǫᴜᴀʟ ᴛᴏ ₂₅% ᴏꜰ ᴍᴀх ʜᴇᴀʟᴛʜ"
+        - ""
+      custom-model-data: 5
+      glowing: false
+      amount: 1
+    phantom:
+      material: "NETHER_STAR"
+      slot: 20
+      name: "<gradient:#616e90:#3c455c>ᴘʜᴀɴᴛᴏᴍ</gradient>"
+      lore:
+        - ""
+        - "<gradient:#616e90:#3c455c>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#616E90>◆</#616E90> <white>ʟᴀɴᴅ ᴀ ₃-ʜɪᴛ ᴄᴏᴍʙᴏ ᴏɴ ᴀɴʏ ᴛᴀʀɢᴇᴛ ᴛᴏ ɢᴇᴛ ᴛᴇᴍᴘᴏʀᴀʀʏ ᴅᴏᴅɢᴇ ᴘᴏɪɴᴛ"
+        - ""
+        - "<gradient:#616e90:#3c455c>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#616E90>◆</#616E90> <white>ʙᴇᴄᴀᴍᴇ ꜰᴜʟʟʏ ɪɴᴠɪѕɪʙʟᴇ ᴀɴᴅ ɪᴍᴍᴜɴᴇ ᴛᴏ ᴅᴀᴍᴀɢᴇ"
+        - "<#616E90>◆</#616E90> <white>ʏᴏᴜʀ ɴᴏʀᴍᴀʟ ᴀᴛᴛᴀᴄᴋѕ ᴅᴇᴀʟ ʟᴇѕѕ ᴅᴀᴍᴀɢᴇ"
+        - "<#616E90>◆</#616E90> <white>ᴀꜰᴛᴇʀ ᴛʜᴇ ᴇꜰꜰᴇᴄᴛ ᴇɴᴅѕ ʏᴏᴜ ᴡɪʟʟ ɢᴇᴛ ɢʟᴏᴡɪɴɢ ᴇꜰꜰᴇᴄᴛ"
+        - ""
+      custom-model-data: 4
+      glowing: false
+      amount: 1
+    ember:
+      material: "NETHER_STAR"
+      slot: 24
+      name: "<gradient:#d7af36:#93751d>ᴇᴍʙᴇʀ</gradient>"
+      lore:
+        - ""
+        - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜ ᴡɪʟʟ ʜᴀᴠᴇ ᴄʜᴀʀɢᴇ ᴍᴇᴛᴏʀ ᴛʜᴀᴛ ʜᴏʟᴅ ᴜᴘ ᴛᴏ ₅ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴄʜᴀʀɢᴇ ɪᴛ ʙʏ ѕᴘʀɪɴᴛɪɴɢ ꜰʟʏɪɴɢ ᴏʀ ѕᴡɪᴍɪɴɢ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴡʜᴇɴ ᴄʜᴀʀɢᴇᴅ ʏᴏᴜ ʜɪᴛ ᴡɪʟʟ ᴅᴇᴀʟ ᴇхᴛʀᴀ ᴅᴀᴍᴀɢᴇ"
+        - ""
+        - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#D7AF36>◆</#D7AF36> <white>ɢʀᴇᴀᴛʟʏ ɪɴᴄʀᴇᴀѕᴇѕ ʏᴏᴜʀ ѕᴘᴇᴇᴅ"
+        - "<#D7AF36>◆</#D7AF36> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴍᴀхᴇѕ ᴏᴜᴛ ʏᴏᴜʀ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
+        - ""
+      custom-model-data: 3
+      glowing: false
+      amount: 1

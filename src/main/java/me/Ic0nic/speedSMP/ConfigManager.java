@@ -1,13 +1,19 @@
 package me.Ic0nic.speedSMP;
 
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.ShapedRecipe;
+import org.bukkit.inventory.meta.ItemMeta;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class ConfigManager {
@@ -19,6 +25,7 @@ public class ConfigManager {
     private double SPEED_PER_LEVEL=0.1;
     private boolean COUNT_ENTITIES_HIT=true;
     private Inventory recipeSpeedJarInv, recipeStyleRerollInv;
+    private Inventory infoMenuInv;
 
     public ConfigManager(SpeedSMP plugin) {
         this.plugin = plugin;
@@ -54,6 +61,7 @@ public class ConfigManager {
 
         config = plugin.getConfig();
         loadConfig();
+        loadInfoMenu();
 
     }
 
@@ -153,6 +161,8 @@ public class ConfigManager {
     public int stormUltimateAngleTolerance() {return  STORM_ULTIMATE_ANGLE_TOLERANCE;}
     public int stormUltimateChainedAngleTolerance() {return STORM_ULTIMATE_CHAINED_ANGLE_TOLERANCE;}
 
+    public Inventory getInfoMenuInv() { return infoMenuInv; }
+
     public void end() {
 
     }
@@ -160,6 +170,103 @@ public class ConfigManager {
         plugin.reloadConfig();
         config = plugin.getConfig();
         loadConfig();
+        loadInfoMenu();
+    }
+
+    private Component parseColoredText(String text) {
+        if (text == null || text.isEmpty()) return Component.empty();
+        // First translate legacy &-codes to section symbols
+        String legacyConverted = org.bukkit.ChatColor.translateAlternateColorCodes('&', text);
+        // If it contains section symbols, parse as legacy first then return
+        if (legacyConverted.contains("§")) {
+            // Check if it also has MiniMessage tags
+            if (legacyConverted.contains("<") && legacyConverted.contains(">")) {
+                // Strip legacy codes and parse as MiniMessage
+                String stripped = legacyConverted.replaceAll("§[0-9a-fk-or]", "");
+                return MiniMessage.miniMessage().deserialize(stripped);
+            }
+            return LegacyComponentSerializer.legacySection().deserialize(legacyConverted);
+        }
+        // Try MiniMessage
+        if (text.contains("<") && text.contains(">")) {
+            return MiniMessage.miniMessage().deserialize(text);
+        }
+        return Component.text(text);
+    }
+
+    private void loadInfoMenu() {
+        // Create the inventory with the same custom title
+        infoMenuInv = Bukkit.createInventory(null, 54,
+                Component.text("\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE000")
+                        .color(NamedTextColor.WHITE));
+
+        ConfigurationSection itemsSection = config.getConfigurationSection("info_menu.items");
+        if (itemsSection == null) return;
+
+        for (String key : itemsSection.getKeys(false)) {
+            ConfigurationSection itemSection = itemsSection.getConfigurationSection(key);
+            if (itemSection == null) continue;
+
+            try {
+                // Material
+                String materialName = itemSection.getString("material", "STONE");
+                Material material = Material.getMaterial(materialName.toUpperCase());
+                if (material == null) {
+                    plugin.getLogger().warning("[info_menu] Invalid material '" + materialName + "' for item '" + key + "', skipping.");
+                    continue;
+                }
+
+                // Slot
+                int slot = itemSection.getInt("slot", 0);
+                if (slot < 0 || slot > 53) {
+                    plugin.getLogger().warning("[info_menu] Invalid slot " + slot + " for item '" + key + "', skipping.");
+                    continue;
+                }
+
+                // Amount
+                int amount = itemSection.getInt("amount", 1);
+                if (amount < 1) amount = 1;
+                if (amount > 64) amount = 64;
+
+                // Create the ItemStack
+                ItemStack itemStack = new ItemStack(material, amount);
+                ItemMeta meta = itemStack.getItemMeta();
+                if (meta == null) continue;
+
+                // Display name
+                String name = itemSection.getString("name");
+                if (name != null && !name.isEmpty()) {
+                    meta.displayName(parseColoredText(name));
+                }
+
+                // Lore
+                List<String> loreLines = itemSection.getStringList("lore");
+                if (!loreLines.isEmpty()) {
+                    List<Component> loreComponents = new ArrayList<>();
+                    for (String line : loreLines) {
+                        loreComponents.add(parseColoredText(line));
+                    }
+                    meta.lore(loreComponents);
+                }
+
+                // Custom model data
+                int customModelData = itemSection.getInt("custom-model-data", 0);
+                if (customModelData != 0) {
+                    meta.setCustomModelData(customModelData);
+                }
+
+                // Glowing effect - uses enchantment glint override (Paper 1.20.5+)
+                // When false, explicitly disables glint even on items with natural glow (e.g. NETHER_STAR)
+                boolean glowing = itemSection.getBoolean("glowing", false);
+                meta.setEnchantmentGlintOverride(glowing);
+
+                itemStack.setItemMeta(meta);
+                infoMenuInv.setItem(slot, itemStack);
+
+            } catch (Exception e) {
+                plugin.getLogger().warning("[info_menu] Error loading item '" + key + "': " + e.getMessage());
+            }
+        }
     }
 
     private void setUpDefaultInventories() {
