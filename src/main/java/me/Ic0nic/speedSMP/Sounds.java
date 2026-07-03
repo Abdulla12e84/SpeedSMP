@@ -6,9 +6,9 @@ public enum Sounds {
     STORM_ULTIMATE,
     SUCCESS,
     ERROR,
+    JAR_USE,
     WITHDRAW,
     OPEN,
     PHANTOM_ULTIMATE_END,
-    EMBER_ULTIMATE_END,
-    JAR_USE;
+    EMBER_ULTIMATE_END
 }
