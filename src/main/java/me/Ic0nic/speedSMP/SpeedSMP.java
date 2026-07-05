@@ -2,6 +2,7 @@ package me.Ic0nic.speedSMP;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -54,7 +55,7 @@ public final class SpeedSMP extends JavaPlugin {
     public ItemStack createSpeedJar() {
         ItemStack item = new ItemStack(Material.NETHER_STAR);
         ItemMeta meta = item.getItemMeta();
-        meta.displayName(Component.text("Speed Jar", NamedTextColor.AQUA));
+        meta.displayName(Component.text("Speed Jar", NamedTextColor.AQUA).decoration(TextDecoration.ITALIC, false));
         meta.lore(List.of(Component.text("Right click to get a speed point", NamedTextColor.GRAY)));
         CustomModelDataComponent speedJarCmd = meta.getCustomModelDataComponent();
         speedJarCmd.setFloats(List.of(1.0f));
@@ -67,7 +68,7 @@ public final class SpeedSMP extends JavaPlugin {
     public ItemStack createStyleRerollJar() {
         ItemStack item = new ItemStack(Material.NETHER_STAR);
         ItemMeta meta = item.getItemMeta();
-        meta.displayName(Component.text("Style Reroll", NamedTextColor.AQUA));
+        meta.displayName(Component.text("Style Reroll", NamedTextColor.AQUA).decoration(TextDecoration.ITALIC, false));
         meta.lore(List.of(Component.text("Right click to randomly change your style", NamedTextColor.GRAY)));
         CustomModelDataComponent styleRerollCmd = meta.getCustomModelDataComponent();
         styleRerollCmd.setFloats(List.of(2.0f));
