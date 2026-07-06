@@ -229,14 +229,32 @@ public class PlayerAbilityState {
     }
 
     public void addDoubleSpeed() {
-        doubleSpeed=true;
+        doubleSpeed = true;
         plugin.dataManager.updatePlayerSpeed(player);
-        player.getWorld().spawnParticle(Particle.FLAME,player.getLocation().add(0,0.5,0),20,0.5,0.5,0.5,0.01);
+        player.getWorld().spawnParticle(Particle.EXPLOSION_EMITTER, player.getLocation(), 0);
+        BukkitTask startTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+            if (!doubleSpeed) return;
+            for (double i = 0; i < Math.PI * 2; i += Math.PI / 4) {
+                double x = Math.cos(i) * 0.5;
+                double z = Math.sin(i) * 0.5;
+                player.getWorld().spawnParticle(Particle.DUST, player.getLocation().add(x, 0.2, z), 1,
+                        new Particle.DustOptions(org.bukkit.Color.fromRGB(255, 165, 0), 1.2f)); // برتقالي
+            }
+        }, 0L, 5L);
+
+        // 2. انتهاء السرعة (بعد 300 تيك - 15 ثانية)
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
-            doubleSpeed=false;
+            doubleSpeed = false;
             plugin.dataManager.updatePlayerSpeed(player);
-            player.getWorld().spawnParticle(Particle.CAMPFIRE_COSY_SMOKE,player.getLocation().add(0,0.5,0),20,0.5,0.5,0.5,0.01);
-        },300L);
+            startTask.cancel(); // إيقاف دوامة السرعة
+
+            for (int j = 0; j < 5; j++) {
+                Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                    player.getWorld().spawnParticle(Particle.DUST, player.getLocation().add(0, 1, 0), 40, 0.5, 0.5, 0.5, 0,
+                            new Particle.DustOptions(org.bukkit.Color.fromRGB(100, 149, 237), 1.5f)); // أزرق سماوي
+                }, j * 2L);
+            }
+        }, 300L);
     }
 
     public boolean hasDoubleSpeedOn() {
