@@ -65,6 +65,7 @@ public class AbilityManager {
         playerAbilityState.setUltimateCooldown();
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             plugin.sendMessage(player, Messages.ULTIMATE_COOLDOWN_ENDED, null);
+            plugin.playSound(player, Sounds.READY_ULTIMATE);
         }, plugin.dataManager.getPlayerStyle(player).cooldown);
 
         return true;

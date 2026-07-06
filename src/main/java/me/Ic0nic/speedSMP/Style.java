@@ -10,6 +10,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
+import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
 
 public enum Style {
@@ -65,21 +66,50 @@ public enum Style {
     PHANTOM(1200) {
         @Override
         public boolean ultimateAbility(Player player, SpeedSMP plugin) {
+            // 1. إخفاء اللاعب
             for (Player p : Bukkit.getOnlinePlayers()) {
                 p.hideEntity(plugin, player);
             }
-
             player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 200, 1));
-            player.getWorld().spawnParticle(Particle.EXPLOSION_EMITTER,player.getLocation(),10,0.5,0.5,0.5);
-            Bukkit.getScheduler().runTaskLater(plugin , () -> {
+
+            // 2. الأفكت الأول: الدائرة الصاعدة (التي طلبتها سابقاً)
+            final double[] radius = {0.5};
+            final int[] height = {0};
+            BukkitTask effectTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+                double y = player.getLocation().getY() + (height[0] * 0.2);
+                for (double i = 0; i < Math.PI * 2; i += Math.PI / 8) {
+                    double x = Math.cos(i) * radius[0];
+                    double z = Math.sin(i) * radius[0];
+                    player.getWorld().spawnParticle(Particle.DUST, player.getLocation().getX() + x, y, player.getLocation().getZ() + z, 1,
+                            new Particle.DustOptions(org.bukkit.Color.fromRGB(97, 110, 144), 1.0f));
+                    player.getWorld().spawnParticle(Particle.DUST, player.getLocation().getX() + x, y, player.getLocation().getZ() + z, 1,
+                            new Particle.DustOptions(org.bukkit.Color.fromRGB(60, 69, 92), 1.0f));
+                }
+                radius[0] += 0.05;
+                height[0]++;
+            }, 0L, 2L);
+            Bukkit.getScheduler().runTaskLater(plugin, effectTask::cancel, 20L);
+
+            // 3. انتهاء القدرة: ومضة بيضاء مع أنيميشن بسيط (بدل الدخان)
+            Bukkit.getScheduler().runTaskLater(plugin, () -> {
                 for (Player p : Bukkit.getOnlinePlayers()) {
                     p.showPlayer(plugin, player);
                 }
                 plugin.playSound(player, Sounds.PHANTOM_ULTIMATE_END);
                 plugin.sendMessage(player, Messages.PHANTOM_ULTIMATE_END, null);
-                player.getWorld().spawnParticle(Particle.EXPLOSION_EMITTER,player.getLocation(),10,0.5,0.5,0.5);
-                player.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING,200,0));
-            },200L);
+
+                // أنيميشن الومضة النهائية: 3 حلقات متسعة من الـ DUST الأبيض تعطي إيحاء بالانفجار الضوئي
+                for (int j = 0; j < 3; j++) {
+                    final int wave = j;
+                    Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                        player.getWorld().spawnParticle(Particle.DUST, player.getLocation().add(0, 1, 0), 100, 0.5 + wave, 0.5 + wave, 0.5 + wave, 0,
+                                new Particle.DustOptions(org.bukkit.Color.WHITE, 1.5f + wave));
+                    }, j * 2L); // يتوسع الانفجار تدريجياً
+                }
+
+                player.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING, 200, 0));
+            }, 200L);
+
             return true;
         }
 
@@ -118,10 +148,18 @@ public enum Style {
         @Override
         public void applyPassive(Player player, EntityDamageByEntityEvent event, SpeedSMP plugin) {
             PlayerAbilityState playerAbilityState = plugin.abilityManager.getPlayerAbilityState(player);
-            if (event.getEntity() == player && player.isSprinting()) playerAbilityState.sprintStarted();
+
+            // حالة: اللاعب تلقى ضربة وهو يجري
+            if (event.getEntity() == player && player.isSprinting()) {
+                playerAbilityState.sprintStarted();
+            }
+            // حالة: اللاعب هو من ضرب خصماً
             else if (event.getDamager() == player) {
+                // 1. تطبيق الضرر الإضافي
                 event.setDamage(event.getDamage() + playerAbilityState.getSprintBonusDamage());
-                playerAbilityState.sprintEnded();
+
+                // 2. تصفير فوري عند الضرب (بدون سماحية)
+                playerAbilityState.resetSprint();
             }
         }
 

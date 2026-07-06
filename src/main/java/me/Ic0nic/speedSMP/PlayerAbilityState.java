@@ -21,6 +21,7 @@ public class PlayerAbilityState {
     private slowStack slowedStack ;
     private AtomicInteger lastSprinted ;
     private BukkitTask chargeTask ;
+    private BukkitTask gracePeriodTask;
     private AtomicInteger ultimateCooldown ;
     private boolean doubleSpeed;
     private BukkitTask slownessEffect ;
@@ -128,32 +129,65 @@ public class PlayerAbilityState {
     }
 
     public void sprintStarted() {
-        //plugin.sendMessage(player, "Sprinting started");
-        lastSprinted = new AtomicInteger(Bukkit.getCurrentTick());
+        // إذا كان مؤقت السماحية يعمل، نلغيه لأن اللاعب استأنف الجري
+        if (gracePeriodTask != null) {
+            gracePeriodTask.cancel();
+            gracePeriodTask = null;
+        }
 
-        if (chargeTask!=null)
+        // إذا كان الشحن متوقفاً، نبدأه فوراً
+        if (lastSprinted == null) {
+            lastSprinted = new AtomicInteger(Bukkit.getCurrentTick());
+        }
+
+        if (chargeTask != null)
             chargeTask.cancel();
-        chargeTask= Bukkit.getScheduler().runTaskTimer(plugin, () -> {
-            // خليناها تعليق هنا بناءً على طلبك لمنع ظهور الجملة النصية وتداخلها
-            // player.sendActionBar(MiniMessage.miniMessage().deserialize("<aqua>+" + ((int)getSprintBonusDamage(player))+" charge"));
-        },0L,20L);
+        chargeTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+            // المهمة الدورية (اختياري)
+        }, 0L, 20L);
     }
 
+    public void sprintEnded() {
+        // بدلاً من التصفير الفوري، نبدأ مؤقت السماحية لمدة ثانية (20 تيك)
+        if (gracePeriodTask != null) gracePeriodTask.cancel();
+
+        gracePeriodTask = Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            // بعد ثانية، نتأكد إذا كان اللاعب لا يزال لا يجري
+            if (!player.isSprinting()) {
+                lastSprinted = null;
+                if (chargeTask != null) {
+                    chargeTask.cancel();
+                    chargeTask = null;
+                }
+            }
+        }, 20L);
+    }
+    public void resetSprint() {
+        lastSprinted = null;
+
+        // إيقاف الـ Task الخاص بالشحن
+        if (chargeTask != null) {
+            chargeTask.cancel();
+            chargeTask = null;
+        }
+
+        // إلغاء أي سماحية كانت تعمل
+        if (gracePeriodTask != null) {
+            gracePeriodTask.cancel();
+            gracePeriodTask = null;
+        }
+    }
     public double getSprintBonusDamage() {
         if (lastSprinted == null)
             return 0;
         double rate = 20;
         if (getUltimateCooldown() <= 300)
             rate = 17;
-        rate *= 0.1/(plugin.configManager.speedPerLevel()*plugin.dataManager.getPlayerSpeed(player));
-        double charge = (Bukkit.getCurrentTick() - lastSprinted.get())/rate;
-        return Math.min(charge,getUltimateCooldown() <= 300 ? 10 : 5);
-    }
 
-    public void sprintEnded() {
-        lastSprinted=null;
-        if (chargeTask != null) chargeTask.cancel();
+        rate *= 0.1 / (plugin.configManager.speedPerLevel() * plugin.dataManager.getPlayerSpeed(player));
 
+        double charge = (Bukkit.getCurrentTick() - lastSprinted.get()) / rate;
+        return Math.min(charge, getUltimateCooldown() <= 300 ? 10 : 5);
     }
 
     public void setUltimateCooldown() {

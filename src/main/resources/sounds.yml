@@ -1,16 +1,21 @@
 # SpeedSMP Sounds Configuration
-# Use standard minecraft sound names (e.g., ENTITY.BLAZE.SHOOT)
+# Use standard minecraft sound names (e.g., ENTITY.BLAZE.SHOOT , entity.firework_rocket.launch)
 # For custom resource pack sounds, use the namespace (e.g., custom:skills.ultimate_roar)
 # isPrivate: true  -> only the executing player hears the sound
 # isPrivate: false -> all nearby players hear the sound (default)
 sounds:
+  READY_ULTIMATE:
+    id: "entity.firework_rocket.launch"
+    volume: 1.0
+    pitch: 1
+    isPrivate: true
   EMBER_ULTIMATE:
     id: "ITEM.TOTEM.USE"
     volume: 1.6
     pitch: 1.6
     isPrivate: false
   PHANTOM_ULTIMATE:
-    id: "ENTITY.WARDEN.SONIC_CHARGE"
+    id: "entity.wither.spawn"
     volume: 1.0
     pitch: 1.7
     isPrivate: false
