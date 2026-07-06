@@ -70,8 +70,7 @@ public enum Style {
             for (Player p : Bukkit.getOnlinePlayers()) {
                 p.hideEntity(plugin, player);
             }
-            player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 200, 1));
-
+            player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 200, 1, false, false));
             // 2. الأفكت الأول: الدائرة الصاعدة (التي طلبتها سابقاً)
             final double[] radius = {0.5};
             final int[] height = {0};
