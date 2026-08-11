@@ -46,8 +46,8 @@ public class ConfigManager {
 
         ShapedRecipe recipe = new ShapedRecipe(plugin.speedPointKey, plugin.createSpeedJar());
         recipe.shape("BAB","ACA","BAB");
-        recipe.setIngredient('A', Material.GOLD_BLOCK);
-        recipe.setIngredient('B', Material.DIAMOND_BLOCK);
+        recipe.setIngredient('B', Material.GOLD_BLOCK);
+        recipe.setIngredient('A', Material.DIAMOND_BLOCK);
         recipe.setIngredient('C', Material.NETHERITE_INGOT);
         Bukkit.addRecipe(recipe);
 

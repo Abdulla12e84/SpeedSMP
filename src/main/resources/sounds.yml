@@ -5,9 +5,9 @@
 # isPrivate: false -> all nearby players hear the sound (default)
 sounds:
   READY_ULTIMATE:
-    id: "entity.firework_rocket.launch"
+    id: "item.trident.hit"
     volume: 1.0
-    pitch: 1
+    pitch: 0.1
     isPrivate: true
   EMBER_ULTIMATE:
     id: "ITEM.TOTEM.USE"
