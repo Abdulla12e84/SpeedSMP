@@ -274,15 +274,15 @@ public class ConfigManager {
     }
 
     private void setUpDefaultInventories() {
-        recipeSpeedJarInv.setItem(2,new ItemStack(Material.GOLD_BLOCK));
-        recipeSpeedJarInv.setItem(3,new ItemStack(Material.DIAMOND_BLOCK));
-        recipeSpeedJarInv.setItem(4,new ItemStack(Material.GOLD_BLOCK));
-        recipeSpeedJarInv.setItem(11,new ItemStack(Material.DIAMOND_BLOCK));
+        recipeSpeedJarInv.setItem(2,new ItemStack(Material.DIAMOND_BLOCK));
+        recipeSpeedJarInv.setItem(3,new ItemStack(Material.GOLD_BLOCK));
+        recipeSpeedJarInv.setItem(4,new ItemStack(Material.DIAMOND_BLOCK));
+        recipeSpeedJarInv.setItem(11,new ItemStack(Material.GOLD_BLOCK));
         recipeSpeedJarInv.setItem(12,new ItemStack(Material.NETHERITE_INGOT));
-        recipeSpeedJarInv.setItem(13,new ItemStack(Material.DIAMOND_BLOCK));
-        recipeSpeedJarInv.setItem(20,new ItemStack(Material.GOLD_BLOCK));
-        recipeSpeedJarInv.setItem(21,new ItemStack(Material.DIAMOND_BLOCK));
-        recipeSpeedJarInv.setItem(22,new ItemStack(Material.GOLD_BLOCK));
+        recipeSpeedJarInv.setItem(13,new ItemStack(Material.GOLD_BLOCK));
+        recipeSpeedJarInv.setItem(20,new ItemStack(Material.DIAMOND_BLOCK));
+        recipeSpeedJarInv.setItem(21,new ItemStack(Material.GOLD_BLOCK));
+        recipeSpeedJarInv.setItem(22,new ItemStack(Material.DIAMOND_BLOCK));
 
 
         recipeStyleRerollInv.setItem(2,new ItemStack(Material.TINTED_GLASS));

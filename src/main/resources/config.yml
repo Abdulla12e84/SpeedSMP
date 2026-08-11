@@ -46,17 +46,17 @@ storm-ultimate-chained-angle-tolerance: 15
 recipes:
   speed-jar:
     first-row:
-      - "GOLD_BLOCK"
       - "DIAMOND_BLOCK"
       - "GOLD_BLOCK"
+      - "DIAMOND_BLOCK"
     second-row:
-      - "DIAMOND_BLOCK"
+      - "GOLD_BLOCK"
       - "NETHERITE_INGOT"
-      - "DIAMOND_BLOCK"
+      - "GOLD_BLOCK"
     third-row:
-      - "GOLD_BLOCK"
       - "DIAMOND_BLOCK"
       - "GOLD_BLOCK"
+      - "DIAMOND_BLOCK"
   style-reroll:
     first-row:
       - "TINTED_GLASS"
