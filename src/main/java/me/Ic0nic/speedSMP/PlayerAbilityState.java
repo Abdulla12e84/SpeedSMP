@@ -21,6 +21,7 @@ public class PlayerAbilityState {
     private slowStack slowedStack ;
     private AtomicInteger lastSprinted ;
     private BukkitTask chargeTask ;
+    private BukkitTask gracePeriodTask;
     private AtomicInteger ultimateCooldown ;
     private boolean doubleSpeed;
     private BukkitTask slownessEffect ;
@@ -128,32 +129,65 @@ public class PlayerAbilityState {
     }
 
     public void sprintStarted() {
-        //plugin.sendMessage(player, "Sprinting started");
-        lastSprinted = new AtomicInteger(Bukkit.getCurrentTick());
+        // إذا كان مؤقت السماحية يعمل، نلغيه لأن اللاعب استأنف الجري
+        if (gracePeriodTask != null) {
+            gracePeriodTask.cancel();
+            gracePeriodTask = null;
+        }
 
-        if (chargeTask!=null)
+        // إذا كان الشحن متوقفاً، نبدأه فوراً
+        if (lastSprinted == null) {
+            lastSprinted = new AtomicInteger(Bukkit.getCurrentTick());
+        }
+
+        if (chargeTask != null)
             chargeTask.cancel();
-        chargeTask= Bukkit.getScheduler().runTaskTimer(plugin, () -> {
-            // خليناها تعليق هنا بناءً على طلبك لمنع ظهور الجملة النصية وتداخلها
-            // player.sendActionBar(MiniMessage.miniMessage().deserialize("<aqua>+" + ((int)getSprintBonusDamage(player))+" charge"));
-        },0L,20L);
+        chargeTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+            // المهمة الدورية (اختياري)
+        }, 0L, 20L);
     }
 
+    public void sprintEnded() {
+        // بدلاً من التصفير الفوري، نبدأ مؤقت السماحية لمدة ثانية (20 تيك)
+        if (gracePeriodTask != null) gracePeriodTask.cancel();
+
+        gracePeriodTask = Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            // بعد ثانية، نتأكد إذا كان اللاعب لا يزال لا يجري
+            if (!player.isSprinting()) {
+                lastSprinted = null;
+                if (chargeTask != null) {
+                    chargeTask.cancel();
+                    chargeTask = null;
+                }
+            }
+        }, 20L);
+    }
+    public void resetSprint() {
+        lastSprinted = null;
+
+        // إيقاف الـ Task الخاص بالشحن
+        if (chargeTask != null) {
+            chargeTask.cancel();
+            chargeTask = null;
+        }
+
+        // إلغاء أي سماحية كانت تعمل
+        if (gracePeriodTask != null) {
+            gracePeriodTask.cancel();
+            gracePeriodTask = null;
+        }
+    }
     public double getSprintBonusDamage() {
         if (lastSprinted == null)
             return 0;
         double rate = 20;
         if (getUltimateCooldown() <= 300)
             rate = 17;
-        rate *= 0.1/(plugin.configManager.speedPerLevel()*plugin.dataManager.getPlayerSpeed(player));
-        double charge = (Bukkit.getCurrentTick() - lastSprinted.get())/rate;
-        return Math.min(charge,getUltimateCooldown() <= 300 ? 10 : 5);
-    }
 
-    public void sprintEnded() {
-        lastSprinted=null;
-        if (chargeTask != null) chargeTask.cancel();
+        rate *= 0.1 / (plugin.configManager.speedPerLevel() * plugin.dataManager.getPlayerSpeed(player));
 
+        double charge = (Bukkit.getCurrentTick() - lastSprinted.get()) / rate;
+        return Math.min(charge, getUltimateCooldown() <= 300 ? 10 : 5);
     }
 
     public void setUltimateCooldown() {
@@ -195,14 +229,32 @@ public class PlayerAbilityState {
     }
 
     public void addDoubleSpeed() {
-        doubleSpeed=true;
+        doubleSpeed = true;
         plugin.dataManager.updatePlayerSpeed(player);
-        player.getWorld().spawnParticle(Particle.FLAME,player.getLocation().add(0,0.5,0),20,0.5,0.5,0.5,0.01);
+        player.getWorld().spawnParticle(Particle.EXPLOSION_EMITTER, player.getLocation(), 0);
+        BukkitTask startTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+            if (!doubleSpeed) return;
+            for (double i = 0; i < Math.PI * 2; i += Math.PI / 4) {
+                double x = Math.cos(i) * 0.5;
+                double z = Math.sin(i) * 0.5;
+                player.getWorld().spawnParticle(Particle.DUST, player.getLocation().add(x, 0.2, z), 1,
+                        new Particle.DustOptions(org.bukkit.Color.fromRGB(255, 165, 0), 1.2f)); // برتقالي
+            }
+        }, 0L, 5L);
+
+        // 2. انتهاء السرعة (بعد 300 تيك - 15 ثانية)
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
-            doubleSpeed=false;
+            doubleSpeed = false;
             plugin.dataManager.updatePlayerSpeed(player);
-            player.getWorld().spawnParticle(Particle.CAMPFIRE_COSY_SMOKE,player.getLocation().add(0,0.5,0),20,0.5,0.5,0.5,0.01);
-        },300L);
+            startTask.cancel(); // إيقاف دوامة السرعة
+
+            for (int j = 0; j < 5; j++) {
+                Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                    player.getWorld().spawnParticle(Particle.DUST, player.getLocation().add(0, 1, 0), 40, 0.5, 0.5, 0.5, 0,
+                            new Particle.DustOptions(org.bukkit.Color.fromRGB(100, 149, 237), 1.5f)); // أزرق سماوي
+                }, j * 2L);
+            }
+        }, 300L);
     }
 
     public boolean hasDoubleSpeedOn() {
