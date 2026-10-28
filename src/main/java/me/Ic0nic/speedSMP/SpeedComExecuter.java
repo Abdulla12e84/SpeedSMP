@@ -18,8 +18,6 @@ import java.util.List;
 public class SpeedComExecuter implements CommandExecutor, TabCompleter {
     private final SpeedSMP plugin;
 
-    // بديل غير قديم (non-deprecated) لـ ChatColor.translateAlternateColorCodes:
-    // يحول أكواد الألوان بصيغة &x إلى §x بدون استخدام API قديم
     private static String translateAmpersandCodes(String text) {
         if (text == null) return null;
         return text.replaceAll("(?i)&([0-9A-FK-OR])", "\u00A7$1");
@@ -91,6 +89,33 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
         }
     }
 
+    public void sendInfoMessage(CommandSender sender, String infoDetail) {
+        String infoFormat = "<aqua>Info : <gray>%message%";
+
+        if (plugin.messagesManager != null) {
+            String fromConfig = plugin.messagesManager.getMessage(Messages.INFO_MESSAGE, sender instanceof Player ? (Player) sender : null, null);
+            if (fromConfig != null && !fromConfig.isEmpty()) {
+                infoFormat = fromConfig;
+            }
+        }
+
+        String finalMessage = infoFormat.contains("%message%") ? infoFormat.replace("%message%", infoDetail) : infoFormat + " " + infoDetail;
+
+        if (sender instanceof Player player) {
+            String legacyConverted = translateAmpersandCodes(finalMessage);
+
+            if (legacyConverted.contains("§")) {
+                player.sendMessage(LegacyComponentSerializer.legacySection().deserialize(legacyConverted));
+            } else if (legacyConverted.contains("<") || legacyConverted.contains(">")) {
+                player.sendMessage(MiniMessage.miniMessage().deserialize(legacyConverted));
+            } else {
+                player.sendMessage(Component.text(legacyConverted));
+            }
+        } else {
+            sender.sendMessage("§bInfo : " + infoDetail.replaceAll("§[0-9a-fk-or]", ""));
+        }
+    }
+
     private void safeSendMessage(CommandSender sender, Messages messageKey, Player target) {
         if (sender instanceof Player player) {
             try {
@@ -140,7 +165,7 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
             case "setspeed":
                 if (args.length == 3) {
                     if (sender.hasPermission("speedSMP.set")) {
-                        // 1. التأكد أن من نفذ الأمر هو لاعب وتعريفه كمتغير player
+
                         if (!(sender instanceof Player player)) {
                             sendErrorMessage(sender, "Only players can use this command.");
                             return true;
@@ -157,7 +182,6 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                                 plugin.dataManager.setPlayerSpeed(target, speed);
                                 safeSendMessage(sender, Messages.SET_SPEED, target);
 
-                                // 2. الآن المتغير player متاح هنا وسيعمل الكود
                                 plugin.playSound(player, Sounds.SUCCESS);
 
                             } else {
@@ -177,7 +201,7 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
             case "setstyle":
                 if (args.length == 3) {
                     if (sender.hasPermission("speedSMP.set")) {
-                        // 1. تعريف متغير اللاعب بناءً على المرسل
+
                         if (!(sender instanceof Player player)) {
                             sendErrorMessage(sender, "Only players can use this command.");
                             return true;
@@ -194,7 +218,6 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                                 plugin.dataManager.setPlayerStyle(target, style);
                                 safeSendMessage(sender, Messages.SET_STYLE, target);
 
-                                // 2. الآن المتغير 'player' معرف وموجود، سيشتغل الكود بدون أخطاء
                                 plugin.playSound(player, Sounds.SUCCESS);
                             } else {
                                 sendErrorMessage(sender, "Internal Error: dataManager is null!");
@@ -580,7 +603,7 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                     }
                     break;
                 case "debug":
-                    // نميز حسب النوع الفرعي (args[1]) بدل ما نخلط configmessage و sound فنفس السويتش
+
                     if (sender.hasPermission("speedSMP.debug")) {
                         String debugSub = args[1].toLowerCase();
                         if (debugSub.equals("configmessage")) {

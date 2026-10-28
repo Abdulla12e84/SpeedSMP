@@ -64,25 +64,22 @@ public class PlayerAbilityState {
 
     public void incrementHitCount() {
         if (!hasAutoDodge() && getUltimateCooldown() > 200) {
-            if (lastHit == null) // if there are no records
+            if (lastHit == null)
                 lastHit = new HitCount(0, -1);
 
-            if (lastHit.timeDifference() >= 30) { // if last hit was too long ago
-                //plugin.sendMessage(player, "Difference " + lastHit.timeDifference());
+            if (lastHit.timeDifference() >= 30) {
+
                 lastHit = new HitCount(1, Bukkit.getCurrentTick());
-            } else { // if a valid hit
-                if (lastHit.hitNum() == 2) { // aka, about to be 3
+            } else {
+                if (lastHit.hitNum() == 2) {
                     addAutoDodge();
-                    //plugin.sendMessage(player, "Difference " + lastHit.timeDifference());
+
                     lastHit =  null;
-                    //plugin.sendMessage(attacker, "earned your autododge");
 
                 } else {
-                    //plugin.sendMessage(attacker, "your combo counter is " + (lastRecord.hitNum()+1));
-                    //plugin.sendMessage(player, "Difference " + lastHit.timeDifference());
+
                     lastHit = new HitCount(lastHit.hitNum() + 1, Bukkit.getCurrentTick());
                 }
-
 
             }
         }
@@ -103,7 +100,6 @@ public class PlayerAbilityState {
             slowedStack = new slowStack(slowedStack.slowLevel()+1, Bukkit.getCurrentTick());
         else
             slowedStack = new slowStack(1, Bukkit.getCurrentTick());
-
 
         if (slownessEffect == null) {
             slownessEffect = new BukkitRunnable() {
@@ -129,13 +125,12 @@ public class PlayerAbilityState {
     }
 
     public void sprintStarted() {
-        // إذا كان مؤقت السماحية يعمل، نلغيه لأن اللاعب استأنف الجري
+
         if (gracePeriodTask != null) {
             gracePeriodTask.cancel();
             gracePeriodTask = null;
         }
 
-        // إذا كان الشحن متوقفاً، نبدأه فوراً
         if (lastSprinted == null) {
             lastSprinted = new AtomicInteger(Bukkit.getCurrentTick());
         }
@@ -143,16 +138,16 @@ public class PlayerAbilityState {
         if (chargeTask != null)
             chargeTask.cancel();
         chargeTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
-            // المهمة الدورية (اختياري)
+
         }, 0L, 20L);
     }
 
     public void sprintEnded() {
-        // بدلاً من التصفير الفوري، نبدأ مؤقت السماحية لمدة ثانية (20 تيك)
+
         if (gracePeriodTask != null) gracePeriodTask.cancel();
 
         gracePeriodTask = Bukkit.getScheduler().runTaskLater(plugin, () -> {
-            // بعد ثانية، نتأكد إذا كان اللاعب لا يزال لا يجري
+
             if (!player.isSprinting()) {
                 lastSprinted = null;
                 if (chargeTask != null) {
@@ -165,13 +160,11 @@ public class PlayerAbilityState {
     public void resetSprint() {
         lastSprinted = null;
 
-        // إيقاف الـ Task الخاص بالشحن
         if (chargeTask != null) {
             chargeTask.cancel();
             chargeTask = null;
         }
 
-        // إلغاء أي سماحية كانت تعمل
         if (gracePeriodTask != null) {
             gracePeriodTask.cancel();
             gracePeriodTask = null;
@@ -198,10 +191,9 @@ public class PlayerAbilityState {
     }
 
     public boolean isUltimateCooldownActive() {
-        //plugin.getLogger().info("checking for ULTIMATE COOLDOWN ");
+
         if (ultimateCooldown == null) return false;
-        //plugin.getLogger().info("the cooldown isn't null");
-        //plugin.getLogger().info("the cooldown is "+(Bukkit.getCurrentTick() - ultimateCooldown.get()));
+
         return Bukkit.getCurrentTick()-ultimateCooldown.get() <= plugin.dataManager.getPlayerStyle(player).cooldown;
     }
 
@@ -217,9 +209,7 @@ public class PlayerAbilityState {
 
     public int getUltimateCooldown() {
         if (ultimateCooldown == null) return 1201;
-        //plugin.getLogger().info("getting ULTIMATE COOLDOWN ");
-        //plugin.getLogger().info("the cooldown isn't null");
-        //plugin.getLogger().info("the cooldown is "+(Bukkit.getCurrentTick() - ultimateCooldown.get()));
+
         return Bukkit.getCurrentTick()-ultimateCooldown.get();
     }
 
@@ -238,20 +228,19 @@ public class PlayerAbilityState {
                 double x = Math.cos(i) * 0.5;
                 double z = Math.sin(i) * 0.5;
                 player.getWorld().spawnParticle(Particle.DUST, player.getLocation().add(x, 0.2, z), 1,
-                        new Particle.DustOptions(org.bukkit.Color.fromRGB(255, 165, 0), 1.2f)); // برتقالي
+                        new Particle.DustOptions(org.bukkit.Color.fromRGB(255, 165, 0), 1.2f));
             }
         }, 0L, 5L);
 
-        // 2. انتهاء السرعة (بعد 300 تيك - 15 ثانية)
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             doubleSpeed = false;
             plugin.dataManager.updatePlayerSpeed(player);
-            startTask.cancel(); // إيقاف دوامة السرعة
+            startTask.cancel();
 
             for (int j = 0; j < 5; j++) {
                 Bukkit.getScheduler().runTaskLater(plugin, () -> {
                     player.getWorld().spawnParticle(Particle.DUST, player.getLocation().add(0, 1, 0), 40, 0.5, 0.5, 0.5, 0,
-                            new Particle.DustOptions(org.bukkit.Color.fromRGB(100, 149, 237), 1.5f)); // أزرق سماوي
+                            new Particle.DustOptions(org.bukkit.Color.fromRGB(100, 149, 237), 1.5f));
                 }, j * 2L);
             }
         }, 300L);
@@ -275,7 +264,6 @@ public class PlayerAbilityState {
     public void updateLastSlowedPlayer(Player player) {
         this.lastSlowedPlayer = player;
 
-
     }
 }
 
@@ -285,8 +273,6 @@ record slowStack (int slowLevel, int timeApplied ) {
         return Bukkit.getCurrentTick()-timeApplied;
     }
 }
-
-
 
 record HitCount (int hitNum, int hitTime ) {
     public int timeDifference() {

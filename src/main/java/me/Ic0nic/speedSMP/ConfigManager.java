@@ -37,7 +37,6 @@ public class ConfigManager {
 
         plugin.saveDefaultConfig();
 
-
         recipeSpeedJarInv = Bukkit.createInventory(null,27, Component.text("Recipe Speed Jar"));
         recipeSpeedJarInv.setItem(15,plugin.createSpeedJar());
 
@@ -57,7 +56,6 @@ public class ConfigManager {
         styleRerollRecipe.setIngredient('B', Material.BEACON);
         styleRerollRecipe.setIngredient('C', Material.DIAMOND_BLOCK);
         Bukkit.addRecipe(styleRerollRecipe);
-
 
         config = plugin.getConfig();
         loadConfig();
@@ -85,7 +83,6 @@ public class ConfigManager {
 
             List<String> materials;
 
-            //speed-jar
             recipe = new ShapedRecipe(plugin.speedPointKey, plugin.createSpeedJar());
             recipe.shape("ABC", "DEF", "GHI");
             char current = 'A';
@@ -100,7 +97,6 @@ public class ConfigManager {
 
             Bukkit.addRecipe(recipe);
 
-            // style-reroll
             recipe = new ShapedRecipe(plugin.styleRerollKey, plugin.createStyleRerollJar());
             recipe.shape("ABC", "DEF", "GHI");
 
@@ -113,7 +109,6 @@ public class ConfigManager {
                     current++;
                 }
             }
-
 
             Bukkit.addRecipe(recipe);
         } catch (Exception e) {
@@ -133,7 +128,6 @@ public class ConfigManager {
 
             setUpDefaultInventories();
         }
-
 
     }
 
@@ -177,19 +171,19 @@ public class ConfigManager {
 
     private Component parseColoredText(String text) {
         if (text == null || text.isEmpty()) return Component.empty();
-        // First translate legacy &-codes to section symbols
+
         String legacyConverted = org.bukkit.ChatColor.translateAlternateColorCodes('&', text);
-        // If it contains section symbols, parse as legacy first then return
+
         if (legacyConverted.contains("§")) {
-            // Check if it also has MiniMessage tags
+
             if (legacyConverted.contains("<") && legacyConverted.contains(">")) {
-                // Strip legacy codes and parse as MiniMessage
+
                 String stripped = legacyConverted.replaceAll("§[0-9a-fk-or]", "");
                 return MiniMessage.miniMessage().deserialize(stripped);
             }
             return LegacyComponentSerializer.legacySection().deserialize(legacyConverted);
         }
-        // Try MiniMessage
+
         if (text.contains("<") && text.contains(">")) {
             return MiniMessage.miniMessage().deserialize(text);
         }
@@ -197,7 +191,7 @@ public class ConfigManager {
     }
 
     private void loadInfoMenu() {
-        // Create the inventory with the same custom title
+
         infoMenuInv = Bukkit.createInventory(null, 54,
                 Component.text("\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE000")
                         .color(NamedTextColor.WHITE));
@@ -210,7 +204,7 @@ public class ConfigManager {
             if (itemSection == null) continue;
 
             try {
-                // Material
+
                 String materialName = itemSection.getString("material", "STONE");
                 Material material = Material.matchMaterial(materialName.toUpperCase());
                 if (material == null) {
@@ -218,30 +212,25 @@ public class ConfigManager {
                     continue;
                 }
 
-                // Slot
                 int slot = itemSection.getInt("slot", 0);
                 if (slot < 0 || slot > 53) {
                     plugin.getLogger().warning("[info_menu] Invalid slot " + slot + " for item '" + key + "', skipping.");
                     continue;
                 }
 
-                // Amount
                 int amount = itemSection.getInt("amount", 1);
                 if (amount < 1) amount = 1;
                 if (amount > 64) amount = 64;
 
-                // Create the ItemStack
                 ItemStack itemStack = new ItemStack(material, amount);
                 ItemMeta meta = itemStack.getItemMeta();
                 if (meta == null) continue;
 
-                // Display name
                 String name = itemSection.getString("name");
                 if (name != null && !name.isEmpty()) {
                     meta.displayName(parseColoredText(name));
                 }
 
-                // Lore
                 List<String> loreLines = itemSection.getStringList("lore");
                 if (!loreLines.isEmpty()) {
                     List<Component> loreComponents = new ArrayList<>();
@@ -251,7 +240,6 @@ public class ConfigManager {
                     meta.lore(loreComponents);
                 }
 
-                // Custom model data
                 int customModelData = itemSection.getInt("custom-model-data", 0);
                 if (customModelData != 0) {
                     org.bukkit.inventory.meta.components.CustomModelDataComponent cmd = meta.getCustomModelDataComponent();
@@ -259,8 +247,6 @@ public class ConfigManager {
                     meta.setCustomModelDataComponent(cmd);
                 }
 
-                // Glowing effect - uses enchantment glint override (Paper 1.20.5+)
-                // When false, explicitly disables glint even on items with natural glow (e.g. NETHER_STAR)
                 boolean glowing = itemSection.getBoolean("glowing", false);
                 meta.setEnchantmentGlintOverride(glowing);
 
@@ -283,7 +269,6 @@ public class ConfigManager {
         recipeSpeedJarInv.setItem(20,new ItemStack(Material.DIAMOND_BLOCK));
         recipeSpeedJarInv.setItem(21,new ItemStack(Material.GOLD_BLOCK));
         recipeSpeedJarInv.setItem(22,new ItemStack(Material.DIAMOND_BLOCK));
-
 
         recipeStyleRerollInv.setItem(2,new ItemStack(Material.TINTED_GLASS));
         recipeStyleRerollInv.setItem(3,new ItemStack(Material.TINTED_GLASS));

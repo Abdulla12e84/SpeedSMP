@@ -1,12 +1,10 @@
 package me.Ic0nic.speedSMP;
 
-
 import org.bukkit.configuration.file.FileConfiguration;
 
 import org.bukkit.configuration.file.YamlConfiguration;
 
 import org.bukkit.entity.Player;
-
 
 import javax.annotation.Nullable;
 
@@ -15,7 +13,6 @@ import java.io.File;
 import java.io.InputStreamReader;
 
 import java.util.HashMap;
-
 
 public class MessagesManager {
 
@@ -29,13 +26,11 @@ public class MessagesManager {
 
     private YamlConfiguration defaultMessagesConfig ;
 
-
     public MessagesManager(SpeedSMP plugin) {
 
         this.plugin = plugin;
 
     }
-
 
     private void loadFile() {
 
@@ -49,7 +44,6 @@ public class MessagesManager {
 
     }
 
-
     private void loadMessages() {
 
         messagesMap.clear();
@@ -62,7 +56,6 @@ public class MessagesManager {
 
     }
 
-
     public void start() {
 
         loadFile();
@@ -71,31 +64,25 @@ public class MessagesManager {
 
     }
 
-
     public String parseReplacements(String text, Player player, @Nullable Player target) {
 
         if (text == null) return "";
 
         StringBuilder sb = new StringBuilder(text.length());
 
-
         int j, appendingIndex = 0;
 
         String replacement;
-
 
         for (int i = 0 ; i < text.length(); i++) {
 
             if (text.charAt(i) != '{') continue;
 
-
             j = text.indexOf('}', i);
 
             if (j == -1) continue;
 
-
             replacement = null;
-
 
             switch (text.substring(i, j + 1)) {
 
@@ -137,14 +124,11 @@ public class MessagesManager {
 
             }
 
-
             if (replacement == null) continue;
-
 
             sb.append(text.substring(appendingIndex, i));
 
             sb.append(replacement);
-
 
             i = j;
 
@@ -154,11 +138,9 @@ public class MessagesManager {
 
         sb.append(text.substring(appendingIndex));
 
-
         return sb.toString();
 
     }
-
 
     public String getMessage(Messages messageType, Player player, @Nullable Player target) {
 
@@ -172,7 +154,6 @@ public class MessagesManager {
 
     }
 
-
     public void reload() {
 
         messagesConfig = YamlConfiguration.loadConfiguration(messagesFile);
@@ -182,7 +163,6 @@ public class MessagesManager {
     }
 
 }
-
 
 enum Messages {
 
@@ -211,6 +191,7 @@ enum Messages {
     ERROR_MESSAGE,
 
     SUCCESS_MESSAGE,
+    INFO_MESSAGE,
 
     ULTIMATE_ACTIVATED,
 

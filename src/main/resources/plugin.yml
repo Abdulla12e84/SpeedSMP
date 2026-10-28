@@ -28,3 +28,6 @@ permissions:
   speedsmp.debug:
     description: Allow user to run debug commands
     default: op
+  speedsmp.update:
+    description: Get notified when a new plugin version is available
+    default: op

@@ -24,6 +24,7 @@ public final class SpeedSMP extends JavaPlugin {
     public SoundsManager soundsManager = new SoundsManager(this);
     public AbilityManager abilityManager = new AbilityManager(this);
     public MessagesManager messagesManager = new MessagesManager(this);
+    public UpdateNotifier updateNotifier = new UpdateNotifier(this);
 
     public SpeedComExecuter executor;
     public ActionBarListener actionBarListener;
@@ -45,6 +46,8 @@ public final class SpeedSMP extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new EventListener(this), this);
 
         executor = new SpeedComExecuter(this);
+
+        updateNotifier.start();
     }
 
     @Override
@@ -79,14 +82,14 @@ public final class SpeedSMP extends JavaPlugin {
     }
 
     public void sendMessage(CommandSender sender, String message) {
-        // تنظيف الرسالة من أي رموز Legacy قبل التحويل
+
         String cleanMessage = message.replaceAll("§[0-9a-fk-or]", "");
         sender.sendMessage(MiniMessage.miniMessage().deserialize("<aqua>" + cleanMessage));
     }
 
     public void sendMessage(Player sender, Messages messageType, @Nullable Player target) {
         String rawMessage = messagesManager.getMessage(messageType, sender, target);
-        // تنظيف الرسالة من أي رموز Legacy قبل التحويل لمنع الانهيار
+
         String cleanMessage = rawMessage.replaceAll("§[0-9a-fk-or]", "");
         sender.sendMessage(MiniMessage.miniMessage().deserialize("<aqua>" + cleanMessage));
     }

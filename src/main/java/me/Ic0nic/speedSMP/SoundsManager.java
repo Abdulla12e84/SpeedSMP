@@ -31,8 +31,7 @@ public class SoundsManager {
     private void loadSounds() {
         soundsMap.clear();
         for (Sounds soundEnum : Sounds.values()) {
-            // التعديل هنا: بما أنك وضعت الأصوات تحت "sounds." مباشرة في الكونفج
-            // الكود سيأخذ اسم الـ Enum (مثل EMBER_ULTIMATE) ويجلب البيانات التابعة له
+
             String path = "sounds." + soundEnum.name();
             String idString = soundsConfig.getString(path + ".id", "ENTITY_WARDEN_SONIC_BOOM");
             double volume = soundsConfig.getDouble(path + ".volume", 1.0);
@@ -42,19 +41,18 @@ public class SoundsManager {
             Sound bukkitSound = getSoundFromId(idString);
             soundsMap.put(soundEnum, new BukkitSoundWrapper(bukkitSound, (float) volume, (float) pitch, isPrivate));
 
-            // سطر للتأكد أن الكود يقرأ الأصوات (سيظهر في الكونسول عند التشغيل)
             plugin.getLogger().info("Loaded sound: " + soundEnum.name() + " with ID: " + idString + " (private: " + isPrivate + ")");
         }
     }
 
     private Sound getSoundFromId(String id) {
         try {
-            // تحويل بسيط لضمان توافق الأسماء
+
             String formattedId = id.toLowerCase().replace(".", "_");
             NamespacedKey key = NamespacedKey.minecraft(formattedId);
             Sound sound = Registry.SOUNDS.get(key);
             if (sound != null) return sound;
-            // إذا لم يجد الاسم بالصيغة المبسطة، يجرب الصيغة الأصلية كإحتياط (بدون استخدام API قديم)
+
             NamespacedKey rawKey = NamespacedKey.minecraft(id.toLowerCase());
             Sound rawSound = Registry.SOUNDS.get(rawKey);
             if (rawSound != null) return rawSound;
@@ -72,10 +70,10 @@ public class SoundsManager {
         if (wrapper == null) return;
 
         if (wrapper.isPrivate()) {
-            // يسمعه اللاعب المنفذ فقط
+
             player.playSound(player.getLocation(), wrapper.getSound(), wrapper.getVolume(), wrapper.getPitch());
         } else {
-            // يسمعه جميع اللاعبين القريبين من الموقع (بما فيهم المنفذ)
+
             player.getWorld().playSound(player.getLocation(), wrapper.getSound(), wrapper.getVolume(), wrapper.getPitch());
         }
     }
@@ -99,7 +97,6 @@ public class SoundsManager {
         public boolean isPrivate() { return isPrivate; }
     }
 }
-
 
 enum Sounds {
     EMBER_ULTIMATE,
