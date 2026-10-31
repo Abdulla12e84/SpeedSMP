@@ -29,11 +29,9 @@ public class ActionBarListener implements Listener {
     private int cooldownTickCounter = 0;
     private final MiniMessage miniMessage = MiniMessage.miniMessage();
 
-    // تعريف ملف الأكشن بار الجديد ومتغيراته
     private File actionBarFile;
     FileConfiguration actionBarConfig;
     YamlConfiguration defaultActionBarConfig;
-
 
     private final StyleData phantomStyleData, stormStyleData, emberStyleData;
     private String trueSlownessIcon, falseSlownessIcon;
@@ -41,7 +39,6 @@ public class ActionBarListener implements Listener {
     public ActionBarListener(SpeedSMP plugin) {
         this.plugin = plugin;
 
-        // إنشاء وحفظ ملف actionbar.yml الجديد تلقائياً
         createActionBarConfig();
 
         phantomStyleData = new StyleData(Style.PHANTOM,this);
@@ -51,28 +48,19 @@ public class ActionBarListener implements Listener {
         reloadActionBarConfig();
     }
 
-    // ====================================================================
-    // 🛠️ نظام إدارة ملف actionbar.yml المخصص
-    // ====================================================================
-
-    // دالة لإنشاء ملف الأكشن بار بنسخه من الـ resources إذا لم يكن موجوداً
     private void createActionBarConfig() {
         actionBarFile = new File(plugin.getDataFolder(), "actionbar.yml");
 
         if (!actionBarFile.exists()) {
             actionBarFile.getParentFile().mkdirs();
-            // سيقوم بنسخ الملف المجهز مسبقاً داخل مجلد resources في مشروعك
+
             plugin.saveResource("actionbar.yml", false);
         }
 
         actionBarConfig = YamlConfiguration.loadConfiguration(actionBarFile);
     }
 
-    // دالة جلب بيانات ملف الـ actionbar.yml للاستخدام في الأكشن بار أو الكوماندات
-
-
-    // دالة لحفظ الملف في حال عدلت على إعداداته من داخل اللعبة
-    public void saveActionBarConfig() {  // useless method
+    public void saveActionBarConfig() {
         try {
             actionBarConfig.save(actionBarFile);
         } catch (IOException e) {
@@ -80,7 +68,6 @@ public class ActionBarListener implements Listener {
         }
     }
 
-    // دالة لعمل ريلود للملف عند كتابة أمر الـ reload
     public void reloadActionBarConfig() {
         if (actionBarFile == null) {
             actionBarFile = new File(plugin.getDataFolder(), "actionbar.yml");
@@ -92,8 +79,6 @@ public class ActionBarListener implements Listener {
         trueSlownessIcon = actionBarConfig.getString("styles.storm.icons.true_slowness_icon", "❄");
         falseSlownessIcon = actionBarConfig.getString("styles.storm.icons.false_slowness_icon", "❌");
     }
-
-    // ====================================================================
 
     public void     start() {
         new BukkitRunnable() {
@@ -107,7 +92,6 @@ public class ActionBarListener implements Listener {
                     cooldownTickCounter = 0;
                 }
 
-                // جلب متطلبات المستويات من ملف config.yml الأساسي
                 PlayerAbilityState playerAbilityState;
 
                 for (Player player : Bukkit.getOnlinePlayers()) {
@@ -116,12 +100,11 @@ public class ActionBarListener implements Listener {
 
                     int speedLevel = plugin.dataManager.getPlayerSpeed(player);
                     String romanSpeed = convertToRoman(speedLevel);
-                    // فحص الحالات بشكل منفصل
+
                     boolean hasCooldown = playerAbilityState.isUltimateCooldownActive();
                     boolean isPassiveReady = (speedLevel >= plugin.configManager.passiveLevelRequirement());
                     boolean hasRequiredLevelForAbility = (speedLevel >= plugin.configManager.ultimateLevelRequirement());
                     boolean isAbilityReady = hasRequiredLevelForAbility && !hasCooldown;
-
 
                     StyleData styleData = phantomStyleData;
                     if (playerStyle == Style.STORM) {
@@ -130,15 +113,14 @@ public class ActionBarListener implements Listener {
                         styleData = emberStyleData;
                     }
 
-
                     String selectedFormat;
                     if (!isPassiveReady) {
                         selectedFormat = styleData.INACTIVE_PASSIVE_FORMAT;
                     } else if (!hasRequiredLevelForAbility) {
-                        // ينتقل هنا فقط إذا كان ليفل اللاعب أقل من المطلوب للقدرة
+
                         selectedFormat = styleData.INACTIVE_ABILITY_FORMAT;
                     } else {
-                        // يستعمل الفورمات العادي حتى لو كان الكول داون يشتغل (الديباج شغال)
+
                         selectedFormat = styleData.FORMAT;
                     }
 
@@ -147,7 +129,6 @@ public class ActionBarListener implements Listener {
                     }
 
                     String passiveNum="";
-
 
                     if (playerStyle == Style.PHANTOM) {
                         double currentDodgeSeconds = 0.0;

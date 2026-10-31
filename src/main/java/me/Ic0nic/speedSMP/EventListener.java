@@ -19,11 +19,10 @@ public class EventListener implements Listener {
     }
 
     @EventHandler
-    public void onPlayerJoin(PlayerJoinEvent event) { // setting up Players
+    public void onPlayerJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
-        //player.sendMessage("You have joined the game!, this is speed smp v1.3");
-        plugin.dataManager.registerPlayer(player);
 
+        plugin.dataManager.registerPlayer(player);
 
     }
 
@@ -35,36 +34,34 @@ public class EventListener implements Listener {
     }
 
     @EventHandler
-    public void onPlayerDeath(PlayerDeathEvent event) { // Drops the speed point, or give it to the killer
+    public void onPlayerDeath(PlayerDeathEvent event) {
         Player victim = event.getEntity();
         Player killer = victim.getKiller();
 
         if (plugin.dataManager.getPlayerSpeed(victim) <= plugin.configManager.minLevel()) return;
 
-
         if (killer != null && plugin.dataManager.getPlayerSpeed(killer) < plugin.configManager.maxLevel()) {
             plugin.dataManager.setPlayerSpeed(killer, plugin.dataManager.getPlayerSpeed(killer)+1);
-            //plugin.sendMessage(killer,"Your new speed level is " + plugin.dataManager.getPlayerSpeed(killer)+".speed");
+
             plugin.sendMessage(killer,Messages.KILL, null);
         } else {
             victim.getWorld().dropItemNaturally(victim.getLocation(),plugin.createSpeedJar());
         }
 
         plugin.dataManager.setPlayerSpeed(victim, plugin.dataManager.getPlayerSpeed(victim)-1);
-        //plugin.sendMessage(victim,"Your new speed level is " + plugin.dataManager.getPlayerSpeed(victim));
+
         plugin.sendMessage(victim,Messages.DIE, null);
 
     }
 
     @EventHandler
-    public void onRightClick(PlayerInteractEvent event) { // Registers when a speed Jar is used
+    public void onRightClick(PlayerInteractEvent event) {
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK && event.getAction() != Action.RIGHT_CLICK_AIR) return;
 
         ItemStack item = event.getItem();
         if (item == null) return;
 
-        if (item.getItemMeta().getPersistentDataContainer().has(plugin.speedPointKey)) { // use speed jar
-
+        if (item.getItemMeta().getPersistentDataContainer().has(plugin.speedPointKey)) {
 
             Player player = event.getPlayer();
             if (plugin.dataManager.getPlayerSpeed(player) >= plugin.configManager.maxLevel()) return;
@@ -73,10 +70,10 @@ public class EventListener implements Listener {
             plugin.playSound(player, Sounds.JAR_USE);
             player.getWorld().spawnParticle(org.bukkit.Particle.HAPPY_VILLAGER, player.getLocation().add(0, 1, 0), 20, 0.5, 0.5, 0.5, 0.1);
             plugin.dataManager.setPlayerSpeed(player, plugin.dataManager.getPlayerSpeed(player) + 1);
-            //plugin.sendMessage(player,"You have consumed a speed jar, your new level is " + plugin.dataManager.getPlayerSpeed(player));
+
             plugin.sendMessage(player, Messages.USE_SPEED_JAR, null);
 
-        } else if (item.getItemMeta().getPersistentDataContainer().has(plugin.styleRerollKey)) { // use style Rerolll
+        } else if (item.getItemMeta().getPersistentDataContainer().has(plugin.styleRerollKey)) {
 
             Player player = event.getPlayer();
 
@@ -86,13 +83,8 @@ public class EventListener implements Listener {
         }
     }
 
-    // make the hit counter
-    //public HashMap<Player, HitCount> hits = new HashMap<>();
-
     @EventHandler
     public void onPlayerHit(EntityDamageByEntityEvent event) {
-        //if (event.getEntity() instanceof Player) return;
-        //if (event.getDamager() instanceof Player) return;
 
         if (event.getEntity() instanceof Player player) {
             if (plugin.dataManager.getPlayerSpeed(player) >= plugin.configManager.passiveLevelRequirement()) {
@@ -101,16 +93,14 @@ public class EventListener implements Listener {
             }
         }
         if (event.getDamager() instanceof Player player) {
-            //plugin.getLogger().info("player attacks smth");
+
             if (plugin.dataManager.getPlayerSpeed(player) >= plugin.configManager.passiveLevelRequirement()) {
-                //plugin.getLogger().info("enough level for passive");
+
                 if (plugin.configManager.countEntitiesHit() || event.getEntity() instanceof Player) {
                     plugin.dataManager.getPlayerStyle(player).applyPassive(player, event, plugin);
                 }
             }
         }
-
-
 
     }
 

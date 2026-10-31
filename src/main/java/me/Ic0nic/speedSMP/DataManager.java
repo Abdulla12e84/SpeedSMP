@@ -36,9 +36,6 @@ public class DataManager {
             }
         }
 
-
-
-
         data =  YamlConfiguration.loadConfiguration(dataFile);
 
         Bukkit.getScheduler().runTaskTimer(this.plugin, () ->
@@ -70,39 +67,36 @@ public class DataManager {
         }
     }
 
-    public boolean setPlayerSpeed(Player player, int speed) { // set Player Speed
+    public boolean setPlayerSpeed(Player player, int speed) {
         if (speed < plugin.configManager.minLevel() || speed > plugin.configManager.maxLevel()) return false;
         speedStats.put(player.getUniqueId(), speed);
         updatePlayerSpeed(player);
         return true;
     }
 
-    public boolean setPlayerStyle(Player player, Style style) { // set player style
+    public boolean setPlayerStyle(Player player, Style style) {
          styleStats.put(player.getUniqueId(), style);
          return true;
     }
 
-
-    public int getPlayerSpeed(Player player) { // get player speed
+    public int getPlayerSpeed(Player player) {
         return speedStats.get(player.getUniqueId());
     }
-    public Style getPlayerStyle(Player player) { // get player speed
+    public Style getPlayerStyle(Player player) {
         return styleStats.get(player.getUniqueId());
     }
 
-    public void updatePlayerSpeed(Player player) { // update their movement speed
+    public void updatePlayerSpeed(Player player) {
         AttributeInstance speed = player.getAttribute(Attribute.MOVEMENT_SPEED);
         PlayerAbilityState playerAbilityState = plugin.abilityManager.getPlayerAbilityState(player);
 
-        // Forumla : Base speed * (1 +(PercentPerLevel*Level(double the level if has double speed))-SlownessApplied)
         speed.setBaseValue(0.1* (1 + (plugin.configManager.speedPerLevel() * (getPlayerSpeed(player) * (playerAbilityState.hasDoubleSpeedOn()?2:1)))-playerAbilityState.getAppliedSlowness()));
     }
 
-
     public void registerPlayer(Player player) {
         if (!data.contains(player.getUniqueId().toString() + ".speed")) {
-            //player.sendMessage("i see, it's ur first time playing!");
-            speedStats.put(player.getUniqueId(), plugin.configManager.defaultLevel()); // default
+
+            speedStats.put(player.getUniqueId(), plugin.configManager.defaultLevel());
         } else {
             speedStats.put(player.getUniqueId(), data.getInt(player.getUniqueId().toString()+".speed"));
         }
@@ -110,7 +104,7 @@ public class DataManager {
         if (!data.contains(player.getUniqueId().toString() + ".style")) {
             Style style = Style.values()[(new Random()).nextInt(Style.values().length)];
             styleStats.put(player.getUniqueId(), style);
-            //player.sendMessage("Your starter style is " + style);
+
             plugin.sendMessage(player,Messages.STARTER_STYLE,null);
         } else {
             styleStats.put(player.getUniqueId(), Style.valueOf(data.getString(player.getUniqueId().toString()+".style")));
@@ -133,11 +127,11 @@ public class DataManager {
         styleStats.put(player.getUniqueId(), style);
     }
 
-    public boolean isUltimateHotkeyEnabled(Player player) { // whether shift+F activates the ultimate for this player
+    public boolean isUltimateHotkeyEnabled(Player player) {
         return ultimateHotkeyStats.getOrDefault(player.getUniqueId(), true);
     }
 
-    public boolean toggleUltimateHotkey(Player player) { // flips the preference and returns the new state
+    public boolean toggleUltimateHotkey(Player player) {
         boolean newState = !isUltimateHotkeyEnabled(player);
         ultimateHotkeyStats.put(player.getUniqueId(), newState);
         return newState;

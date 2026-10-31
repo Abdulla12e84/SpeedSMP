@@ -48,6 +48,7 @@ messages:
   # for the ultimate abilitys
   ERROR_MESSAGE: "&c◆ Error &8» &f%message%"
   SUCCESS_MESSAGE: "&a◆ Success &8» &f%message%"
+  INFO_MESSAGE: "&e◆ Info &8» &f%message%"
   MISSED_STORM_ULTIMATE: "<#555555>◆ <gradient:#1065C4:#25A0B1><bold>Your storm missed its target.</bold></gradient>"
   STORM_ULTIMATE: "<#555555>◆ <gradient:#1065C4:#25A0B1><bold>The storm answers your call.</bold></gradient>"
   PHANTOM_ULTIMATE: "<#555555>◆ <gradient:#616e90:#3c455c><bold>You step into the shadows.</bold></gradient>"
