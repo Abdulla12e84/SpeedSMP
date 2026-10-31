@@ -1,22 +1,36 @@
-package me.Ic0nic.speedSMP;
+package me.Ic0nic.speedSMP.abilityHandlers;
 
+import me.Ic0nic.speedSMP.SpeedSMP;
+import me.Ic0nic.speedSMP.enums.Style;
+import me.Ic0nic.speedSMP.records.HitCount;
+import me.Ic0nic.speedSMP.records.slowStack;
 import org.bukkit.Bukkit;
 import org.bukkit.Particle;
-import net.kyori.adventure.text.minimessage.MiniMessage;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
 import org.bukkit.boss.BossBar;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.Inventory;
-import org.bukkit.inventory.InventoryView;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
 
-import java.util.HashMap;
-import java.util.HashSet;
+import java.util.Random;
 import java.util.concurrent.atomic.AtomicInteger;
 
+/**
+ * A playerAbilityState is an object that holds all player related values and methods for a player
+ *
+ */
 public class PlayerAbilityState {
+
+    private final Player player;
+    private final SpeedSMP plugin;
+
+    private int speed;
+    private Style style;
+
+
     private boolean autoDodgeActive ;
     private slowStack slowedStack ;
     private AtomicInteger lastSprinted ;
@@ -25,8 +39,6 @@ public class PlayerAbilityState {
     private AtomicInteger ultimateCooldown ;
     private boolean doubleSpeed;
     private BukkitTask slownessEffect ;
-    private final Player player;
-    private final SpeedSMP plugin;
     private HitCount lastHit;
     private int lastChainedAttack = -1;
     private Player lastSlowedPlayer;
@@ -36,6 +48,71 @@ public class PlayerAbilityState {
         this.plugin = plugin;
         autoDodgeActive = false;
         doubleSpeed = false;
+        speed = 0;
+        style = Style.EMBER;
+    }
+
+
+    /**
+     * sets the speed level of player
+     *
+     * @param speed speed level to be set to
+     * @return if the speed level has successfully been changed
+     */
+    public boolean setSpeed(int speed) {
+        if (speed < plugin.configManager.minLevel() || speed > plugin.configManager.maxLevel()) return false;
+        this.speed = speed;
+        updateSpeed();
+        return true;
+    }
+
+    /**
+     * retrieves player's speed level
+     *
+     * @return speed level
+     */
+    public int getSpeed() {
+        return speed;
+    }
+
+    /**
+     * updates player's movement speed attribute according to the player `speed level` and `speedPerLevel`
+     *
+     */
+    public void updateSpeed() {
+        AttributeInstance speedAttr = player.getAttribute(Attribute.MOVEMENT_SPEED);
+
+        speedAttr.setBaseValue(0.1* (1 + (plugin.configManager.speedPerLevel() * (speed * (hasDoubleSpeedOn()?2:1)))-getAppliedSlowness()));
+    }
+
+
+    /**
+     * sets the style of player
+     *
+     * @param style style to be set to
+     * @return if the style has successfully been changed
+     */
+    public boolean setStyle(Style style) {
+        this.style = style;
+        return true;
+    }
+
+
+    /**
+     * retrieves player's style
+     *
+     * @return  player's style
+     */
+    public Style getStyle() {
+        return style;
+    }
+
+    /**
+     * Rerolls the player's style randomly
+     */
+    public void rerollStyle() {
+        Style style = Style.values()[(new Random()).nextInt(Style.values().length)];
+        setStyle(style);
     }
 
     public boolean hasAutoDodge() {
@@ -177,7 +254,9 @@ public class PlayerAbilityState {
         if (getUltimateCooldown() <= 300)
             rate = 17;
 
-        rate *= 0.1 / (plugin.configManager.speedPerLevel() * plugin.dataManager.getPlayerSpeed(player));
+
+
+        rate *= 0.1 / (plugin.configManager.speedPerLevel() * getSpeed());
 
         double charge = (Bukkit.getCurrentTick() - lastSprinted.get()) / rate;
         return Math.min(charge, getUltimateCooldown() <= 300 ? 10 : 5);
@@ -194,14 +273,14 @@ public class PlayerAbilityState {
 
         if (ultimateCooldown == null) return false;
 
-        return Bukkit.getCurrentTick()-ultimateCooldown.get() <= plugin.dataManager.getPlayerStyle(player).cooldown;
+        return Bukkit.getCurrentTick()-ultimateCooldown.get() <= getStyle().cooldown;
     }
 
     public boolean canChainAttack() {
         if (lastChainedAttack != ultimateCooldown.get()) return false;
         lastChainedAttack = -1;
         int ultimateCooldownWindow = getUltimateCooldown();
-        return plugin.dataManager.getPlayerStyle(player) == Style.STORM && ultimateCooldownWindow <= 30 && ultimateCooldownWindow > 5;
+        return getStyle() == Style.STORM && ultimateCooldownWindow <= 30 && ultimateCooldownWindow > 5;
     }
     public void setChainAttack(int tick) {
         lastChainedAttack = tick;
@@ -215,12 +294,12 @@ public class PlayerAbilityState {
 
     public double getUltimateCooldownRemaining() {
         if (ultimateCooldown == null) return 0;
-        return Math.floor((plugin.dataManager.getPlayerStyle(player).cooldown-(Bukkit.getCurrentTick()-ultimateCooldown.get()))/2.)/10;
+        return Math.floor((getStyle().cooldown-(Bukkit.getCurrentTick()-ultimateCooldown.get()))/2.)/10;
     }
 
     public void addDoubleSpeed() {
         doubleSpeed = true;
-        plugin.dataManager.updatePlayerSpeed(player);
+        updateSpeed();
         player.getWorld().spawnParticle(Particle.EXPLOSION_EMITTER, player.getLocation(), 0);
         BukkitTask startTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
             if (!doubleSpeed) return;
@@ -234,7 +313,7 @@ public class PlayerAbilityState {
 
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             doubleSpeed = false;
-            plugin.dataManager.updatePlayerSpeed(player);
+            updateSpeed();
             startTask.cancel();
 
             for (int j = 0; j < 5; j++) {
@@ -267,15 +346,3 @@ public class PlayerAbilityState {
     }
 }
 
-record slowStack (int slowLevel, int timeApplied ) {
-
-    public int timeDifference() {
-        return Bukkit.getCurrentTick()-timeApplied;
-    }
-}
-
-record HitCount (int hitNum, int hitTime ) {
-    public int timeDifference() {
-        return Bukkit.getCurrentTick()-hitTime;
-    }
-}

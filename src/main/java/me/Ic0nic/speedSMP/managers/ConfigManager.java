@@ -1,5 +1,6 @@
-package me.Ic0nic.speedSMP;
+package me.Ic0nic.speedSMP.managers;
 
+import me.Ic0nic.speedSMP.SpeedSMP;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.minimessage.MiniMessage;

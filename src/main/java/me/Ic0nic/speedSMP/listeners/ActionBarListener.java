@@ -1,20 +1,20 @@
-package me.Ic0nic.speedSMP;
+package me.Ic0nic.speedSMP.listeners;
 
-import net.kyori.adventure.text.Component;
+import me.Ic0nic.speedSMP.SpeedSMP;
+import me.Ic0nic.speedSMP.enums.Style;
+import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
+import me.Ic0nic.speedSMP.records.ActionBarDisplay;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
-import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import java.io.File;
 import java.io.IOException;
-import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.UUID;
@@ -80,7 +80,7 @@ public class ActionBarListener implements Listener {
         falseSlownessIcon = actionBarConfig.getString("styles.storm.icons.false_slowness_icon", "❌");
     }
 
-    public void     start() {
+    public void start() {
         new BukkitRunnable() {
             @Override
             public void run() {
@@ -96,9 +96,9 @@ public class ActionBarListener implements Listener {
 
                 for (Player player : Bukkit.getOnlinePlayers()) {
                     playerAbilityState = plugin.abilityManager.getPlayerAbilityState(player);
-                    Style playerStyle = plugin.dataManager.getPlayerStyle(player);
+                    Style playerStyle = playerAbilityState.getStyle();
 
-                    int speedLevel = plugin.dataManager.getPlayerSpeed(player);
+                    int speedLevel = playerAbilityState.getSpeed();
                     String romanSpeed = convertToRoman(speedLevel);
 
                     boolean hasCooldown = playerAbilityState.isUltimateCooldownActive();
@@ -236,4 +236,3 @@ class StyleData {
     }
 }
 
-record ActionBarDisplay(String format, Component display) {}

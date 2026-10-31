@@ -1,9 +1,10 @@
-package me.Ic0nic.speedSMP;
+package me.Ic0nic.speedSMP.enums;
 
+import me.Ic0nic.speedSMP.SpeedSMP;
+import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Particle;
-import org.bukkit.World;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
