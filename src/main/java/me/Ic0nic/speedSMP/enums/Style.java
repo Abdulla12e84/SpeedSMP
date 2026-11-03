@@ -1,23 +1,16 @@
 package me.Ic0nic.speedSMP.enums;
 
-import me.Ic0nic.speedSMP.SpeedSMP;
-import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.Particle;
-import org.bukkit.attribute.Attribute;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.LivingEntity;
-import org.bukkit.entity.Player;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
-import org.bukkit.scheduler.BukkitRunnable;
-import org.bukkit.scheduler.BukkitTask;
-import org.bukkit.util.Vector;
+import me.Ic0nic.speedSMP.enums.abilityHandlers.AbstractAbilityHandler;
+import me.Ic0nic.speedSMP.enums.abilityHandlers.EmberAbilityHandler;
+import me.Ic0nic.speedSMP.enums.abilityHandlers.PhantomAbilityHandler;
+import me.Ic0nic.speedSMP.enums.abilityHandlers.StormAbilityHandler;
+import me.Ic0nic.speedSMP.enums.configData.AbstractConfigData;
+import me.Ic0nic.speedSMP.enums.configData.EmberConfigData;
+import me.Ic0nic.speedSMP.enums.configData.PhantomConfigData;
+import me.Ic0nic.speedSMP.enums.configData.StormConfigData;
 
 public enum Style {
-    STORM(1200) {
+    STORM( new StormAbilityHandler(), new StormConfigData(1200)) /* {
         @Override
         public boolean ultimateAbility(Player player, SpeedSMP plugin) {
             LivingEntity entity = null;
@@ -124,8 +117,8 @@ public enum Style {
         public Sounds getUltimateSound() { return Sounds.STORM_ULTIMATE; }
         @Override
         public Messages getUltimateMessage() { return Messages.STORM_ULTIMATE; }
-    },
-    PHANTOM(1200) {
+    } */,
+    PHANTOM(new PhantomAbilityHandler(), new PhantomConfigData(1200)) /* {
         @Override
         public boolean ultimateAbility(Player player, SpeedSMP plugin) {
 
@@ -188,8 +181,8 @@ public enum Style {
         public Sounds getUltimateSound() { return Sounds.PHANTOM_ULTIMATE; }
         @Override
         public Messages getUltimateMessage() { return Messages.PHANTOM_ULTIMATE; }
-    },
-    EMBER(1200) {
+    } */,
+    EMBER( new EmberAbilityHandler(), new EmberConfigData(1200)) /*{
         @Override
         public boolean ultimateAbility(Player player, SpeedSMP plugin) {
             plugin.abilityManager.getPlayerAbilityState(player).addDoubleSpeed();
@@ -222,12 +215,15 @@ public enum Style {
         public Sounds getUltimateSound() { return Sounds.EMBER_ULTIMATE; }
         @Override
         public Messages getUltimateMessage() { return Messages.EMBER_ULTIMATE; }
-    };
+    }*/;
 
-    Style(int cooldown) { this.cooldown = cooldown; }
-    public final int cooldown;
-    public abstract boolean ultimateAbility(Player player, SpeedSMP plugin);
+    Style( AbstractAbilityHandler abilityHandler, AbstractConfigData configData) {  this.abilityHandler = abilityHandler; this.configData = configData; }
+    public final AbstractAbilityHandler abilityHandler;
+    public final AbstractConfigData configData;
+    /*public abstract boolean ultimateAbility(Player player, SpeedSMP plugin);
     public abstract void applyPassive(Player player, EntityDamageByEntityEvent event, SpeedSMP plugin);
     public abstract Sounds getUltimateSound();
-    public abstract Messages getUltimateMessage();
+    public abstract Messages getUltimateMessage();*/
+
+
 }

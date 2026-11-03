@@ -109,7 +109,7 @@ public class EventListener implements Listener {
 
             if (victimAbilityState.getSpeed() >= plugin.configManager.passiveLevelRequirement()) {
                 if (plugin.configManager.countEntitiesHit() || event.getDamager() instanceof Player)
-                    victimAbilityState.getStyle().applyPassive(player, event, plugin);
+                    victimAbilityState.getStyle().abilityHandler.applyPassive(player, event, plugin);
             }
         }
         if (event.getDamager() instanceof Player player) {
@@ -119,7 +119,7 @@ public class EventListener implements Listener {
             if (damagerAbilityState.getSpeed() >= plugin.configManager.passiveLevelRequirement()) {
 
                 if (plugin.configManager.countEntitiesHit() || event.getEntity() instanceof Player) {
-                    damagerAbilityState.getStyle().applyPassive(player, event, plugin);
+                    damagerAbilityState.getStyle().abilityHandler.applyPassive(player, event, plugin);
                 }
             }
         }

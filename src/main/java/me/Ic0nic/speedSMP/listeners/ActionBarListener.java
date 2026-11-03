@@ -189,7 +189,7 @@ public class ActionBarListener implements Listener {
         }
         double ticksPassed = PAS.getUltimateCooldown();
 
-        double percentage = 1-  (ticksPassed/style.cooldown);
+        double percentage = 1-  (ticksPassed/style.configData.getCooldown());
 
         int index = (int)Math.floor(percentage * cooldownIcons.size());
 

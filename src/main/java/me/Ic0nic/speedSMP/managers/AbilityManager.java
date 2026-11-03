@@ -56,7 +56,7 @@ public class AbilityManager {
         if (playerAbilityState.isUltimateCooldownActive()) {
             if (playerAbilityState.canChainAttack()) {
 
-                Style.STORM.ultimateAbility(player, plugin);
+                Style.STORM.abilityHandler.ultimateAbility(player, plugin);
                 return true;
             }
             plugin.sendMessage(player, Messages.ULTIMATE_COOLDOWN, null);
@@ -66,19 +66,19 @@ public class AbilityManager {
 
 
         Style style = playerAbilityState.getStyle();
-        if (style.ultimateAbility(player, plugin)) {
-            plugin.sendMessage(player, style.getUltimateMessage(), null);
+        if (style.abilityHandler.ultimateAbility(player, plugin)) {
+            plugin.sendMessage(player, style.configData.getUltimateMessage(), null);
         }
 
         if (plugin.soundsManager != null) {
-            plugin.soundsManager.playSound(player, style.getUltimateSound());
+            plugin.soundsManager.playSound(player, style.configData.getUltimateSound());
         }
 
         playerAbilityState.setUltimateCooldown();
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             plugin.sendMessage(player, Messages.ULTIMATE_COOLDOWN_ENDED, null);
             plugin.playSound(player, Sounds.READY_ULTIMATE);
-        }, playerAbilityState.getStyle().cooldown);
+        }, playerAbilityState.getStyle().configData.getCooldown());
 
         return true;
     }

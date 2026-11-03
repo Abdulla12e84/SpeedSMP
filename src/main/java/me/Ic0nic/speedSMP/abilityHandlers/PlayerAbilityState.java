@@ -273,7 +273,7 @@ public class PlayerAbilityState {
 
         if (ultimateCooldown == null) return false;
 
-        return Bukkit.getCurrentTick()-ultimateCooldown.get() <= getStyle().cooldown;
+        return Bukkit.getCurrentTick()-ultimateCooldown.get() <= getStyle().configData.getCooldown();
     }
 
     public boolean canChainAttack() {
@@ -294,7 +294,7 @@ public class PlayerAbilityState {
 
     public double getUltimateCooldownRemaining() {
         if (ultimateCooldown == null) return 0;
-        return Math.floor((getStyle().cooldown-(Bukkit.getCurrentTick()-ultimateCooldown.get()))/2.)/10;
+        return Math.floor((getStyle().configData.getCooldown()-(Bukkit.getCurrentTick()-ultimateCooldown.get()))/2.)/10;
     }
 
     public void addDoubleSpeed() {

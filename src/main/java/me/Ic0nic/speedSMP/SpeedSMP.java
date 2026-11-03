@@ -2,6 +2,7 @@ package me.Ic0nic.speedSMP;
 
 import me.Ic0nic.speedSMP.enums.Messages;
 import me.Ic0nic.speedSMP.enums.Sounds;
+import me.Ic0nic.speedSMP.enums.Style;
 import me.Ic0nic.speedSMP.listeners.ActionBarListener;
 import me.Ic0nic.speedSMP.listeners.EventListener;
 import me.Ic0nic.speedSMP.managers.*;
@@ -39,6 +40,11 @@ public final class SpeedSMP extends JavaPlugin {
 
     @Override
     public void onEnable() {
+
+        for (Style style : Style.values()) {
+            style.abilityHandler.start(style);
+        }
+
         configManager.start();
         dataManager.start();
         messagesManager.start();
