@@ -15,7 +15,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 public class EmberAbilityHandler extends AbstractAbilityHandler {
     @Override
     public boolean ultimateAbility(Player player, SpeedSMP plugin) {
-        plugin.abilityManager.getPlayerAbilityState(player).addDoubleSpeed();
+        plugin.abilityManager.getPlayerAbilityState(player).doubleSpeedHandler.addDoubleSpeed();
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             plugin.playSound(player, Sounds.EMBER_ULTIMATE_END);
             plugin.sendMessage(player, Messages.EMBER_ULTIMATE_END, null);
@@ -30,14 +30,14 @@ public class EmberAbilityHandler extends AbstractAbilityHandler {
         PlayerAbilityState playerAbilityState = plugin.abilityManager.getPlayerAbilityState(player);
 
         if (event.getEntity() == player && player.isSprinting()) {
-            playerAbilityState.sprintStarted();
+            playerAbilityState.sprintTrackerHandler.sprintStarted();
         }
 
         else if (event.getDamager() == player) {
 
-            event.setDamage(event.getDamage() + playerAbilityState.getSprintBonusDamage());
+            event.setDamage(event.getDamage() + playerAbilityState.sprintTrackerHandler.getSprintBonusDamage());
 
-            playerAbilityState.resetSprint();
+            playerAbilityState.sprintTrackerHandler.resetSprint();
         }
     }
 }

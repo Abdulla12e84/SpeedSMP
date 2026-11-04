@@ -67,10 +67,10 @@ public class PhantomAbilityHandler extends AbstractAbilityHandler {
     public void applyPassive(Player player, EntityDamageByEntityEvent event, SpeedSMP plugin) {
         PlayerAbilityState playerAbilityState = plugin.abilityManager.getPlayerAbilityState(player);
         if (event.getEntity() == player) {
-            if (playerAbilityState.hasAutoDodge()) { event.setCancelled(true); playerAbilityState.removeAutoDodge(); return; }
-            playerAbilityState.removeHitCount();
+            if (playerAbilityState.autoDodgeHandler.hasAutoDodge()) { event.setCancelled(true); playerAbilityState.autoDodgeHandler.removeAutoDodge(); return; }
+            playerAbilityState.sprintTrackerHandler.removeHitCount();
         } else if (event.getDamager() == player) {
-            playerAbilityState.incrementHitCount();
+            playerAbilityState.autoDodgeHandler.incrementHitCount();
             if (playerAbilityState.getUltimateCooldown() <= 200) event.setDamage(event.getDamage() * 0.5);
         }
     }

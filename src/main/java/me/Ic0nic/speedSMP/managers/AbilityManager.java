@@ -41,7 +41,7 @@ public class AbilityManager {
     }
 
     public void applySlowness(Player player) {
-        getPlayerAbilityState(player).incrementSlowness();
+        getPlayerAbilityState(player).slowStackCounter.incrementSlowness();
         plugin.abilityManager.getPlayerAbilityState(player).updateSpeed();
         Bukkit.getScheduler().runTaskLater(plugin, () -> plugin.abilityManager.getPlayerAbilityState(player).updateSpeed(), 61L);
     }

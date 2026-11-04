@@ -117,7 +117,7 @@ public class StormAbilityHandler extends AbstractAbilityHandler {
     public void applyPassive(Player player, EntityDamageByEntityEvent event, SpeedSMP plugin) {
         if (event.getDamager() == player && event.getEntity() instanceof Player victim) {
             plugin.abilityManager.applySlowness(victim);
-            plugin.abilityManager.getPlayerAbilityState(player).updateLastSlowedPlayer(victim);
+            plugin.abilityManager.getPlayerAbilityState(player).slowStackCounter.updateLastSlowedPlayer(victim);
         }
     }
 }

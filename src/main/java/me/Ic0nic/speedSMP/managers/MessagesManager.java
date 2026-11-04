@@ -94,7 +94,7 @@ public class MessagesManager {
 
                 case "{style}" : replacement = plugin.abilityManager.getPlayerAbilityState(player).getStyle().toString(); break;
 
-                case "{slowness}" : replacement = Integer.toString(plugin.abilityManager.getPlayerAbilityState(player).getSlownessLevel()); break;
+                case "{slowness}" : replacement = Integer.toString(plugin.abilityManager.getPlayerAbilityState(player).slowStackCounter.getSlownessLevel()); break;
 
                 case "{time}" : replacement = String.valueOf(plugin.abilityManager.getPlayerAbilityState(player).getUltimateCooldownRemaining()); break;
 
@@ -122,7 +122,7 @@ public class MessagesManager {
 
                     if (target == null) break;
 
-                    replacement = Integer.toString(plugin.abilityManager.getPlayerAbilityState(target).getSlownessLevel()); break;
+                    replacement = Integer.toString(plugin.abilityManager.getPlayerAbilityState(target).slowStackCounter.getSlownessLevel()); break;
 
             }
 

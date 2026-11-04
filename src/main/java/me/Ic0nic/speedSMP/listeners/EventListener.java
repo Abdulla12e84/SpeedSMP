@@ -133,9 +133,9 @@ public class EventListener implements Listener {
         if (playerAbilityState.getStyle() != Style.EMBER|| playerAbilityState.getSpeed() < plugin.configManager.passiveLevelRequirement()) return;
 
         if (event.isSprinting()) {
-            playerAbilityState.sprintStarted();
+            playerAbilityState.sprintTrackerHandler.sprintStarted();
         } else
-            playerAbilityState.sprintEnded();
+            playerAbilityState.sprintTrackerHandler.sprintEnded();
     }
 
     @EventHandler

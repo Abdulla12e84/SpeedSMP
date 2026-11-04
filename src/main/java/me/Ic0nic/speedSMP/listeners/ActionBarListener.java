@@ -132,7 +132,7 @@ public class ActionBarListener implements Listener {
 
                     if (playerStyle == Style.PHANTOM) {
                         double currentDodgeSeconds = 0.0;
-                        if (playerAbilityState.hasAutoDodge()) {
+                        if (playerAbilityState.autoDodgeHandler.hasAutoDodge()) {
                             if (!phantomDodgeTimers.containsKey(player.getUniqueId())) {
                                 phantomDodgeTimers.put(player.getUniqueId(), 5.0);
                             }
@@ -147,9 +147,9 @@ public class ActionBarListener implements Listener {
 
                         passiveNum = String.format("%.1f", currentDodgeSeconds);
                     } else if (playerStyle == Style.EMBER) {
-                        passiveNum = String.valueOf((int) playerAbilityState.getSprintBonusDamage());
+                        passiveNum = String.valueOf((int) playerAbilityState.sprintTrackerHandler.getSprintBonusDamage());
                     } else if (playerStyle == Style.STORM) {
-                        int slownessLevel = playerAbilityState.getLastSlowedPlayerEffect();
+                        int slownessLevel = playerAbilityState.slowStackCounter.getLastSlowedPlayerEffect();
                         passiveNum = slownessLevel >0 ? slownessLevel+"" : falseSlownessIcon;
                     }
 
