@@ -1,8 +1,8 @@
 package me.Ic0nic.speedSMP.enums.abilityHandlers;
 
 import me.Ic0nic.speedSMP.SpeedSMP;
+import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
 import me.Ic0nic.speedSMP.enums.Messages;
-import me.Ic0nic.speedSMP.enums.Sounds;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Particle;
@@ -113,11 +113,19 @@ public class StormAbilityHandler extends AbstractAbilityHandler {
         }.runTaskTimer(plugin, 0L, 1L);
     }
 
+
+
+    /**
+     * applies slowness to the victim and updates lastSlowedPlayer to the victim
+     *
+     * @param playerAbilityState The attacker
+     * @param event The damage event
+     */
     @Override
-    public void applyPassive(Player player, EntityDamageByEntityEvent event, SpeedSMP plugin) {
-        if (event.getDamager() == player && event.getEntity() instanceof Player victim) {
-            plugin.abilityManager.applySlowness(victim);
-            plugin.abilityManager.getPlayerAbilityState(player).slowStackCounter.updateLastSlowedPlayer(victim);
+    public void onAttack(PlayerAbilityState playerAbilityState, EntityDamageByEntityEvent event) {
+        if (event.getEntity() instanceof Player victim) {
+            playerAbilityState.plugin.abilityManager.applySlowness(victim);
+            playerAbilityState.slowStackCounter.updateLastSlowedPlayer(victim);
         }
     }
 }

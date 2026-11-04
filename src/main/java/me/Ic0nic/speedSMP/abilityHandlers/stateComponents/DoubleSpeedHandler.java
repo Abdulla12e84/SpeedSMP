@@ -2,6 +2,7 @@ package me.Ic0nic.speedSMP.abilityHandlers.stateComponents;
 
 import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
 import org.bukkit.Bukkit;
+import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.scheduler.BukkitTask;
 
@@ -10,6 +11,7 @@ import org.bukkit.scheduler.BukkitTask;
  * handles the double speed used by Ember's Ultimate
  */
 public class DoubleSpeedHandler {
+    public static NamespacedKey doubleSpeedKey;
     private final PlayerAbilityState playerAbilityState;
 
     public DoubleSpeedHandler(PlayerAbilityState playerAbilityState) {

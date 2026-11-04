@@ -13,7 +13,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.*;
@@ -99,7 +98,7 @@ public class EventListener implements Listener {
         }
     }
 
-    @EventHandler
+    /*@EventHandler
     public void onPlayerHit(EntityDamageByEntityEvent event) {
 
 
@@ -124,29 +123,8 @@ public class EventListener implements Listener {
             }
         }
 
-    }
+    }*/
 
-    @EventHandler
-    public void onPlayerSprint(PlayerToggleSprintEvent event) {
-        PlayerAbilityState playerAbilityState = plugin.abilityManager.getPlayerAbilityState(event.getPlayer());
-
-        if (playerAbilityState.getStyle() != Style.EMBER|| playerAbilityState.getSpeed() < plugin.configManager.passiveLevelRequirement()) return;
-
-        if (event.isSprinting()) {
-            playerAbilityState.sprintTrackerHandler.sprintStarted();
-        } else
-            playerAbilityState.sprintTrackerHandler.sprintEnded();
-    }
-
-    @EventHandler
-    public void onAbilityActivate(PlayerSwapHandItemsEvent event) {
-        Player player = event.getPlayer();
-        if (!player.isSneaking()) return;
-        if (!plugin.dataManager.isUltimateHotkeyEnabled(player)) return;
-
-        if (plugin.abilityManager.activateUltimate(player))
-            event.setCancelled(true);
-    }
 
     @EventHandler
     public void onInventoryClick(InventoryClickEvent event) {

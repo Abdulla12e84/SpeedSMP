@@ -1,6 +1,7 @@
 package me.Ic0nic.speedSMP.abilityHandlers.stateComponents;
 
 import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
+import me.Ic0nic.speedSMP.enums.Style;
 import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitTask;
 
@@ -29,6 +30,8 @@ public class SprintTrackerHandler {
      */
     public void sprintStarted() {
 
+        if (playerAbilityState.getStyle() != Style.EMBER) return;
+
         if (gracePeriodTask != null) {
             gracePeriodTask.cancel();
             gracePeriodTask = null;
@@ -49,6 +52,8 @@ public class SprintTrackerHandler {
      * stops the counter for when the player stops sprinting
      */
     public void sprintEnded() {
+
+        if (playerAbilityState.getStyle() != Style.EMBER) return;
 
         if (gracePeriodTask != null) gracePeriodTask.cancel();
 

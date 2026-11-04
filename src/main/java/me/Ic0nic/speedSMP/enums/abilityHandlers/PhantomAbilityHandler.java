@@ -63,16 +63,39 @@ public class PhantomAbilityHandler extends AbstractAbilityHandler {
         return true;
     }
 
+
+
+    /**
+     * applies the dodge if it's active
+     * @param playerAbilityState The victim
+     * @param event The damage event
+     */
     @Override
-    public void applyPassive(Player player, EntityDamageByEntityEvent event, SpeedSMP plugin) {
-        PlayerAbilityState playerAbilityState = plugin.abilityManager.getPlayerAbilityState(player);
-        if (event.getEntity() == player) {
-            if (playerAbilityState.autoDodgeHandler.hasAutoDodge()) { event.setCancelled(true); playerAbilityState.autoDodgeHandler.removeAutoDodge(); return; }
-            playerAbilityState.sprintTrackerHandler.removeHitCount();
-        } else if (event.getDamager() == player) {
-            playerAbilityState.autoDodgeHandler.incrementHitCount();
-            if (playerAbilityState.getUltimateCooldown() <= 200) event.setDamage(event.getDamage() * 0.5);
-        }
+    public void onAttemptsAttacked(PlayerAbilityState playerAbilityState, EntityDamageByEntityEvent event) {
+        if (playerAbilityState.autoDodgeHandler.hasAutoDodge()) { event.setCancelled(true); playerAbilityState.autoDodgeHandler.removeAutoDodge(); return; }
+        playerAbilityState.sprintTrackerHandler.removeHitCount();
+    }
+
+    /**
+     * halves the damage when the player is within ability duration
+     *
+     * @param playerAbilityState The attacker
+     * @param event The damage event
+     */
+    @Override
+    public void onAttemptsAttack(PlayerAbilityState playerAbilityState, EntityDamageByEntityEvent event) {
+        if (playerAbilityState.getUltimateCooldown() <= 200) event.setDamage(event.getDamage() * 0.5);
+    }
+
+    /**
+     * increases the hit counter
+     *
+     * @param playerAbilityState The attacker
+     * @param event The damage event
+     */
+    @Override
+    public void onAttack(PlayerAbilityState playerAbilityState, EntityDamageByEntityEvent event) {
+        playerAbilityState.autoDodgeHandler.incrementHitCount();
     }
 
 }

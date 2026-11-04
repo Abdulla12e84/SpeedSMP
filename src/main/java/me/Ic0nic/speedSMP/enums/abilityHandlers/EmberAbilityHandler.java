@@ -13,6 +13,8 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
  * Ember Style's {@link AbstractAbilityHandler}
  */
 public class EmberAbilityHandler extends AbstractAbilityHandler {
+
+
     @Override
     public boolean ultimateAbility(Player player, SpeedSMP plugin) {
         plugin.abilityManager.getPlayerAbilityState(player).doubleSpeedHandler.addDoubleSpeed();
@@ -25,19 +27,28 @@ public class EmberAbilityHandler extends AbstractAbilityHandler {
         return true;
     }
 
+
+    /**
+     * resets an ember user sprint when being attacked
+     * @param playerAbilityState The victim
+     * @param event The damage event
+     */
     @Override
-    public void applyPassive(Player player, EntityDamageByEntityEvent event, SpeedSMP plugin) {
-        PlayerAbilityState playerAbilityState = plugin.abilityManager.getPlayerAbilityState(player);
+    public void onAttacked(PlayerAbilityState playerAbilityState, EntityDamageByEntityEvent event) {
+        playerAbilityState.sprintTrackerHandler.resetSprint();
+    }
 
-        if (event.getEntity() == player && player.isSprinting()) {
-            playerAbilityState.sprintTrackerHandler.sprintStarted();
-        }
+    /**
+     * adds the sprint bonus damage and resets the sprint again
+     *
+     * @param playerAbilityState The attacker
+     * @param event The damage event
+     */
+    @Override
+    public void onAttemptsAttack(PlayerAbilityState playerAbilityState, EntityDamageByEntityEvent event) {
 
-        else if (event.getDamager() == player) {
+        event.setDamage(event.getDamage() + playerAbilityState.sprintTrackerHandler.getSprintBonusDamage());
 
-            event.setDamage(event.getDamage() + playerAbilityState.sprintTrackerHandler.getSprintBonusDamage());
-
-            playerAbilityState.sprintTrackerHandler.resetSprint();
-        }
+        playerAbilityState.sprintTrackerHandler.resetSprint();
     }
 }

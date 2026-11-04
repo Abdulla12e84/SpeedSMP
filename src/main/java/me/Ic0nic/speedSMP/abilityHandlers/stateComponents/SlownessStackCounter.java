@@ -3,6 +3,7 @@ package me.Ic0nic.speedSMP.abilityHandlers.stateComponents;
 import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
 import me.Ic0nic.speedSMP.records.slowStack;
 import org.bukkit.Bukkit;
+import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -14,6 +15,7 @@ import org.bukkit.scheduler.BukkitTask;
  * and who is the last player been inflicted with slowness by the player (if the player has STORM style)
  */
 public class SlownessStackCounter {
+    public static NamespacedKey slownessModifierKey;
     private final PlayerAbilityState playerAbilityState;
 
     public SlownessStackCounter(PlayerAbilityState playerAbilityState) {
@@ -38,7 +40,7 @@ public class SlownessStackCounter {
             return 0;
         }
 
-        return 0.05*slowedStack.slowLevel();
+        return -0.05*slowedStack.slowLevel();
     }
 
     /**

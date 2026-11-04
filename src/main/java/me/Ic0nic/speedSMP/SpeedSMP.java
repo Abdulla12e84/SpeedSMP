@@ -1,5 +1,8 @@
 package me.Ic0nic.speedSMP;
 
+import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
+import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.DoubleSpeedHandler;
+import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.SlownessStackCounter;
 import me.Ic0nic.speedSMP.enums.Messages;
 import me.Ic0nic.speedSMP.enums.Sounds;
 import me.Ic0nic.speedSMP.enums.Style;
@@ -41,10 +44,15 @@ public final class SpeedSMP extends JavaPlugin {
     @Override
     public void onEnable() {
 
+        PlayerAbilityState.speedModifierKey = new NamespacedKey(this, "speedModifierKey");
+        SlownessStackCounter.slownessModifierKey = new NamespacedKey(this, "slownessModifierKey");
+        DoubleSpeedHandler.doubleSpeedKey = new NamespacedKey(this, "doubleSpeedKey");
+
         for (Style style : Style.values()) {
             style.abilityHandler.start(style);
         }
 
+        abilityManager.start();
         configManager.start();
         dataManager.start();
         messagesManager.start();

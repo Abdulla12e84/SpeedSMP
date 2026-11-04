@@ -5,11 +5,16 @@ import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.AutoDodgeHandler;
 import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.DoubleSpeedHandler;
 import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.SlownessStackCounter;
 import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.SprintTrackerHandler;
+import me.Ic0nic.speedSMP.enums.Messages;
+import me.Ic0nic.speedSMP.enums.Sounds;
 import me.Ic0nic.speedSMP.enums.Style;
 import org.bukkit.Bukkit;
+import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
+import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.entity.Player;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -19,6 +24,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  *
  */
 public class PlayerAbilityState {
+    public static NamespacedKey speedModifierKey;
 
     public final Player player;
     public final SpeedSMP plugin;
@@ -74,8 +80,21 @@ public class PlayerAbilityState {
      */
     public void updateSpeed() {
         AttributeInstance speedAttr = player.getAttribute(Attribute.MOVEMENT_SPEED);
+        if (speedAttr == null) return;
 
-        speedAttr.setBaseValue(0.1* (1 + (plugin.configManager.speedPerLevel() * (speed * (doubleSpeedHandler.hasDoubleSpeedOn()?2:1)))-slowStackCounter.getAppliedSlowness()));
+        speedAttr.removeModifier(PlayerAbilityState.speedModifierKey);
+        speedAttr.removeModifier(SlownessStackCounter.slownessModifierKey);
+        speedAttr.removeModifier(DoubleSpeedHandler.doubleSpeedKey);
+
+        speedAttr.addModifier(new AttributeModifier(speedModifierKey, plugin.configManager.speedPerLevel(), AttributeModifier.Operation.ADD_SCALAR));
+        speedAttr.addModifier(new AttributeModifier(SlownessStackCounter.slownessModifierKey, slowStackCounter.getAppliedSlowness(), AttributeModifier.Operation.ADD_SCALAR));
+        if (doubleSpeedHandler.hasDoubleSpeedOn()) {
+            speedAttr.addModifier(new AttributeModifier(DoubleSpeedHandler.doubleSpeedKey, 1 , AttributeModifier.Operation.MULTIPLY_SCALAR_1));
+        }
+
+
+
+        //speedAttr.setBaseValue(0.1* (1 + (plugin.configManager.speedPerLevel() * (speed * (doubleSpeedHandler.hasDoubleSpeedOn()?2:1)))-slowStackCounter.getAppliedSlowness()));
     }
 
 
@@ -145,6 +164,79 @@ public class PlayerAbilityState {
         return Math.floor((getStyle().configData.getCooldown()-(Bukkit.getCurrentTick()-ultimateCooldown.get()))/2.)/10;
     }
 
+    /**
+     * attempts to activate player ultimate
+     * @return if player ultimate was activated successfully
+     */
+    public boolean activateUltimate() {
 
+        if (getSpeed() < plugin.configManager.ultimateLevelRequirement()) {
+            return false;
+        }
+
+        if (isUltimateCooldownActive()) {
+            if (canChainAttack()) {
+
+                Style.STORM.abilityHandler.ultimateAbility(player, plugin);
+                return true;
+            }
+            plugin.sendMessage(player, Messages.ULTIMATE_COOLDOWN, null);
+            plugin.playSound(player, Sounds.STILL_COOLDOWN);
+            return false;
+        }
+
+
+        Style style = getStyle();
+        if (style.abilityHandler.ultimateAbility(player, plugin)) {
+            plugin.sendMessage(player, style.configData.getUltimateMessage(), null);
+        }
+
+        if (plugin.soundsManager != null) {
+            plugin.soundsManager.playSound(player, style.configData.getUltimateSound());
+        }
+
+        setUltimateCooldown();
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            plugin.sendMessage(player, Messages.ULTIMATE_COOLDOWN_ENDED, null);
+            plugin.playSound(player, Sounds.READY_ULTIMATE);
+        }, getStyle().configData.getCooldown());
+
+        return true;
+    }
+
+
+    /**
+     * Calls when the player attacks another entity and redirects it to the player's style ability handler method
+     * @param event The damage event
+     */
+    public void onAttack( EntityDamageByEntityEvent event) {
+        getStyle().abilityHandler.onAttack(this, event);
+    }
+
+    /**
+     * Calls when the player get attacked by another entity and redirects it to the player's style ability handler method
+     * @param event The damage event
+     */
+    public void onAttacked(EntityDamageByEntityEvent event) {
+        getStyle().abilityHandler.onAttacked(this, event);
+    }
+
+    /**
+     * Calls when the player attempts to attack another entity and redirects it to the player's style ability handler method
+     * @param event The damage event
+     */
+    public void onAttemptsAttack(EntityDamageByEntityEvent event) {
+        getStyle().abilityHandler.onAttemptsAttack(this, event);
+
+    }
+
+
+    /**
+     * Calls when the player is attempted to get attacked by another entity and redirects it to the player's style ability handler method
+     * @param event The damage event
+     */
+    public void onAttemptsAttacked( EntityDamageByEntityEvent event) {
+        getStyle().abilityHandler.onAttemptsAttacked(this, event);
+    }
 }
 
