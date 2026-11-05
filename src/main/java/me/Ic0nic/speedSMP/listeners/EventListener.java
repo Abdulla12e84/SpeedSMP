@@ -49,7 +49,7 @@ public class EventListener implements Listener {
 
         if (victimAbilityState.getSpeed() <= plugin.configManager.minLevel()) return;
 
-        PlayerAbilityState killerAbilityState = plugin.abilityManager.getPlayerAbilityState(victim);
+        PlayerAbilityState killerAbilityState = plugin.abilityManager.getPlayerAbilityState(killer);
 
         if (killer != null && killerAbilityState.getSpeed() < plugin.configManager.maxLevel()) {
             killerAbilityState.setSpeed( killerAbilityState.getSpeed()+1);

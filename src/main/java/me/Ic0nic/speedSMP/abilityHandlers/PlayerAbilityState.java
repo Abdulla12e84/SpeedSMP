@@ -86,7 +86,7 @@ public class PlayerAbilityState {
         speedAttr.removeModifier(SlownessStackCounter.slownessModifierKey);
         speedAttr.removeModifier(DoubleSpeedHandler.doubleSpeedKey);
 
-        speedAttr.addModifier(new AttributeModifier(speedModifierKey, plugin.configManager.speedPerLevel(), AttributeModifier.Operation.ADD_SCALAR));
+        speedAttr.addModifier(new AttributeModifier(speedModifierKey, plugin.configManager.speedPerLevel() * speed, AttributeModifier.Operation.ADD_SCALAR));
         speedAttr.addModifier(new AttributeModifier(SlownessStackCounter.slownessModifierKey, slowStackCounter.getAppliedSlowness(), AttributeModifier.Operation.ADD_SCALAR));
         if (doubleSpeedHandler.hasDoubleSpeedOn()) {
             speedAttr.addModifier(new AttributeModifier(DoubleSpeedHandler.doubleSpeedKey, 1 , AttributeModifier.Operation.MULTIPLY_SCALAR_1));

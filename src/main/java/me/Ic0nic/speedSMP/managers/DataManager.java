@@ -55,9 +55,9 @@ public class DataManager {
 
 
         for (Map.Entry<Player, PlayerAbilityState> entry : plugin.abilityManager.getPlayerAbilityStates()) {
-            this.data.set(entry.getKey().toString() + ".speed", entry.getValue().getSpeed());
+            this.data.set(entry.getKey().getUniqueId() + ".speed", entry.getValue().getSpeed());
 
-            this.data.set(entry.getKey().toString() + ".style", entry.getValue().getStyle().toString());
+            this.data.set(entry.getKey().getUniqueId() + ".style", entry.getValue().getStyle().toString());
 
         }
 
@@ -85,7 +85,7 @@ public class DataManager {
             playerAbilityState.setSpeed(data.getInt(player.getUniqueId() +".speed"));
         }
 
-        if (!data.contains(player.getUniqueId().toString() + ".style")) {
+        if (!data.contains(player.getUniqueId() + ".style")) {
             Style style = Style.values()[(new Random()).nextInt(Style.values().length)];
 
             playerAbilityState.setStyle(style);

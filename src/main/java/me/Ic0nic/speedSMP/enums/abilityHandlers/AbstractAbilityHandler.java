@@ -19,6 +19,7 @@ public abstract class AbstractAbilityHandler {
     public abstract boolean ultimateAbility(Player player, SpeedSMP plugin);
 
 
+
     /**
      * Calls when the player attacks another entity
      * @param playerAbilityState The attacker
