@@ -1,5 +1,10 @@
 package me.Ic0nic.speedSMP;
 
+import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
+import me.Ic0nic.speedSMP.enums.Sounds;
+import me.Ic0nic.speedSMP.enums.Style;
+import me.Ic0nic.speedSMP.listeners.ActionBarListener;
+import me.Ic0nic.speedSMP.enums.Messages;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
@@ -179,7 +184,7 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                         try {
                             int speed = Integer.parseInt(args[2]);
                             if (plugin.dataManager != null) {
-                                plugin.dataManager.setPlayerSpeed(target, speed);
+                                plugin.abilityManager.getPlayerAbilityState(target).setSpeed( speed);
                                 safeSendMessage(sender, Messages.SET_SPEED, target);
 
                                 plugin.playSound(player, Sounds.SUCCESS);
@@ -215,7 +220,9 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                         try {
                             Style style = Style.valueOf(args[2].toUpperCase());
                             if (plugin.dataManager != null) {
-                                plugin.dataManager.setPlayerStyle(target, style);
+
+                                plugin.abilityManager.getPlayerAbilityState(target).setStyle(style);
+
                                 safeSendMessage(sender, Messages.SET_STYLE, target);
 
                                 plugin.playSound(player, Sounds.SUCCESS);
@@ -248,13 +255,17 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                             return true;
                         }
 
+                        PlayerAbilityState playerAbilityState =  plugin.abilityManager.getPlayerAbilityState(player);
+
                         if (plugin.dataManager != null) {
-                            if (amount <= plugin.dataManager.getPlayerSpeed(player)) {
+                            if (amount <= playerAbilityState.getSpeed()) {
                                 ItemStack itemStack = plugin.createSpeedJar();
                                 if (itemStack != null) {
                                     itemStack.setAmount(amount);
                                     player.getInventory().addItem(itemStack);
-                                    plugin.dataManager.setPlayerSpeed(player, plugin.dataManager.getPlayerSpeed(player) - amount);
+
+                                    playerAbilityState.setSpeed(playerAbilityState.getSpeed() - amount);
+
                                     safeSendMessage(player, Messages.WITHDRAW, null);
                                     plugin.playSound(player, Sounds.WITHDRAW);
                                 } else {
@@ -542,7 +553,7 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                 completions.add("info");
                 completions.add("recipe");
                 completions.add("control");
-                int level = plugin.dataManager.getPlayerSpeed(player);
+                int level = plugin.abilityManager.getPlayerAbilityState(player).getSpeed();
                 if (level > plugin.configManager.minLevel())
                     completions.add("withdraw");
                 if (level >= plugin.configManager.ultimateLevelRequirement())
@@ -572,7 +583,7 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                     break;
                 case "withdraw":
                     if (sender instanceof Player player) {
-                        if (plugin.dataManager.getPlayerSpeed(player) > plugin.configManager.minLevel())
+                        if (plugin.abilityManager.getPlayerAbilityState(player).getSpeed() > plugin.configManager.minLevel())
                             return List.of("<Integer>");
                     }
                     break;

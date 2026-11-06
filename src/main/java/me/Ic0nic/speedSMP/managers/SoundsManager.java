@@ -1,5 +1,7 @@
-package me.Ic0nic.speedSMP;
+package me.Ic0nic.speedSMP.managers;
 
+import me.Ic0nic.speedSMP.SpeedSMP;
+import me.Ic0nic.speedSMP.enums.Sounds;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
 import org.bukkit.Sound;
@@ -98,19 +100,3 @@ public class SoundsManager {
     }
 }
 
-enum Sounds {
-    EMBER_ULTIMATE,
-    PHANTOM_ULTIMATE,
-    STORM_ULTIMATE,
-    SUCCESS,
-    ERROR,
-    JAR_USE,
-    WITHDRAW,
-    OPEN,
-    PHANTOM_ULTIMATE_END,
-    EMBER_ULTIMATE_END,
-    HOTKEY_ENABLED,
-    HOTKEY_DISABLED,
-    STILL_COOLDOWN,
-    READY_ULTIMATE
-}

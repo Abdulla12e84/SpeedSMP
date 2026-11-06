@@ -27,6 +27,17 @@ ultimate-level-requirement: 5
 passive-level-requirement: 3
 count-entities-hit: true
 
+# The section for configuring variables used in abilities
+#
+
+abilities:
+  storm:
+    cooldown: 1200
+  phantom:
+    cooldown: 1200
+  ember:
+    cooldown: 1200
+
 # ─── Storm Ultimate Tuning ───────────────────────────────
 # Fine-tune the Storm style's ultimate ability targeting.
 #
@@ -141,3 +152,6 @@ info_menu:
       custom-model-data: 3
       glowing: false
       amount: 1
+
+
+

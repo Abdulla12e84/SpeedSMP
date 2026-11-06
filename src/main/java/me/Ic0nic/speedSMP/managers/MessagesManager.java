@@ -1,12 +1,14 @@
-package me.Ic0nic.speedSMP;
+package me.Ic0nic.speedSMP.managers;
 
+import me.Ic0nic.speedSMP.SpeedSMP;
+import me.Ic0nic.speedSMP.enums.Messages;
 import org.bukkit.configuration.file.FileConfiguration;
 
 import org.bukkit.configuration.file.YamlConfiguration;
 
 import org.bukkit.entity.Player;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
 
@@ -88,11 +90,11 @@ public class MessagesManager {
 
                 case "{player}" : replacement = player.getName(); break;
 
-                case "{level}" : replacement = Integer.toString(plugin.dataManager.getPlayerSpeed(player)); break;
+                case "{level}" : replacement = Integer.toString(plugin.abilityManager.getPlayerAbilityState(player).getSpeed()); break;
 
-                case "{style}" : replacement = plugin.dataManager.getPlayerStyle(player).toString(); break;
+                case "{style}" : replacement = plugin.abilityManager.getPlayerAbilityState(player).getStyle().toString(); break;
 
-                case "{slowness}" : replacement = Integer.toString(plugin.abilityManager.getPlayerAbilityState(player).getSlownessLevel()); break;
+                case "{slowness}" : replacement = Integer.toString(plugin.abilityManager.getPlayerAbilityState(player).slowStackCounter.getSlownessLevel()); break;
 
                 case "{time}" : replacement = String.valueOf(plugin.abilityManager.getPlayerAbilityState(player).getUltimateCooldownRemaining()); break;
 
@@ -108,19 +110,19 @@ public class MessagesManager {
 
                     if (target == null) break;
 
-                    replacement = Integer.toString(plugin.dataManager.getPlayerSpeed(target)); break;
+                    replacement = Integer.toString(plugin.abilityManager.getPlayerAbilityState(player).getSpeed()); break;
 
                 case "{targetStyle}" :
 
                     if (target == null) break;
 
-                    replacement = plugin.dataManager.getPlayerStyle(target).toString(); break;
+                    replacement = plugin.abilityManager.getPlayerAbilityState(target).getStyle().toString(); break;
 
                 case "{targetSlowness}" :
 
                     if (target == null) break;
 
-                    replacement = Integer.toString(plugin.abilityManager.getPlayerAbilityState(target).getSlownessLevel()); break;
+                    replacement = Integer.toString(plugin.abilityManager.getPlayerAbilityState(target).slowStackCounter.getSlownessLevel()); break;
 
             }
 
@@ -164,54 +166,3 @@ public class MessagesManager {
 
 }
 
-enum Messages {
-
-    VIEW,
-
-    VIEW_OTHER,
-
-    SET_SPEED,
-
-    SET_STYLE,
-
-    WITHDRAW,
-
-    KILL,
-
-    DIE,
-
-    USE_SPEED_JAR,
-
-    USE_STYLE_REROLL,
-
-    STARTER_STYLE,
-
-    MAX_SPEED_REACHED,
-
-    ERROR_MESSAGE,
-
-    SUCCESS_MESSAGE,
-    INFO_MESSAGE,
-
-    ULTIMATE_ACTIVATED,
-
-    ULTIMATE_COOLDOWN,
-
-    MISSED_STORM_ULTIMATE,
-
-    EMBER_ULTIMATE,
-
-    PHANTOM_ULTIMATE,
-
-    EMBER_ULTIMATE_END,
-
-    PHANTOM_ULTIMATE_END,
-    ULTIMATE_COOLDOWN_ENDED,
-
-    ULTIMATE_HOTKEY_ENABLED,
-
-    ULTIMATE_HOTKEY_DISABLED,
-
-    STORM_ULTIMATE;
-
-}

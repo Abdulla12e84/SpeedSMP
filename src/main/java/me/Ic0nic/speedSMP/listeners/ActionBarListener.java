@@ -1,20 +1,20 @@
-package me.Ic0nic.speedSMP;
+package me.Ic0nic.speedSMP.listeners;
 
-import net.kyori.adventure.text.Component;
+import me.Ic0nic.speedSMP.SpeedSMP;
+import me.Ic0nic.speedSMP.enums.Style;
+import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
+import me.Ic0nic.speedSMP.records.ActionBarDisplay;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
-import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import java.io.File;
 import java.io.IOException;
-import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.UUID;
@@ -80,7 +80,7 @@ public class ActionBarListener implements Listener {
         falseSlownessIcon = actionBarConfig.getString("styles.storm.icons.false_slowness_icon", "❌");
     }
 
-    public void     start() {
+    public void start() {
         new BukkitRunnable() {
             @Override
             public void run() {
@@ -96,9 +96,9 @@ public class ActionBarListener implements Listener {
 
                 for (Player player : Bukkit.getOnlinePlayers()) {
                     playerAbilityState = plugin.abilityManager.getPlayerAbilityState(player);
-                    Style playerStyle = plugin.dataManager.getPlayerStyle(player);
+                    Style playerStyle = playerAbilityState.getStyle();
 
-                    int speedLevel = plugin.dataManager.getPlayerSpeed(player);
+                    int speedLevel = playerAbilityState.getSpeed();
                     String romanSpeed = convertToRoman(speedLevel);
 
                     boolean hasCooldown = playerAbilityState.isUltimateCooldownActive();
@@ -132,7 +132,7 @@ public class ActionBarListener implements Listener {
 
                     if (playerStyle == Style.PHANTOM) {
                         double currentDodgeSeconds = 0.0;
-                        if (playerAbilityState.hasAutoDodge()) {
+                        if (playerAbilityState.autoDodgeHandler.hasAutoDodge()) {
                             if (!phantomDodgeTimers.containsKey(player.getUniqueId())) {
                                 phantomDodgeTimers.put(player.getUniqueId(), 5.0);
                             }
@@ -147,9 +147,9 @@ public class ActionBarListener implements Listener {
 
                         passiveNum = String.format("%.1f", currentDodgeSeconds);
                     } else if (playerStyle == Style.EMBER) {
-                        passiveNum = String.valueOf((int) playerAbilityState.getSprintBonusDamage());
+                        passiveNum = String.valueOf((int) playerAbilityState.sprintTrackerHandler.getSprintBonusDamage());
                     } else if (playerStyle == Style.STORM) {
-                        int slownessLevel = playerAbilityState.getLastSlowedPlayerEffect();
+                        int slownessLevel = playerAbilityState.slowStackCounter.getLastSlowedPlayerEffect();
                         passiveNum = slownessLevel >0 ? slownessLevel+"" : falseSlownessIcon;
                     }
 
@@ -189,7 +189,7 @@ public class ActionBarListener implements Listener {
         }
         double ticksPassed = PAS.getUltimateCooldown();
 
-        double percentage = 1-  (ticksPassed/style.cooldown);
+        double percentage = 1-  (ticksPassed/style.configData.getCooldown());
 
         int index = (int)Math.floor(percentage * cooldownIcons.size());
 
@@ -236,4 +236,3 @@ class StyleData {
     }
 }
 
-record ActionBarDisplay(String format, Component display) {}

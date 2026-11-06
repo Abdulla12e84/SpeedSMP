@@ -1,5 +1,7 @@
-package me.Ic0nic.speedSMP;
+package me.Ic0nic.speedSMP.managers;
 
+import me.Ic0nic.speedSMP.SpeedSMP;
+import me.Ic0nic.speedSMP.enums.Style;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -111,7 +113,8 @@ public class ConfigManager {
             }
 
             Bukkit.addRecipe(recipe);
-        } catch (Exception e) {
+        }
+        catch (Exception e) {
             recipe = new ShapedRecipe(plugin.speedPointKey, plugin.createSpeedJar());
             recipe.shape("BAB","ACA","BAB");
             recipe.setIngredient('A', Material.GOLD_BLOCK);
@@ -127,6 +130,11 @@ public class ConfigManager {
             Bukkit.addRecipe(recipe);
 
             setUpDefaultInventories();
+        }
+
+
+        for (Style style : Style.values()) {
+            style.configData.load(config.getConfigurationSection("abilities." + style.name().toLowerCase()));
         }
 
     }

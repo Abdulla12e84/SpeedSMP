@@ -1,5 +1,14 @@
 package me.Ic0nic.speedSMP;
 
+import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
+import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.DoubleSpeedHandler;
+import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.SlownessStackCounter;
+import me.Ic0nic.speedSMP.enums.Messages;
+import me.Ic0nic.speedSMP.enums.Sounds;
+import me.Ic0nic.speedSMP.enums.Style;
+import me.Ic0nic.speedSMP.listeners.ActionBarListener;
+import me.Ic0nic.speedSMP.listeners.EventListener;
+import me.Ic0nic.speedSMP.managers.*;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -14,7 +23,7 @@ import org.bukkit.inventory.meta.components.CustomModelDataComponent;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 public final class SpeedSMP extends JavaPlugin {
@@ -34,6 +43,16 @@ public final class SpeedSMP extends JavaPlugin {
 
     @Override
     public void onEnable() {
+
+        PlayerAbilityState.speedModifierKey = new NamespacedKey(this, "speedModifierKey");
+        SlownessStackCounter.slownessModifierKey = new NamespacedKey(this, "slownessModifierKey");
+        DoubleSpeedHandler.doubleSpeedKey = new NamespacedKey(this, "doubleSpeedKey");
+
+        for (Style style : Style.values()) {
+            style.abilityHandler.start(style);
+        }
+
+        abilityManager.start();
         configManager.start();
         dataManager.start();
         messagesManager.start();
