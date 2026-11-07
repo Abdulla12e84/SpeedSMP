@@ -5,7 +5,7 @@ import me.Ic0nic.speedSMP.enums.Messages;
 import me.Ic0nic.speedSMP.enums.Sounds;
 import org.bukkit.configuration.ConfigurationSection;
 
-/***
+/**
  * This class will have all configurable variables for style enums
  */
 public abstract class AbstractConfigData {

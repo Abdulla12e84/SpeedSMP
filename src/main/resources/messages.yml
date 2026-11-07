@@ -57,6 +57,10 @@ messages:
   EMBER_ULTIMATE_END: "<#555555>◆ <gradient:#d7af36:#93751d><bold>The flames have died out.</bold></gradient>"
   ULTIMATE_COOLDOWN_ENDED: "<#555555>◆ <white>Your ultimate is </white><gradient:#28A061:#84EC87>ready</gradient>"
 
+  CHRONO_ULTIMATE: "<#555555>◆ <gradient:#4DB083:#278258><bold>Your location have been saved.</bold></gradient>"
+  CHRONO_ULTIMATE_SUCCESS: "<#555555>◆ <gradient:#4DB083:#278258><bold>You have been teleported back.</bold></gradient>"
+  CHRONO_ULTIMATE_FAIL: "<#555555>◆ <gradient:#4DB083:#278258><bold>You can't teleport between your dimensions.</bold></gradient>"
+
   # Triggered when a player tries to use their ultimate while it's still on cooldown.
   # {time}: Seconds remaining until the ultimate is ready again.
   ULTIMATE_COOLDOWN: "<#555555><red><bold>◆ Ultimate is in cooldown :</bold> </red><gradient:#D14C4C:#E28A8A>{time}</gradient><red>s left</red>"

@@ -3,6 +3,10 @@ package me.Ic0nic.speedSMP.enums.configData;
 import me.Ic0nic.speedSMP.enums.Messages;
 import me.Ic0nic.speedSMP.enums.Sounds;
 
+
+/**
+ * Phantom Style's {@link AbstractConfigData}
+ */
 public class PhantomConfigData extends  AbstractConfigData {
 
     public PhantomConfigData(int cooldown) {

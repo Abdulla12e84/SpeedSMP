@@ -101,7 +101,7 @@ public class ActionBarListener implements Listener {
                     int speedLevel = playerAbilityState.getSpeed();
                     String romanSpeed = convertToRoman(speedLevel);
 
-                    boolean hasCooldown = playerAbilityState.isUltimateCooldownActive();
+                    boolean hasCooldown = playerAbilityState.cooldown.isUltimateCooldownActive();
                     boolean isPassiveReady = (speedLevel >= plugin.configManager.passiveLevelRequirement());
                     boolean hasRequiredLevelForAbility = (speedLevel >= plugin.configManager.ultimateLevelRequirement());
                     boolean isAbilityReady = hasRequiredLevelForAbility && !hasCooldown;
@@ -187,7 +187,7 @@ public class ActionBarListener implements Listener {
         if (cooldownIcons.isEmpty()) {
             return "\ue491";
         }
-        double ticksPassed = PAS.getUltimateCooldown();
+        double ticksPassed = PAS.cooldown.getUltimateCooldown();
 
         double percentage = 1-  (ticksPassed/style.configData.getCooldown());
 

@@ -37,6 +37,27 @@ abilities:
     cooldown: 1200
   ember:
     cooldown: 1200
+  chrono:
+    cooldown: 1200
+
+    # Ender Pearls cooldown when the player has the passive (in ticks) ( 10 ticks = 0.5 seconds ) (Cap : 1-20)
+    ender-pearl-new-cooldown: 10
+    # Wind Charges cooldown when the player has the passive (in ticks) ( 5 ticks = 0.25 seconds ) (Cap : 1-10)
+    wind-charge-new-cooldown: 5
+    # attack speed buff when the player has the passive (in percentage) (0.1 = 10%) ( Cap : 0-1 )
+    attack-speed-buff: 0.1
+    # mining speed buff when the player has the passive (in percentage (0.2 = 20%) ( Cap : 0-1 )
+    mining-speed-buff: 0.2
+    # time it takes the player to be teleported back (in ticks) ( 60 ticks = 3 seconds ) ( Cap : 1-1200 )
+    time-untill-teleport-back: 60
+
+
+  bulwark:
+    cooldown: 1200
+
+  confuser:
+    cooldown: 1200
+
 
 # ─── Storm Ultimate Tuning ───────────────────────────────
 # Fine-tune the Storm style's ultimate ability targeting.
@@ -150,6 +171,63 @@ info_menu:
         - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
         - ""
       custom-model-data: 3
+      glowing: false
+      amount: 1
+    chrono:
+      material: "NETHER_STAR"
+      slot: 24
+      name: "<gradient:#d7af36:#93751d>ᴇᴍʙᴇʀ</gradient>"
+      lore:
+        - ""
+        - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜ ᴡɪʟʟ ʜᴀᴠᴇ ᴄʜᴀʀɢᴇ ᴍᴇᴛᴏʀ ᴛʜᴀᴛ ʜᴏʟᴅ ᴜᴘ ᴛᴏ ₅ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴄʜᴀʀɢᴇ ɪᴛ ʙʏ ѕᴘʀɪɴᴛɪɴɢ ꜰʟʏɪɴɢ ᴏʀ ѕᴡɪᴍɪɴɢ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴡʜᴇɴ ᴄʜᴀʀɢᴇᴅ ʏᴏᴜ ʜɪᴛ ᴡɪʟʟ ᴅᴇᴀʟ ᴇхᴛʀᴀ ᴅᴀᴍᴀɢᴇ"
+        - ""
+        - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#D7AF36>◆</#D7AF36> <white>ɢʀᴇᴀᴛʟʏ ɪɴᴄʀᴇᴀѕᴇѕ ʏᴏᴜʀ ѕᴘᴇᴇᴅ"
+        - "<#D7AF36>◆</#D7AF36> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴍᴀхᴇѕ ᴏᴜᴛ ʏᴏᴜʀ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
+        - ""
+      custom-model-data: 4
+      glowing: false
+      amount: 1
+    bulwark:
+      material: "NETHER_STAR"
+      slot: 24
+      name: "<gradient:#d7af36:#93751d>ᴇᴍʙᴇʀ</gradient>"
+      lore:
+        - ""
+        - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜ ᴡɪʟʟ ʜᴀᴠᴇ ᴄʜᴀʀɢᴇ ᴍᴇᴛᴏʀ ᴛʜᴀᴛ ʜᴏʟᴅ ᴜᴘ ᴛᴏ ₅ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴄʜᴀʀɢᴇ ɪᴛ ʙʏ ѕᴘʀɪɴᴛɪɴɢ ꜰʟʏɪɴɢ ᴏʀ ѕᴡɪᴍɪɴɢ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴡʜᴇɴ ᴄʜᴀʀɢᴇᴅ ʏᴏᴜ ʜɪᴛ ᴡɪʟʟ ᴅᴇᴀʟ ᴇхᴛʀᴀ ᴅᴀᴍᴀɢᴇ"
+        - ""
+        - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#D7AF36>◆</#D7AF36> <white>ɢʀᴇᴀᴛʟʏ ɪɴᴄʀᴇᴀѕᴇѕ ʏᴏᴜʀ ѕᴘᴇᴇᴅ"
+        - "<#D7AF36>◆</#D7AF36> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴍᴀхᴇѕ ᴏᴜᴛ ʏᴏᴜʀ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
+        - ""
+      custom-model-data: 5
+      glowing: false
+      amount: 1
+    confuser:
+      material: "NETHER_STAR"
+      slot: 24
+      name: "<gradient:#d7af36:#93751d>ᴇᴍʙᴇʀ</gradient>"
+      lore:
+        - ""
+        - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜ ᴡɪʟʟ ʜᴀᴠᴇ ᴄʜᴀʀɢᴇ ᴍᴇᴛᴏʀ ᴛʜᴀᴛ ʜᴏʟᴅ ᴜᴘ ᴛᴏ ₅ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴄʜᴀʀɢᴇ ɪᴛ ʙʏ ѕᴘʀɪɴᴛɪɴɢ ꜰʟʏɪɴɢ ᴏʀ ѕᴡɪᴍɪɴɢ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴡʜᴇɴ ᴄʜᴀʀɢᴇᴅ ʏᴏᴜ ʜɪᴛ ᴡɪʟʟ ᴅᴇᴀʟ ᴇхᴛʀᴀ ᴅᴀᴍᴀɢᴇ"
+        - ""
+        - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#D7AF36>◆</#D7AF36> <white>ɢʀᴇᴀᴛʟʏ ɪɴᴄʀᴇᴀѕᴇѕ ʏᴏᴜʀ ѕᴘᴇᴇᴅ"
+        - "<#D7AF36>◆</#D7AF36> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴍᴀхᴇѕ ᴏᴜᴛ ʏᴏᴜʀ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
+        - ""
+      custom-model-data: 6
       glowing: false
       amount: 1
 

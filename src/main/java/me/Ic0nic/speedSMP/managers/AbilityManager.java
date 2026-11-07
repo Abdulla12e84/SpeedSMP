@@ -12,6 +12,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.ProjectileLaunchEvent;
 import org.bukkit.event.player.PlayerSwapHandItemsEvent;
 import org.bukkit.event.player.PlayerToggleSprintEvent;
 
@@ -48,10 +49,11 @@ public class AbilityManager implements Listener {
     public void register(Player player) {
 
         playerAbilityStates.put(player, new PlayerAbilityState(player, plugin));
+
     }
 
     public void unRegister(Player player) {
-        playerAbilityStates.remove(player);
+        playerAbilityStates.remove(player).onPlayerLeave();;
 
         AttributeInstance speedAttr = player.getAttribute(Attribute.MOVEMENT_SPEED);
 
@@ -176,6 +178,20 @@ public class AbilityManager implements Listener {
                 }
             }
         }
+
+    }
+
+    /**
+     * Handles when player launches a projectile
+     * @param event The projectile launch event
+     */
+    @EventHandler
+    public void onProjectileLaunch(ProjectileLaunchEvent event) {
+        if (!(event.getEntity().getShooter() instanceof Player player)) return;
+
+        getPlayerAbilityState(player).onAttemptsLaunchProjectile(event);
+
+
 
     }
 

@@ -16,11 +16,11 @@ public class EmberAbilityHandler extends AbstractAbilityHandler {
 
 
     @Override
-    public boolean ultimateAbility(Player player, SpeedSMP plugin) {
-        plugin.abilityManager.getPlayerAbilityState(player).doubleSpeedHandler.addDoubleSpeed();
-        Bukkit.getScheduler().runTaskLater(plugin, () -> {
-            plugin.playSound(player, Sounds.EMBER_ULTIMATE_END);
-            plugin.sendMessage(player, Messages.EMBER_ULTIMATE_END, null);
+    public boolean ultimateAbility(PlayerAbilityState playerAbilityState) {
+        playerAbilityState.doubleSpeedHandler.addDoubleSpeed();
+        Bukkit.getScheduler().runTaskLater(playerAbilityState.plugin, () -> {
+            playerAbilityState.plugin.playSound(playerAbilityState.player, Sounds.EMBER_ULTIMATE_END);
+            playerAbilityState.plugin.sendMessage(playerAbilityState.player, Messages.EMBER_ULTIMATE_END, null);
 
         }, 300L);
 

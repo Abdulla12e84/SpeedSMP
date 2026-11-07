@@ -24,6 +24,16 @@ sounds:
     volume: 1.4
     pitch: 1.0
     isPrivate: false
+  CHRONO_ULTIMATE:
+    id: "ENTITY.PLAYER.LEVELUP"
+    volume: 0
+    pitch: 1.0
+    isPrivate: false
+  CHRONO_ULTIMATE_SUCCESS:
+    id: "block.bell.use"
+    volume: 1.0
+    pitch: 1.0
+    isPrivate: false
   SUCCESS:
     id: "BLOCK.NOTE_BLOCK.PLING"
     volume: 0.4

@@ -18,7 +18,10 @@ import org.bukkit.scheduler.BukkitTask;
  */
 public class PhantomAbilityHandler extends AbstractAbilityHandler {
     @Override
-    public boolean ultimateAbility(Player player, SpeedSMP plugin) {
+    public boolean ultimateAbility(PlayerAbilityState playerAbilityState) {
+
+        Player player = playerAbilityState.player;
+        SpeedSMP plugin = playerAbilityState.plugin;
 
         for (Player p : Bukkit.getOnlinePlayers()) {
             p.hideEntity(plugin, player);
@@ -84,7 +87,7 @@ public class PhantomAbilityHandler extends AbstractAbilityHandler {
      */
     @Override
     public void onAttemptsAttack(PlayerAbilityState playerAbilityState, EntityDamageByEntityEvent event) {
-        if (playerAbilityState.getUltimateCooldown() <= 200) event.setDamage(event.getDamage() * 0.5);
+        if (playerAbilityState.cooldown.getUltimateCooldown() <= 200) event.setDamage(event.getDamage() * 0.5);
     }
 
     /**

@@ -3,6 +3,10 @@ package me.Ic0nic.speedSMP.enums.configData;
 import me.Ic0nic.speedSMP.enums.Messages;
 import me.Ic0nic.speedSMP.enums.Sounds;
 
+
+/**
+ * Ember Style's {@link AbstractConfigData}
+ */
 public class EmberConfigData extends AbstractConfigData{
 
     public EmberConfigData(int cooldown) {

@@ -20,9 +20,13 @@ import org.bukkit.util.Vector;
  */
 public class StormAbilityHandler extends AbstractAbilityHandler {
     @Override
-    public boolean ultimateAbility(Player player, SpeedSMP plugin) {
+    public boolean ultimateAbility(PlayerAbilityState playerAbilityState) {
+
+        Player player = playerAbilityState.player;
+        SpeedSMP plugin = playerAbilityState.plugin;
+
         LivingEntity entity = null;
-        boolean isChained = plugin.abilityManager.getPlayerAbilityState(player).getUltimateCooldown() <= 30;
+        boolean isChained = plugin.abilityManager.getPlayerAbilityState(player).cooldown.getUltimateCooldown() <= 30;
         double closestAngle = plugin.configManager.stormUltimateAngleTolerance();
         if (isChained) closestAngle = plugin.configManager.stormUltimateChainedAngleTolerance();
 

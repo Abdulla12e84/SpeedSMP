@@ -5,6 +5,7 @@ import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
 import me.Ic0nic.speedSMP.enums.Style;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.ProjectileLaunchEvent;
 
 
 /***
@@ -16,7 +17,18 @@ public abstract class AbstractAbilityHandler {
 
     public void start(Style style) { this.style = style; }
 
-    public abstract boolean ultimateAbility(Player player, SpeedSMP plugin);
+
+
+    public boolean ultimateAbility(Player player, SpeedSMP plugin) {
+        return ultimateAbility(plugin.abilityManager.getPlayerAbilityState(player));
+    }
+
+    /**
+     * Handles using the style's active ability
+     * @param playerAbilityState The playerAbilityState that activates the
+     * @return If ability has been triggered successfully
+     */
+    public abstract boolean ultimateAbility(PlayerAbilityState playerAbilityState);
 
 
 
@@ -56,4 +68,29 @@ public abstract class AbstractAbilityHandler {
     public void onAttemptsAttacked(PlayerAbilityState playerAbilityState, EntityDamageByEntityEvent event) {
 
     }
+
+    /**
+     * Calls when a player attempts throws a projectile
+     * @param playerAbilityState The thrower
+     * @param event The Projectile event
+     */
+    public void onAttemptsProjectileLaunch(PlayerAbilityState playerAbilityState, ProjectileLaunchEvent event) {
+    }
+
+    /**
+     * Calls when a player's style is set to this style or when this style user logs on
+     * @param playerAbilityState player's abilityState
+     */
+    public void onStyleEquip(PlayerAbilityState playerAbilityState) {
+
+    }
+
+    /**
+     * Calls when a player's style is set to another style or when this style user logs off
+     * @param playerAbilityState player's abilityState
+     */
+    public void onStyleUnequip(PlayerAbilityState playerAbilityState) {
+
+    }
+
 }

@@ -69,7 +69,7 @@ public class AutoDodgeHandler {
      *
      */
     public void incrementHitCount() {
-        if (!hasAutoDodge() && playerAbilityState.getUltimateCooldown() > 200) {
+        if (!hasAutoDodge() && playerAbilityState.cooldown.getUltimateCooldown() > 200) {
             if (lastHit == null)
                 lastHit = new HitCount(0, -1);
 

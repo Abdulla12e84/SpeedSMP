@@ -96,7 +96,7 @@ public class MessagesManager {
 
                 case "{slowness}" : replacement = Integer.toString(plugin.abilityManager.getPlayerAbilityState(player).slowStackCounter.getSlownessLevel()); break;
 
-                case "{time}" : replacement = String.valueOf(plugin.abilityManager.getPlayerAbilityState(player).getUltimateCooldownRemaining()); break;
+                case "{time}" : replacement = String.valueOf(plugin.abilityManager.getPlayerAbilityState(player).cooldown.getUltimateCooldownRemaining()); break;
 
                 case "{target}" :
 

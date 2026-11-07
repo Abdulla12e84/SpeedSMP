@@ -94,7 +94,7 @@ public class SprintTrackerHandler {
         if (lastSprinted == null)
             return 0;
         double rate = 20;
-        if (playerAbilityState.getUltimateCooldown() <= 300)
+        if (playerAbilityState.cooldown.getUltimateCooldown() <= 300)
             rate = 17;
 
 
@@ -102,7 +102,7 @@ public class SprintTrackerHandler {
         rate *= 0.1 / (playerAbilityState.plugin.configManager.speedPerLevel() * playerAbilityState.getSpeed());
 
         double charge = (Bukkit.getCurrentTick() - lastSprinted.get()) / rate;
-        return Math.min(charge, playerAbilityState.getUltimateCooldown() <= 300 ? 10 : 5);
+        return Math.min(charge, playerAbilityState.cooldown.getUltimateCooldown() <= 300 ? 10 : 5);
     }
 
     /**
