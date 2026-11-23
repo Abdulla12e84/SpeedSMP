@@ -4,16 +4,20 @@ import me.Ic0nic.speedSMP.enums.abilityHandlers.*;
 import me.Ic0nic.speedSMP.enums.configData.*;
 
 public enum Style {
-    STORM( new StormAbilityHandler(), new StormConfigData(1200)),
-    PHANTOM(new PhantomAbilityHandler(), new PhantomConfigData(1200)),
-    EMBER( new EmberAbilityHandler(), new EmberConfigData(1200)),
-    CHRONO(new ChronoAbilityHandler(), new ChronoConfigData(1200)),
-    BULWARK(new BulwarkAbilityHandler(), new BulwarkConfigData(1200)),
-    CONFUSER(new ConfuserAbilityHandler(), new ConfuserConfigData(1200)),;
+    STORM( new StormAbilityHandler(), new StormConfigData(1200), true),
+    PHANTOM(new PhantomAbilityHandler(), new PhantomConfigData(1200), true),
+    EMBER( new EmberAbilityHandler(), new EmberConfigData(1200), true),
+    CHRONO(new ChronoAbilityHandler(), new ChronoConfigData(1200), true),
+    BULWARK(new BulwarkAbilityHandler(), new BulwarkConfigData(1200), true),
+    CONFUSER(new ConfuserAbilityHandler(), new ConfuserConfigData(1200), true),
+    SLIME(new SlimeAbilityHandler(), new SlimeConfigData(1200), true),
+    TRICKSTER(new TricksterAbilityHandler(), new TricksterConfigData(1200), false),
+    LEAPER(new LeaperAbilityHandler(), new LeaperConfigData(1200), true);
 
-    Style( AbstractAbilityHandler abilityHandler, AbstractConfigData configData) {  this.abilityHandler = abilityHandler; this.configData = configData; }
+    Style( AbstractAbilityHandler abilityHandler, AbstractConfigData configData, boolean sendAutomaticAbilityMessage) {  this.abilityHandler = abilityHandler; this.configData = configData; this.sendAutomaticAbilityMessage = sendAutomaticAbilityMessage; }
     public final AbstractAbilityHandler abilityHandler;
     public final AbstractConfigData configData;
+    public final boolean sendAutomaticAbilityMessage;
 
 
 }

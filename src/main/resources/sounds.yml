@@ -34,6 +34,31 @@ sounds:
     volume: 1.0
     pitch: 1.0
     isPrivate: false
+  BULWARK_ULTIMATE:
+    id: "block.anvil.place"
+    volume: 1.0
+    pitch: 1.0
+    isPrivate: false
+  CONFUSER_ULTIMATE:
+    id: "entity.illusioner.mirror_move"
+    volume: 1.0
+    pitch: 1.0
+    isPrivate: false
+  SLIME_ULTIMATE:
+    id: "entity.slime.death"
+    volume: 1.0
+    pitch: 1.0
+    isPrivate: false
+  TRICKSTER_ULTIMATE:
+    id: "entity.arrow.hit_player"
+    volume: 1.0
+    pitch: 1.0
+    isPrivate: false
+  LEAPER_ULTIMATE:
+    id: "entity.breeze.jump"
+    volume: 1.0
+    pitch: 1.0
+    isPrivate: false
   SUCCESS:
     id: "BLOCK.NOTE_BLOCK.PLING"
     volume: 0.4

@@ -11,7 +11,7 @@ max-level: 5
 min-level: 0
 default-level: 1
 speed-per-level: 0.1
-action-bar-update: 2
+action-bar-update: 10
 
 # ─── Abilities ───────────────────────────────────────────
 # Controls ability activation requirements and settings.
@@ -48,15 +48,95 @@ abilities:
     attack-speed-buff: 0.1
     # mining speed buff when the player has the passive (in percentage (0.2 = 20%) ( Cap : 0-1 )
     mining-speed-buff: 0.2
-    # time it takes the player to be teleported back (in ticks) ( 60 ticks = 3 seconds ) ( Cap : 1-1200 )
-    time-untill-teleport-back: 60
+
+
+    # duration of the ability (in ticks) ( 60 ticks = 3 seconds ) ( Cap : 40-1200 )
+    duration: 220
+    # range of the ability (in blocks) (Cap : 5-25)
+    range: 12
+    # the tick slowed players are updated to (in tick per second) (Cap : 1-19)
+    slowed-ticks: 10
 
 
   bulwark:
     cooldown: 1200
 
+    # reduces incoming damage when sneaking by a percentage (0.2 = 20%) (Cap : 0.05 - 0.4)
+    sneaking-resistance: 0.2
+    # when is the passive is used it increases slowness (in ticks) (Cap : 0-40)
+    sneaking-slowness-base-time: 10
+    # how much slowness time is incremented per damage taken (in ticks) (Cap: 0-40)
+    sneaking-slowness-increment-time: 3
+    # what is the base percentage of slowness is applied to the player (Cap : 0.1-0.49)
+    sneaking-slowness-percentage: 0.2
+    # what is the incremental percentage of slowness interpoled is applied to the player (it takes incremenetal slowness) (Cap : 0.1-0.49)
+    sneaking-slowness-increment-percentage: 0.2
+
+
+    # ability duration (in ticks) (Cap : 20-600)
+    duration: 200
+    # ability's knockback resistance (in percentage) (Cap : 0.1-1)
+    knockback-resistance: 1
+    # ability's absorption hearts gained (2 hearts per level) (integer) (Cap : 1-10)
+    absorption: 5
+    # ability's downforce when activated (in blocks per tick) (Cap : -3 to -0.1)
+    downforce: -2
+
+
   confuser:
     cooldown: 1200
+    # range of the swap ability (in Blocks) (Cap : 1-100)
+    range: 15
+    # if the swap ability requires a line of sight between user and target
+    requires-sight: true
+    # the percentage of air drag reduced by passive (in percentage) (Cap: 0-1)
+    air-drag-reduction: -0.3
+    # the percentage of vertical boost done by passive (in percentage)
+    vertical-knockback-boost: 0.3
+
+  slime:
+    cooldown: 1200
+
+    # how much the player scale player is increased when they get the passive (in percentage) (Cap : 0.001-1)
+    scale-base: 0.111
+    # how much the player sneaking speed percentage is increased (flat amount) (Cap : 0.01-0.3)
+    sneaking-speed: 0.1
+    # how much the bounciness player is increased when they get the passive in percentage (Cap : 0-1)
+    bounciness-base: 0.5
+
+    # how much it takes to eat digestible slime (Cap: 0.1-3f)
+    consume-seconds: 3
+    # how many slimeballs does it take to craft a digestible slime (Cap : 1-8)
+    slimeball-count: 3
+    # duration of the slimeball effect when eaten (in ticks) (Cap : 200-1200)
+    slimeball-duration: 600
+
+    # scale increase per slimeball eaten (flat amount) (Cap : 0.1-1)
+    scale-increase: 0.15
+    # limit for slimeballs eaten (Cap : 1-10)
+    slimeball-limit: 4
+
+
+    # clones duration (in ticks) (Cap: 100-1200)
+    duration: 400
+
+
+  trickster:
+    cooldown: 1200
+
+
+    # range (in blocks) (Cap : 5-30)
+    range: 15
+
+  leaper:
+    cooldown: 1200
+
+    # how much to increase step height (in blocks) (Cap : 0.5-1.5)
+    step-height-increase: 0.5
+    # how much to increase safe fall distance (in blocks) (Cap : 1-10)
+    safe-fall-increase: 3
+    # launch power (Cap : 0.2-5)
+    launch-power: 2
 
 
 # ─── Storm Ultimate Tuning ───────────────────────────────

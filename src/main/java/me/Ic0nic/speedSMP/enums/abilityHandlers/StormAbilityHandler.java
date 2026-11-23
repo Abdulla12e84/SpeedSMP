@@ -11,6 +11,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 
@@ -53,13 +54,15 @@ public class StormAbilityHandler extends AbstractAbilityHandler {
         Vector knockbackVec = null;
         playKnockbackPathEffect(entity, knockbackVec, plugin);
 
-        if (isChained) {
-            entity.setHealth(Math.max(0, entity.getHealth() - (entity.getAttribute(Attribute.MAX_HEALTH).getValue() * 0.15)));
-        } else {
-            entity.setHealth(Math.max(0, entity.getHealth() - (entity.getAttribute(Attribute.MAX_HEALTH).getValue() * 0.25)));
-        }
 
-        entity.damage(0.1, player);
+
+        if (isChained) {
+            entity.damage(entity.getAttribute(Attribute.MAX_HEALTH).getValue() * 0.15, player);
+        } else {
+            entity.damage(entity.getAttribute(Attribute.MAX_HEALTH).getValue() * 0.25, player);
+        }
+        playerAbilityState.stormDamageBypass =true;
+
 
         float yaw = (float) Math.toRadians(loc.getYaw() + (Math.random() * 180 - 90));
         knockbackVec = new Vector(-Math.sin(yaw), 1, Math.cos(yaw));
@@ -131,5 +134,24 @@ public class StormAbilityHandler extends AbstractAbilityHandler {
             playerAbilityState.plugin.abilityManager.applySlowness(victim);
             playerAbilityState.slowStackCounter.updateLastSlowedPlayer(victim);
         }
+    }
+
+
+    /**
+     * changes damage to true damage when attacked by a storm ability
+     *
+     * @param playerAbilityState The attacker
+     * @param event The damage event
+     */
+    @Override
+    public void onAttemptsAttack(PlayerAbilityState playerAbilityState, EntityDamageByEntityEvent event) {
+        if (!playerAbilityState.stormDamageBypass) return;
+
+        event.setDamage(EntityDamageEvent.DamageModifier.ARMOR, 0);
+        event.setDamage(EntityDamageEvent.DamageModifier.MAGIC, 0);
+
+
+
+        playerAbilityState.stormDamageBypass = false;
     }
 }

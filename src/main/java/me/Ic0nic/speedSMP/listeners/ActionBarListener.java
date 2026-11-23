@@ -9,7 +9,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
-import org.bukkit.event.Listener;
+
 import org.bukkit.scheduler.BukkitRunnable;
 
 import java.io.File;
@@ -19,7 +19,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.UUID;
 
-public class ActionBarListener implements Listener {
+public class ActionBarListener {
 
     public SpeedSMP plugin;
     public static boolean enabled = true;
@@ -33,7 +33,7 @@ public class ActionBarListener implements Listener {
     FileConfiguration actionBarConfig;
     YamlConfiguration defaultActionBarConfig;
 
-    private final StyleData phantomStyleData, stormStyleData, emberStyleData;
+    private final StyleData phantomStyleData, stormStyleData, emberStyleData, chronoStyleData, bulwarkStyleData, confuserStyleData, slimeStyleData, tricksterStyleData, leaperStyleData;
     private String trueSlownessIcon, falseSlownessIcon;
 
     public ActionBarListener(SpeedSMP plugin) {
@@ -44,6 +44,12 @@ public class ActionBarListener implements Listener {
         phantomStyleData = new StyleData(Style.PHANTOM,this);
         stormStyleData = new StyleData(Style.STORM,this);
         emberStyleData = new StyleData(Style.EMBER,this);
+        chronoStyleData = new StyleData(Style.CHRONO, this);
+        confuserStyleData = new StyleData(Style.CONFUSER, this);
+        bulwarkStyleData = new StyleData(Style.BULWARK, this);
+        slimeStyleData = new StyleData(Style.SLIME, this);
+        tricksterStyleData = new StyleData(Style.TRICKSTER, this);
+        leaperStyleData = new StyleData(Style.LEAPER, this);
         defaultActionBarConfig = YamlConfiguration.loadConfiguration(new InputStreamReader(plugin.getResource("actionbar.yml")));
         reloadActionBarConfig();
     }
@@ -76,6 +82,13 @@ public class ActionBarListener implements Listener {
         phantomStyleData.load();
         stormStyleData.load();
         emberStyleData.load();
+        chronoStyleData.load();
+        confuserStyleData.load();
+        bulwarkStyleData.load();
+        slimeStyleData.load();
+        tricksterStyleData.load();
+        leaperStyleData.load();
+
         trueSlownessIcon = actionBarConfig.getString("styles.storm.icons.true_slowness_icon", "❄");
         falseSlownessIcon = actionBarConfig.getString("styles.storm.icons.false_slowness_icon", "❌");
     }
@@ -111,6 +124,18 @@ public class ActionBarListener implements Listener {
                         styleData = stormStyleData;
                     } else if (playerStyle == Style.EMBER) {
                         styleData = emberStyleData;
+                    } else if (playerStyle == Style.CHRONO) {
+                        styleData = chronoStyleData;
+                    } else if (playerStyle == Style.CONFUSER) {
+                        styleData = confuserStyleData;
+                    } else if (playerStyle == Style.BULWARK) {
+                        styleData = bulwarkStyleData;
+                    } else if (playerStyle == Style.SLIME) {
+                        styleData = slimeStyleData;
+                    } else if (playerStyle == Style.TRICKSTER) {
+                        styleData = tricksterStyleData;
+                    } else if (playerStyle == Style.LEAPER) {
+                        styleData = leaperStyleData;
                     }
 
                     String selectedFormat;

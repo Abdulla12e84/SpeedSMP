@@ -3,10 +3,7 @@ package me.Ic0nic.speedSMP.listeners;
 import me.Ic0nic.speedSMP.SpeedSMP;
 import me.Ic0nic.speedSMP.enums.Messages;
 import me.Ic0nic.speedSMP.enums.Sounds;
-import me.Ic0nic.speedSMP.enums.Style;
 import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
-import me.Ic0nic.speedSMP.enums.Messages;
-import me.Ic0nic.speedSMP.enums.Sounds;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
@@ -131,5 +128,6 @@ public class EventListener implements Listener {
         if (event.getView().title().equals(Component.text("Recipe Speed Jar")) || event.getView().title().equals(Component.text("Recipe Style Reroll")) || event.getView().title().equals(Component.text("\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE000").color(NamedTextColor.WHITE)))
             event.setCancelled(true);
     }
+
 
 }

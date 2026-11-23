@@ -57,9 +57,25 @@ messages:
   EMBER_ULTIMATE_END: "<#555555>◆ <gradient:#d7af36:#93751d><bold>The flames have died out.</bold></gradient>"
   ULTIMATE_COOLDOWN_ENDED: "<#555555>◆ <white>Your ultimate is </white><gradient:#28A061:#84EC87>ready</gradient>"
 
-  CHRONO_ULTIMATE: "<#555555>◆ <gradient:#4DB083:#278258><bold>Your location have been saved.</bold></gradient>"
+  CHRONO_ULTIMATE: "<#555555>◆ <gradient:#4DB083:#278258><bold>Spacetime fractures around you.</bold></gradient>"
   CHRONO_ULTIMATE_SUCCESS: "<#555555>◆ <gradient:#4DB083:#278258><bold>You have been teleported back.</bold></gradient>"
   CHRONO_ULTIMATE_FAIL: "<#555555>◆ <gradient:#4DB083:#278258><bold>You can't teleport between your dimensions.</bold></gradient>"
+
+  BULWARK_ULTIMATE: "<#555555>◆ <gradient:#AB6F26:#7D5525><bold>You plant your feet into the ground.</bold></gradient>"
+
+  CONFUSER_ULTIMATE: "<#555555>◆ <gradient:#CC49CC:#E35DE3><bold>You have swapped.</bold></gradient>"
+  CONFUSER_ULTIMATE_FAIL_PLAYER: "<#555555>◆ <gradient:#CC49CC:#E35DE3><bold>The marked player doesn't exist.</bold></gradient>"
+  CONFUSER_ULTIMATE_FAIL_RANGE: "<#555555>◆ <gradient:#CC49CC:#E35DE3><bold>The marked player is not in range.</bold></gradient>"
+  CONFUSER_ULTIMATE_FAIL_SIGHT: "<#555555>◆ <gradient:#CC49CC:#E35DE3><bold>The marked player is not in sight.</bold></gradient>"
+
+  SLIME_ULTIMATE: "<#555555>◆ <gradient:#B6F500:#3DDC84><bold>You have exploded into many clones.</bold></gradient>"
+
+  TRICKSTER_ULTIMATE: "<#555555>◆ <gradient:#7C3AED:#F472B6><bold>You have shuffled {target}'s hotbar.</bold></gradient>"
+  TRICKSTER_ULTIMATE_FAIL: "<#555555>◆ <gradient:#7C3AED:#F472B6><bold>There's no player nearby.</bold></gradient>"
+
+  LEAPER_ULTIMATE: "<#555555>◆ <gradient:#FDE047:#FFF3B0><bold>WOOSH!!</bold></gradient>"
+
+
 
   # Triggered when a player tries to use their ultimate while it's still on cooldown.
   # {time}: Seconds remaining until the ultimate is ready again.

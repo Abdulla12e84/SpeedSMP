@@ -1,5 +1,6 @@
 package me.Ic0nic.speedSMP.enums.abilityHandlers;
 
+import com.destroystokyo.paper.event.entity.EntityKnockbackByEntityEvent;
 import me.Ic0nic.speedSMP.SpeedSMP;
 import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
 import me.Ic0nic.speedSMP.enums.Style;
@@ -78,7 +79,14 @@ public abstract class AbstractAbilityHandler {
     }
 
     /**
-     * Calls when a player's style is set to this style or when this style user logs on
+     * This method is called when
+     *
+     *  - this style's user logs on with passive unlocked
+     *
+     *  - a player's style is set to this style with passive unlocked
+     *
+     *  - a player unlocks the passive by gaining speed
+     *
      * @param playerAbilityState player's abilityState
      */
     public void onStyleEquip(PlayerAbilityState playerAbilityState) {
@@ -86,10 +94,25 @@ public abstract class AbstractAbilityHandler {
     }
 
     /**
-     * Calls when a player's style is set to another style or when this style user logs off
+     * This method is called when
+     *
+     *  - this style's user logs off with passive unlocked
+     *
+     *  - a player's style is set to a different style with passive unlocked
+     *
+     *  - a player's passive is locked by losing speed
      * @param playerAbilityState player's abilityState
      */
     public void onStyleUnequip(PlayerAbilityState playerAbilityState) {
+
+    }
+
+    /**
+     * Calls when a player is attempted to get knockbacked by another player
+     * @param playerAbilityState Victim
+     * @param event knockback event
+     */
+    public void onAttemptsKnockbacked(PlayerAbilityState playerAbilityState, EntityKnockbackByEntityEvent event) {
 
     }
 

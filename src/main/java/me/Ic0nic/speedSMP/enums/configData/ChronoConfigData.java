@@ -12,8 +12,8 @@ public class ChronoConfigData extends AbstractConfigData {
 
 
 
-    private int enderPearlNewCooldown=10, windChargeNewCooldown=5, timeUntillTeleportBack=60;
-    private double attackSpeedBuff = 0.1, miningSpeedbuff = 0.2;
+    private int enderPearlNewCooldown=10, windChargeNewCooldown=5, duration = 220;
+    private double attackSpeedBuff = 0.1, miningSpeedBuff = 0.2, range = 12, slowedTicks = 10;
 
     public ChronoConfigData(int cooldown) {
         super(cooldown);
@@ -34,11 +34,16 @@ public class ChronoConfigData extends AbstractConfigData {
         super.load(config);
 
 
-        enderPearlNewCooldown = Math.clamp(config.getInt("ender-pearl-new-cooldown", enderPearlNewCooldown),1,20);
-        windChargeNewCooldown = Math.clamp(config.getInt("wind-charge-new-cooldown", windChargeNewCooldown),1,10);
-        timeUntillTeleportBack = Math.clamp(config.getInt("time-until-teleport-back", timeUntillTeleportBack),1,1200);
-        attackSpeedBuff = Math.clamp(config.getDouble("attack-speed-buff", attackSpeedBuff),0,1);
-        miningSpeedbuff = Math.clamp(config.getDouble("mining-speed-buff", miningSpeedbuff),0,1);
+        enderPearlNewCooldown   = Math.clamp(config.getInt("ender-pearl-new-cooldown", enderPearlNewCooldown),1,20);
+        windChargeNewCooldown   = Math.clamp(config.getInt("wind-charge-new-cooldown", windChargeNewCooldown),1,10);
+        attackSpeedBuff         = Math.clamp(config.getDouble("attack-speed-buff", attackSpeedBuff),0,1);
+        miningSpeedBuff         = Math.clamp(config.getDouble("mining-speed-buff", miningSpeedBuff),0,1);
+
+        duration                = Math.clamp(config.getInt("duration", duration), 40, 1200);
+        range                   = Math.clamp(config.getDouble("range", range), 5, 25);
+        slowedTicks             = Math.clamp(config.getDouble("slowed-ticks", slowedTicks), 1, 19);
+
+
     }
 
 
@@ -49,17 +54,18 @@ public class ChronoConfigData extends AbstractConfigData {
     public int getWindChargeNewCooldown() {
         return windChargeNewCooldown;
     }
-    public int getTimeUntillTeleportBack() {
-        return timeUntillTeleportBack;
-    }
 
     public double getAttackSpeedBuff() {
         return attackSpeedBuff;
     }
 
-    public double getMiningSpeedbuff() {
-        return miningSpeedbuff;
+    public double getMiningSpeedBuff() {
+        return miningSpeedBuff;
     }
+
+    public int getDuration() {return duration;}
+    public double getRange() {return range;}
+    public double getSlowedTicks() {return slowedTicks;}
 
 
 }

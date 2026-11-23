@@ -2,6 +2,7 @@ package me.Ic0nic.speedSMP.enums.configData;
 
 import me.Ic0nic.speedSMP.enums.Messages;
 import me.Ic0nic.speedSMP.enums.Sounds;
+import org.bukkit.configuration.ConfigurationSection;
 
 
 /**
@@ -9,12 +10,38 @@ import me.Ic0nic.speedSMP.enums.Sounds;
  */
 public class ConfuserConfigData extends AbstractConfigData {
 
+    private boolean requiresSight = true;
+    private double range, airDragReduction, verticalKnockbackBoost;
+
     public ConfuserConfigData(int cooldown) {
         super(cooldown);
     }
 
+
+    /**
+     * This method is called when config.yml is loaded/reloaded and it would load all values into this object
+     * @param config The configuration section to be used for loading
+     */
     @Override
-    public Sounds getUltimateSound() { return Sounds.CHRONO_ULTIMATE; }
+    public void load(ConfigurationSection config) {
+        super.load(config);
+
+        // NOTE FORGOT TO APPLY CAPS
+        requiresSight = config.getBoolean("requires-sight", requiresSight);
+        range = Math.clamp(config.getDouble("range", range),1,100);
+        airDragReduction = Math.clamp(config.getDouble("air-drag-reduction", airDragReduction),0,1);
+        verticalKnockbackBoost = Math.clamp(config.getDouble("vertical-knockback-boost", verticalKnockbackBoost),0,1);
+
+    }
+
     @Override
-    public Messages getUltimateMessage() { return Messages.CHRONO_ULTIMATE; }
+    public Sounds getUltimateSound() { return Sounds.CONFUSER_ULTIMATE; }
+    @Override
+    public Messages getUltimateMessage() { return Messages.CONFUSER_ULTIMATE; }
+
+
+    public boolean requiresSight() { return requiresSight; }
+    public double getRange() { return range; }
+    public double getAirDragReduction() { return airDragReduction; }
+    public double getVerticalKnockbackBoost() { return verticalKnockbackBoost; }
 }

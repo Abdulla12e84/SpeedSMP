@@ -7,12 +7,15 @@ import me.Ic0nic.speedSMP.enums.Messages;
 import me.Ic0nic.speedSMP.enums.Sounds;
 import me.Ic0nic.speedSMP.enums.Style;
 import me.Ic0nic.speedSMP.listeners.ActionBarListener;
+import me.Ic0nic.speedSMP.listeners.DigestibleSlimeListener;
 import me.Ic0nic.speedSMP.listeners.EventListener;
 import me.Ic0nic.speedSMP.managers.*;
+import me.Ic0nic.speedSMP.managers.packet.PacketManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.command.CommandSender;
@@ -34,6 +37,8 @@ public final class SpeedSMP extends JavaPlugin {
     public AbilityManager abilityManager = new AbilityManager(this);
     public MessagesManager messagesManager = new MessagesManager(this);
     public UpdateNotifier updateNotifier = new UpdateNotifier(this);
+    public DigestibleSlimeListener digestibleSlimeListener;
+    public PacketManager packetManager;
 
     public SpeedComExecuter executor;
     public ActionBarListener actionBarListener;
@@ -41,8 +46,11 @@ public final class SpeedSMP extends JavaPlugin {
     public final NamespacedKey speedPointKey = new NamespacedKey(this, "speedPoint");
     public final NamespacedKey styleRerollKey = new NamespacedKey(this, "styleReroll");
 
+    public boolean isSuitableVersion = false;
+
     @Override
     public void onEnable() {
+        checkVersion();
 
         PlayerAbilityState.speedModifierKey = new NamespacedKey(this, "speedModifierKey");
         SlownessStackCounter.slownessModifierKey = new NamespacedKey(this, "slownessModifierKey");
@@ -52,6 +60,8 @@ public final class SpeedSMP extends JavaPlugin {
             style.abilityHandler.start(style);
         }
 
+        packetManager = new PacketManager(this);
+
         abilityManager.start();
         configManager.start();
         dataManager.start();
@@ -59,12 +69,14 @@ public final class SpeedSMP extends JavaPlugin {
         soundsManager.start();
 
         actionBarListener = new ActionBarListener(this);
-        getServer().getPluginManager().registerEvents(actionBarListener, this);
+        //getServer().getPluginManager().registerEvents(actionBarListener, this);
         actionBarListener.start();
 
         getServer().getPluginManager().registerEvents(new EventListener(this), this);
 
         executor = new SpeedComExecuter(this);
+
+        digestibleSlimeListener = new DigestibleSlimeListener(this);
 
         updateNotifier.start();
     }
@@ -84,6 +96,7 @@ public final class SpeedSMP extends JavaPlugin {
         meta.setCustomModelDataComponent(speedJarCmd);
         meta.getPersistentDataContainer().set(speedPointKey, PersistentDataType.BOOLEAN, true);
         item.setItemMeta(meta);
+
         return item;
     }
 
@@ -126,5 +139,19 @@ public final class SpeedSMP extends JavaPlugin {
                 sender.playSound(sender.getLocation(), wrapper.getSound(), volume, pitch);
             }
         }
+    }
+
+    private void checkVersion() {
+        getLogger().info("Detected Version : " + Bukkit.getMinecraftVersion());
+        String[] version = Bukkit.getMinecraftVersion().split("\\.");
+        if (version.length < 2) {
+            getLogger().warning("could not properly parse the minecraft version, length is " + version.length);
+            return;
+        }
+        if (version[0].equals("1"))  return;
+        if (version[1].equals("1") && version[0].equals("26"))  return;
+
+        isSuitableVersion = true;
+
     }
 }

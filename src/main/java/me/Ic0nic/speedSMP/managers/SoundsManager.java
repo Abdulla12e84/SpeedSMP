@@ -43,6 +43,8 @@ public class SoundsManager {
             Sound bukkitSound = getSoundFromId(idString);
             soundsMap.put(soundEnum, new BukkitSoundWrapper(bukkitSound, (float) volume, (float) pitch, isPrivate));
 
+
+
             plugin.getLogger().info("Loaded sound: " + soundEnum.name() + " with ID: " + idString + " (private: " + isPrivate + ")");
         }
     }
