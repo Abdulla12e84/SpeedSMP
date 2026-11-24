@@ -110,9 +110,13 @@ public class ActionBarListener {
                 for (Player player : Bukkit.getOnlinePlayers()) {
                     playerAbilityState = plugin.abilityManager.getPlayerAbilityState(player);
                     if (plugin.worldGuardManager.isWorldGuardEnabled()) {
-                        boolean allowed = plugin.worldGuardManager.isModifiedSpeedAllowed(player);
-                        if (allowed != playerAbilityState.isSpeedAllowedCached()) {
+                        boolean speedAllowed = plugin.worldGuardManager.isModifiedSpeedAllowed(player);
+                        if (speedAllowed != playerAbilityState.isSpeedAllowedCached()) {
                             playerAbilityState.updateSpeed();
+                        }
+                        boolean passiveAllowed = plugin.worldGuardManager.isPassiveAllowed(player);
+                        if (passiveAllowed != playerAbilityState.isPassiveAllowedCached()) {
+                            playerAbilityState.updatePassives();
                         }
                     }
                     Style playerStyle = playerAbilityState.getStyle();

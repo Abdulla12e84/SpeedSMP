@@ -74,15 +74,7 @@ public class PlayerAbilityState {
         boolean wasPassiveUnlocked = isPassiveUnlocked();
         this.speed = speed;
         updateSpeed();
-        boolean isPassiveUnlocked = isPassiveUnlocked();
-
-        if (wasPassiveUnlocked != isPassiveUnlocked) {
-            if (isPassiveUnlocked) {
-                style.abilityHandler.onStyleEquip(this);
-            } else {
-                style.abilityHandler.onStyleUnequip(this);
-            }
-        }
+        updatePassives();
 
         return true;
     }
@@ -107,7 +99,6 @@ public class PlayerAbilityState {
      *
      */
     public void updateSpeed() {
-        slimeSizeHandler.clean();
         AttributeInstance speedAttr = player.getAttribute(Attribute.MOVEMENT_SPEED);
         if (speedAttr == null) return;
 
@@ -126,6 +117,27 @@ public class PlayerAbilityState {
     }
 
 
+    private boolean passiveAllowedCached = true;
+
+    public boolean isPassiveAllowedCached() {
+        return passiveAllowedCached;
+    }
+
+    /**
+     * updates player's passive abilities/modifiers according to WorldGuard region permissions and level
+     */
+    public void updatePassives() {
+        boolean shouldBeActive = isPassiveUnlocked() && plugin.worldGuardManager.isPassiveAllowed(player);
+        if (shouldBeActive != passiveAllowedCached) {
+            passiveAllowedCached = shouldBeActive;
+            if (shouldBeActive) {
+                style.abilityHandler.onStyleEquip(this);
+            } else {
+                style.abilityHandler.onStyleUnequip(this);
+            }
+        }
+    }
+
     /**
      * sets the style of player
      *
@@ -133,10 +145,11 @@ public class PlayerAbilityState {
      * @return if the style has successfully been changed
      */
     public boolean setStyle(Style style) {
-        if (isPassiveUnlocked())
+        if (passiveAllowedCached && isPassiveUnlocked())
             this.style.abilityHandler.onStyleUnequip(this);
         this.style = style;
-        if (isPassiveUnlocked())
+        passiveAllowedCached = isPassiveUnlocked() && plugin.worldGuardManager.isPassiveAllowed(player);
+        if (passiveAllowedCached)
             this.style.abilityHandler.onStyleEquip(this);
         return true;
     }
