@@ -29,7 +29,7 @@ public class ConfuserConfigData extends AbstractConfigData {
         // NOTE FORGOT TO APPLY CAPS
         requiresSight = config.getBoolean("requires-sight", requiresSight);
         range = Math.clamp(config.getDouble("range", range),1,100);
-        airDragReduction = Math.clamp(config.getDouble("air-drag-reduction", airDragReduction),0,1);
+        airDragReduction = Math.clamp(config.getDouble("air-drag-reduction", airDragReduction),-1,0);
         verticalKnockbackBoost = Math.clamp(config.getDouble("vertical-knockback-boost", verticalKnockbackBoost),0,1);
 
     }

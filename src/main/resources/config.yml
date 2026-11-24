@@ -89,7 +89,7 @@ abilities:
     range: 15
     # if the swap ability requires a line of sight between user and target
     requires-sight: true
-    # the percentage of air drag reduced by passive (in percentage) (Cap: 0-1)
+    # the percentage of air drag reduced by passive (in percentage) (Cap: -1 - 0)
     air-drag-reduction: -0.3
     # the percentage of vertical boost done by passive (in percentage)
     vertical-knockback-boost: 0.3
