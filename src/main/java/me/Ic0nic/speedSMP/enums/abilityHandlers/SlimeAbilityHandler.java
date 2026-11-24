@@ -92,6 +92,7 @@ public class SlimeAbilityHandler extends AbstractAbilityHandler {
      * @param playerAbilityState player's abilityState
      */
     public void onStyleEquip(PlayerAbilityState playerAbilityState) {
+        onStyleUnequip(playerAbilityState);
         SlimeConfigData configData = (SlimeConfigData) Style.SLIME.configData;
         AttributeInstance attribute = playerAbilityState.player.getAttribute(Attribute.SCALE);
 

@@ -38,6 +38,7 @@ public class LeaperAbilityHandler extends AbstractAbilityHandler {
      * @param playerAbilityState player's abilityState
      */
     public void onStyleEquip(PlayerAbilityState playerAbilityState) {
+        onStyleUnequip(playerAbilityState);
         LeaperConfigData configData = (LeaperConfigData) Style.LEAPER.configData;
         AttributeInstance attribute = playerAbilityState.player.getAttribute(Attribute.STEP_HEIGHT);
 

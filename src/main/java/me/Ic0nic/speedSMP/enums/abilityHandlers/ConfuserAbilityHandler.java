@@ -86,6 +86,7 @@ public class ConfuserAbilityHandler extends AbstractAbilityHandler {
      * @param playerAbilityState player's abilityState
      */
     public void onStyleEquip(PlayerAbilityState playerAbilityState) {
+        onStyleUnequip(playerAbilityState);
         ConfuserConfigData configData = (ConfuserConfigData) Style.CONFUSER.configData;
         AttributeInstance airDragAttr = playerAbilityState.player.getAttribute(Attribute.AIR_DRAG_MODIFIER);
 
