@@ -6,6 +6,8 @@ import me.Ic0nic.speedSMP.enums.Sounds;
 import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -28,6 +30,35 @@ public class EventListener implements Listener {
         plugin.abilityManager.register(player);
         plugin.dataManager.registerPlayer(player);
 
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            if (player.isOnline())
+                plugin.abilityManager.getPlayerAbilityState(player).updateSpeed();
+        });
+    }
+
+    @EventHandler
+    public void onPlayerTeleport(PlayerTeleportEvent event) {
+        if (!plugin.worldGuardManager.isWorldGuardEnabled()) return;
+        Player player = event.getPlayer();
+        Location to = event.getTo();
+        if (to == null) return;
+        boolean fromAllowed = plugin.worldGuardManager.isModifiedSpeedAllowed(player, event.getFrom());
+        boolean toAllowed = plugin.worldGuardManager.isModifiedSpeedAllowed(player, to);
+        if (fromAllowed != toAllowed) {
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                if (player.isOnline())
+                    plugin.abilityManager.getPlayerAbilityState(player).updateSpeed();
+            });
+        }
+    }
+
+    @EventHandler
+    public void onPlayerRespawn(PlayerRespawnEvent event) {
+        Player player = event.getPlayer();
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            if (player.isOnline())
+                plugin.abilityManager.getPlayerAbilityState(player).updateSpeed();
+        });
     }
 
     @EventHandler
@@ -129,5 +160,17 @@ public class EventListener implements Listener {
             event.setCancelled(true);
     }
 
+    @EventHandler(ignoreCancelled = true)
+    public void onPlayerMove(PlayerMoveEvent event) {
+        if (!event.hasChangedBlock()) return;
+        if (!plugin.worldGuardManager.isWorldGuardEnabled()) return;
 
+        Player player = event.getPlayer();
+        boolean fromAllowed = plugin.worldGuardManager.isModifiedSpeedAllowed(player, event.getFrom());
+        boolean toAllowed = plugin.worldGuardManager.isModifiedSpeedAllowed(player, event.getTo());
+
+        if (fromAllowed != toAllowed) {
+            plugin.abilityManager.getPlayerAbilityState(player).updateSpeed();
+        }
+    }
 }

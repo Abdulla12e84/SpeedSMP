@@ -39,6 +39,7 @@ public final class SpeedSMP extends JavaPlugin {
     public UpdateNotifier updateNotifier = new UpdateNotifier(this);
     public DigestibleSlimeListener digestibleSlimeListener;
     public PacketManager packetManager;
+    public WorldGuardManager worldGuardManager = new WorldGuardManager(this);
 
     public SpeedComExecuter executor;
     public ActionBarListener actionBarListener;
@@ -49,8 +50,14 @@ public final class SpeedSMP extends JavaPlugin {
     public boolean isSuitableVersion = false;
 
     @Override
+    public void onLoad() {
+        worldGuardManager.registerFlags();
+    }
+
+    @Override
     public void onEnable() {
         checkVersion();
+        worldGuardManager.onEnable();
 
         PlayerAbilityState.speedModifierKey = new NamespacedKey(this, "speedModifierKey");
         SlownessStackCounter.slownessModifierKey = new NamespacedKey(this, "slownessModifierKey");

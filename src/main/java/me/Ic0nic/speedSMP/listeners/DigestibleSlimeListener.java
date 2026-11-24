@@ -115,7 +115,7 @@ public class DigestibleSlimeListener implements Listener {
             return;
         }
 
-        if (!playerAbilityState.isPassiveUnlocked()) return;
+        if (!playerAbilityState.isPassiveUnlocked() || !plugin.worldGuardManager.isPassiveAllowed(playerAbilityState.player)) return;
 
         playerAbilityState.slimeSizeHandler.feed();
     }

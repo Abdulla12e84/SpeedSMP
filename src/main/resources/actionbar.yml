@@ -40,7 +40,7 @@ styles:
     # the action bar that show when the player unlock the passive ability and the ability
     format: "<gradient:#616e90:#3c455c><bold>%speed% 🏃   |   %passive_num% %passive_icon%  |</bold></gradient> <white>%cooldown_icons% %ability_icon%</white>"
     # the action bar that show when the player didnt unlock the passive ability
-    inactive-passive-format: "<gradient:#616e90:#3c455c><bold>%speed% 🏃</bold>/<gradient>"
+    inactive-passive-format: "<gradient:#616e90:#3c455c><bold>%speed% 🏃</bold></gradient>"
     # the action bar that show when the player unlocked the passive ability and not the ability
     inactive-ability-format: "<gradient:#616e90:#3c455c><bold>%speed% 🏃   |   %passive_num% %passive_icon%</bold></gradient>"
 

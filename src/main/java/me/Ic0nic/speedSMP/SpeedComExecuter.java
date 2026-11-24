@@ -36,7 +36,7 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
         }
     }
 
-    private void sendErrorMessage(CommandSender sender, String errorDetail) {
+    public void sendErrorMessage(CommandSender sender, String errorDetail) {
         String errorFormat = "<red>Error  : <gray>%message%";
 
         if (plugin.messagesManager != null) {
