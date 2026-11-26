@@ -109,3 +109,13 @@ sounds:
     volume: 0.4
     pitch: 1.0
     isPrivate: true
+  CARD_OPEN:
+    id: "BLOCK.ENDER_CHEST.OPEN"
+    volume: 15
+    pitch: 0.8
+    isPrivate: true
+  CARD_PICK:
+    id: "BLOCK.ENCHANTMENT_TABLE.USE"
+    volume: 15
+    pitch: 0.7
+    isPrivate: true

@@ -4,6 +4,7 @@ import me.Ic0nic.speedSMP.SpeedSMP;
 import me.Ic0nic.speedSMP.enums.Style;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
@@ -14,9 +15,12 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.components.CustomModelDataComponent;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 
@@ -32,7 +36,6 @@ public class ConfigManager {
     private Inventory infoMenuInv;
     private final Map<String, ItemStack> infoMenuItems = new HashMap<>();
 
-    // ─── cards menu (the "Pick a Card" menu of the Style Reroll) ───
     private static final int[] DEFAULT_CARD_SLOTS = {11, 13, 15, 20, 22, 24, 29, 31, 33};
     private Component cardsMenuTitle = Component.text("Pick a Card", NamedTextColor.AQUA);
     private int[] cardsMenuSlots = DEFAULT_CARD_SLOTS;
@@ -187,10 +190,10 @@ public class ConfigManager {
     public Inventory getInfoMenuInv() { return infoMenuInv; }
 
     /**
-     * retrieves a copy of an item of the info menu
+     * Retrieves a copy of an item of the info menu
      *
-     * @param key the item key in config.yml under info_menu.items (e.g. "storm")
-     * @return a copy of the item, or null if the info menu has no such item
+     * @param key The item key in config.yml under info_menu.items (e.g. "storm")
+     * @return A copy of the item, or null if the info menu has no such item
      */
     public ItemStack getInfoMenuItem(String key) {
         ItemStack item = infoMenuItems.get(key.toLowerCase());
@@ -220,10 +223,10 @@ public class ConfigManager {
     public Component getCardsMenuNotPickedLore() { return cardsMenuNotPickedLore; }
 
     /**
-     * retrieves a copy of the revealed card of a style
+     * Retrieves a copy of the revealed card of a style
      *
-     * @param key the style name (e.g. "storm"), the key under cards_menu.items in config.yml
-     * @return a copy of the item, or null if the cards menu has no item for that style
+     * @param key The style name (e.g. "storm"), the key under cards_menu.items in config.yml
+     * @return A copy of the item, or null if the cards menu has no item for that style
      */
     public ItemStack getCardsMenuItem(String key) {
         ItemStack item = cardsMenuItems.get(key.toLowerCase());
@@ -316,7 +319,7 @@ public class ConfigManager {
 
                 int customModelData = itemSection.getInt("custom-model-data", 0);
                 if (customModelData != 0) {
-                    org.bukkit.inventory.meta.components.CustomModelDataComponent cmd = meta.getCustomModelDataComponent();
+                    CustomModelDataComponent cmd = meta.getCustomModelDataComponent();
                     cmd.setFloats(List.of((float) customModelData));
                     meta.setCustomModelDataComponent(cmd);
                 }
@@ -335,13 +338,13 @@ public class ConfigManager {
     }
 
     /**
-     * builds an item from a config section (material, amount, name, lore, custom-model-data, glowing)
+     * Builds an item from a config section (material, amount, name, lore, custom-model-data and glowing)
      *
-     * @param section the item's section
-     * @param menu the menu name used in warnings
-     * @param key the item key used in warnings
-     * @param defaultMaterial material to use when the section has none
-     * @return the item, or null if it is invalid
+     * @param section The item's configuration section
+     * @param menu The menu name, used in warnings
+     * @param key The item key, used in warnings
+     * @param defaultMaterial The material to use when the section has none
+     * @return The item, or null if it is invalid
      */
     private ItemStack buildItem(ConfigurationSection section, String menu, String key, String defaultMaterial) {
         String materialName = section.getString("material", defaultMaterial);
@@ -373,7 +376,7 @@ public class ConfigManager {
 
         int customModelData = section.getInt("custom-model-data", 0);
         if (customModelData != 0) {
-            org.bukkit.inventory.meta.components.CustomModelDataComponent cmd = meta.getCustomModelDataComponent();
+            CustomModelDataComponent cmd = meta.getCustomModelDataComponent();
             cmd.setFloats(List.of((float) customModelData));
             meta.setCustomModelDataComponent(cmd);
         }
@@ -384,6 +387,10 @@ public class ConfigManager {
         return itemStack;
     }
 
+    /**
+     * Loads the cards_menu section of config.yml (the "Pick a Card" menu of the Style Reroll),
+     * invalid values are skipped with a warning and replaced by the defaults
+     */
     private void loadCardsMenu() {
 
         cardsMenuItems.clear();
@@ -391,9 +398,8 @@ public class ConfigManager {
 
         ConfigurationSection menu = config.getConfigurationSection("cards_menu");
         if (menu == null) menu = config.createSection("cards_menu");
-
-        String title = menu.getString("title", "<aqua>Pick a Card");
-        cardsMenuTitle = parseColoredText(title).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC, false);
+        String title = menu.getString("title", "\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE002");
+        cardsMenuTitle = parseColoredText(title).decoration(TextDecoration.ITALIC, false);
 
         cardsMenuRevealTicks = Math.clamp(menu.getInt("reveal-ticks", 40), 1, 600);
 
@@ -412,7 +418,6 @@ public class ConfigManager {
         cardsMenuOpenSound = menu.getBoolean("open-sound", true);
         cardsMenuPickSound = menu.getBoolean("pick-sound", true);
 
-        // styles that can appear behind a card (empty = all of them)
         List<Style> styles = new ArrayList<>();
         for (String name : menu.getStringList("enabled-styles")) {
             try {
@@ -424,11 +429,10 @@ public class ConfigManager {
         }
         cardsMenuStyles = styles.isEmpty() ? new ArrayList<>(List.of(Style.values())) : styles;
 
-        // card slots: 1-54 distinct slots in the 54 slot menu
         int[] slots = DEFAULT_CARD_SLOTS;
         List<Integer> slotList = menu.getIntegerList("card-slots");
         if (!slotList.isEmpty()) {
-            java.util.LinkedHashSet<Integer> valid = new java.util.LinkedHashSet<>();
+            LinkedHashSet<Integer> valid = new LinkedHashSet<>();
             for (int slot : slotList) {
                 if (slot < 0 || slot >= cardsMenuSize) {
                     plugin.getLogger().warning("[cards_menu] Invalid card slot " + slot + " for a menu of size " + cardsMenuSize + ", skipping.");
@@ -443,8 +447,7 @@ public class ConfigManager {
             }
         }
         if (slots == DEFAULT_CARD_SLOTS && cardsMenuSize < 54) {
-            // the default layout does not fit a smaller menu, so use the slots that fit
-            slots = java.util.Arrays.stream(DEFAULT_CARD_SLOTS).filter(slot -> slot < cardsMenuSize).toArray();
+            slots = Arrays.stream(DEFAULT_CARD_SLOTS).filter(slot -> slot < cardsMenuSize).toArray();
         }
         cardsMenuSlots = slots;
 
@@ -453,9 +456,9 @@ public class ConfigManager {
                 List.of("<gray><i:false>Click to reveal your new style"));
 
         cardsMenuChosenLore = parseColoredText(menu.getString("chosen-lore", "<aqua>◆ Your new style"))
-                .decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC, false);
+                .decoration(TextDecoration.ITALIC, false);
         cardsMenuNotPickedLore = parseColoredText(menu.getString("not-picked-lore", "<gray>◆ Not picked"))
-                .decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC, false);
+                .decoration(TextDecoration.ITALIC, false);
 
         ConfigurationSection decorations = menu.getConfigurationSection("decorations");
         if (decorations != null) {
@@ -493,7 +496,15 @@ public class ConfigManager {
     }
 
     /**
-     * loads a single decorative item of a menu (filler, hidden card), falling back to defaults when missing or invalid
+     * Loads a single item of a menu (filler, hidden card), it falls back to the defaults when it is missing or invalid
+     *
+     * @param menu The menu's configuration section
+     * @param key The item key inside the menu
+     * @param menuName The menu name, used in warnings
+     * @param defaultMaterial The material used for the default item
+     * @param defaultName The name used for the default item
+     * @param defaultLore The lore used for the default item, can be null
+     * @return The item, never null
      */
     private ItemStack loadMenuItem(ConfigurationSection menu, String key, String menuName, String defaultMaterial, String defaultName, List<String> defaultLore) {
         ConfigurationSection section = menu.getConfigurationSection(key);

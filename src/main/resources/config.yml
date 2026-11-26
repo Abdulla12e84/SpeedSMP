@@ -201,7 +201,7 @@ info_menu:
   items:
     storm:
       material: "NETHER_STAR"
-      slot: 22
+      slot: 2
       name: "<gradient:#2f729e:#24465c>ѕᴛᴏʀᴍ</gradient>"
       lore:
         - ""
@@ -219,7 +219,7 @@ info_menu:
       amount: 1
     phantom:
       material: "NETHER_STAR"
-      slot: 20
+      slot: 4
       name: "<gradient:#616e90:#3c455c>ᴘʜᴀɴᴛᴏᴍ</gradient>"
       lore:
         - ""
@@ -236,7 +236,7 @@ info_menu:
       amount: 1
     ember:
       material: "NETHER_STAR"
-      slot: 24
+      slot: 6
       name: "<gradient:#d7af36:#93751d>ᴇᴍʙᴇʀ</gradient>"
       lore:
         - ""
@@ -255,7 +255,7 @@ info_menu:
       amount: 1
     chrono:
       material: "NETHER_STAR"
-      slot: 24
+      slot: 20
       name: "<gradient:#d7af36:#93751d>ᴇᴍʙᴇʀ</gradient>"
       lore:
         - ""
@@ -269,12 +269,12 @@ info_menu:
         - "<#D7AF36>◆</#D7AF36> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴍᴀхᴇѕ ᴏᴜᴛ ʏᴏᴜʀ ᴄʜᴀʀɢᴇѕ"
         - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
         - ""
-      custom-model-data: 4
+      custom-model-data: 6
       glowing: false
       amount: 1
     bulwark:
       material: "NETHER_STAR"
-      slot: 24
+      slot: 22
       name: "<gradient:#d7af36:#93751d>ᴇᴍʙᴇʀ</gradient>"
       lore:
         - ""
@@ -288,7 +288,7 @@ info_menu:
         - "<#D7AF36>◆</#D7AF36> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴍᴀхᴇѕ ᴏᴜᴛ ʏᴏᴜʀ ᴄʜᴀʀɢᴇѕ"
         - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
         - ""
-      custom-model-data: 5
+      custom-model-data: 6
       glowing: false
       amount: 1
     confuser:
@@ -316,43 +316,41 @@ info_menu:
 # Every card hides a random style, the player picks one and all cards are revealed.
 # All text supports MiniMessage & legacy &-color codes.
 #
-# Menu settings:
-#   title:                 Title of the menu (you can use a resource pack glyph like "\uE001" here,
-#                          the same way the info menu does)
-#   size:                  Inventory size: 9, 18, 27, 36, 45 or 54
-#   card-slots:            Slots where the cards are placed, one card per slot (must be below size)
-#   reveal-ticks:          How long the revealed cards stay before the menu closes
-#                          (in ticks, 20 ticks = 1 second) (Cap : 1-600)
-#   close-after-reveal:    true/false - close the menu automatically after reveal-ticks
-#                          (if false the player closes it themselves)
-#   fill-empty-slots:      true/false - fill every empty slot with the filler item
-#   enabled-styles:        Styles that can appear behind the cards (empty list = all styles)
-#                          e.g. [STORM, PHANTOM, EMBER]
-#   allow-duplicate-styles: true/false - if false, cards show different styles
-#                          (until every enabled style is used, then it starts over)
-#   chosen-lore:           Lore line added to the card the player picked
-#   not-picked-lore:       Lore line added to the other cards
-#   chosen-glowing:        true/false - enchant glow on the picked card
-#   not-picked-glowing:    true/false - enchant glow on the other cards
-#   open-sound:            true/false - play the open sound when the menu opens
-#   pick-sound:            true/false - play the jar sound when a card is picked
+#   title:                   Title of the menu (you can use a resource pack glyph like "\uE001" here)
+#   size:                    Inventory size: 9, 18, 27, 36, 45 or 54
+#   card-slots:              Slots where the cards are placed, one card per slot (Cap : 0 - size-1)
+#   reveal-ticks:            How long the revealed cards stay before the menu closes
+#                            (in ticks, 20 ticks = 1 second) (Cap : 1-600)
+#   close-after-reveal:      true/false - closes the menu after reveal-ticks
+#                            (if false the player has to close it themselves)
+#   fill-empty-slots:        true/false - fills every empty slot with the filler item
+#   enabled-styles:          Styles that can appear behind the cards (empty list = all styles)
+#                            e.g. [STORM, PHANTOM, EMBER]
+#   allow-duplicate-styles:  true/false - if false, every card shows a different style
+#                            (once all enabled styles are used it starts over)
+#   chosen-lore:             Lore line added to the card the player picked
+#   not-picked-lore:         Lore line added to the other cards
+#   chosen-glowing:          true/false - adds enchant glow to the picked card
+#   not-picked-glowing:      true/false - adds enchant glow to the other cards
+#   open-sound:              true/false - plays the open sound when the menu opens
+#   pick-sound:              true/false - plays the jar sound when a card is picked
 #
-# Every item below (filler, hidden-card, decorations, items) supports these options:
+# Options per item (filler, hidden-card, decorations and items):
 #   material:          Bukkit Material name (e.g. PAPER, NETHER_STAR)
 #   name:              Display name
 #   lore:              List of lore lines
 #   custom-model-data: Custom model data integer (optional, default: 0)
 #   glowing:           true/false - adds enchant glow (optional, default: false)
 #   amount:            Stack amount (optional, default: 1)
-#   slot:              Inventory slot - only for decorations
+#   slot:              Inventory slot (0-53) (only for decorations)
 #
 cards_menu:
-  title: "<aqua>Pick a Card"
+  title: "<white>"
   size: 54
-  card-slots: [11, 13, 15, 20, 22, 24, 29, 31, 33]
+  card-slots: [12, 13, 14, 21, 22, 23, 30, 31, 32]
   reveal-ticks: 40
   close-after-reveal: true
-  fill-empty-slots: true
+  fill-empty-slots: false
   enabled-styles: []
   allow-duplicate-styles: true
   chosen-lore: "<aqua>◆ Your new style"
@@ -372,17 +370,26 @@ cards_menu:
 
   # The face down card, shown on every card slot before a card is picked
   hidden-card:
-    material: "PAPER"
+    material: "NETHER_STAR"
     name: "<aqua><i:false>Mystery Card"
     lore:
       - "<gray><i:false>Click to reveal your new style"
-    custom-model-data: 0
+    custom-model-data: 7
     glowing: false
     amount: 1
 
   # Extra items placed in the menu (not clickable), add as many as you want.
-  # Example: a title banner or a hint item. Remove the "#" to enable it.
-  decorations: {}
+  # Example: a title banner or a hint item.
+  decorations:
+    info:
+      material: "WRITABLE_BOOK"
+      slot: 49
+      name: "<aqua><bold>Choose wisely"
+      lore:
+        - "<gray>Pick one card to get a new style"
+      custom-model-data: 0
+      glowing: false
+      amount: 1
   #  info:
   #    material: "BOOK"
   #    slot: 4
@@ -394,48 +401,69 @@ cards_menu:
   #    amount: 1
 
   # The revealed card of each style, the key is the style name.
-  # A style without an entry here uses its item from info_menu instead
-  # (storm, phantom and ember do that by default).
+  # A style without an entry here uses its item from info_menu instead.
   items:
+    storm:
+      material: "NETHER_STAR"
+      name: "<gradient:#2f729e:#24465c><i:false>ѕᴛᴏʀᴍ</gradient>"
+      lore: []
+      custom-model-data: 5
+      glowing: false
+      amount: 1
+    phantom:
+      material: "NETHER_STAR"
+      name: "<gradient:#616e90:#3c455c><i:false>ᴘʜᴀɴᴛᴏᴍ</gradient>"
+      lore: []
+      custom-model-data: 4
+      glowing: false
+      amount: 1
+    ember:
+      material: "NETHER_STAR"
+      name: "<gradient:#d7af36:#93751d><i:false>ᴇᴍʙᴇʀ</gradient>"
+      lore: []
+      custom-model-data: 3
+      glowing: false
+      amount: 1
     chrono:
-      material: "CLOCK"
+      material: "NETHER_STAR"
       name: "<aqua><i:false>Chrono"
       lore: []
-      custom-model-data: 0
+      custom-model-data: 6
       glowing: false
       amount: 1
     bulwark:
-      material: "SHIELD"
+      material: "NETHER_STAR"
       name: "<aqua><i:false>Bulwark"
       lore: []
-      custom-model-data: 0
+      custom-model-data: 6
       glowing: false
       amount: 1
     confuser:
-      material: "ENDER_EYE"
+      material: "NETHER_STAR"
       name: "<aqua><i:false>Confuser"
       lore: []
-      custom-model-data: 0
+      custom-model-data: 6
       glowing: false
       amount: 1
     slime:
-      material: "SLIME_BALL"
+      material: "NETHER_STAR"
       name: "<aqua><i:false>Slime"
       lore: []
-      custom-model-data: 0
+      custom-model-data: 6
       glowing: false
       amount: 1
     trickster:
-      material: "ARROW"
+      material: "NETHER_STAR"
       name: "<aqua><i:false>Trickster"
       lore: []
-      custom-model-data: 0
+      custom-model-data: 6
       glowing: false
       amount: 1
     leaper:
-      material: "BREEZE_ROD"
+      material: "NETHER_STAR"
       name: "<aqua><i:false>Leaper"
       lore: []
-      custom-model-data: 0
+      custom-model-data: 6
       glowing: false
       amount: 1
+

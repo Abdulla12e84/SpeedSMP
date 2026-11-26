@@ -23,19 +23,16 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 
-/**
- * Handles the "pick a card" menu that opens when a player uses a Style Reroll.
- * The menu shows 9 face down cards, every card hides a random style and the player picks one of them.
- */
 public class StyleCardListener implements Listener {
     private final SpeedSMP plugin;
 
-    /** last resort icons, for styles that are in neither cards_menu.items nor info_menu.items of the config */
+    // last resort icons, for styles that are in neither cards_menu.items nor info_menu.items of the config
     private static final Map<Style, Material> STYLE_ICONS = new EnumMap<>(Style.class);
 
     static {
@@ -48,8 +45,8 @@ public class StyleCardListener implements Listener {
     }
 
     /**
-     * initiates the class and registers the listener
-     * @param plugin
+     * Initiates the class and registers the listener
+     * @param plugin The main plugin instance
      */
     public StyleCardListener(SpeedSMP plugin) {
         this.plugin = plugin;
@@ -58,7 +55,7 @@ public class StyleCardListener implements Listener {
     }
 
     /**
-     * Opens the pick a card menu for a player, a random style is hidden behind each card.
+     * Opens the Pick a Card menu for a player, a random style is hidden behind each card.
      * The Style Reroll is only consumed once a card has been picked.
      *
      * @param player the player using the reroll
@@ -84,11 +81,14 @@ public class StyleCardListener implements Listener {
         }
 
         player.openInventory(inventory);
-        if (plugin.configManager.cardsMenuOpenSound()) plugin.playSound(player, Sounds.OPEN);
+        if (plugin.configManager.cardsMenuOpenSound()) plugin.playSound(player, Sounds.CARD_OPEN);
     }
 
     /**
-     * picks the styles hidden behind the cards, only from the enabled styles of the config
+     * Picks the styles hidden behind the cards, only from the enabled styles of the config
+     *
+     * @param count How many cards the menu has
+     * @return One style per card
      */
     private Style[] pickStyles(int count) {
         List<Style> enabled = plugin.configManager.getCardsMenuStyles();
@@ -100,7 +100,7 @@ public class StyleCardListener implements Listener {
             } else {
                 if (pool.isEmpty()) {
                     pool.addAll(enabled);
-                    java.util.Collections.shuffle(pool);
+                    Collections.shuffle(pool);
                 }
                 cards[i] = pool.removeFirst();
             }
@@ -109,10 +109,10 @@ public class StyleCardListener implements Listener {
     }
 
     /**
-     * makes the revealed card of a style, taken from cards_menu.items, then info_menu.items, then a built-in icon
-     * @param style the style behind the card
-     * @param chosen if this is the card the player picked
-     * @return
+     * Makes the revealed card of a style, taken from cards_menu.items, then info_menu.items, then a built-in icon
+     * @param style The style behind the card
+     * @param chosen If this is the card the player picked
+     * @return The revealed card
      */
     private ItemStack createRevealedCard(Style style, boolean chosen) {
         ItemStack item = plugin.configManager.getCardsMenuItem(style.name());
@@ -139,10 +139,6 @@ public class StyleCardListener implements Listener {
     private String formatName(Style style) {
         return style.name().charAt(0) + style.name().substring(1).toLowerCase();
     }
-
-    /**
-     * checks if an item is a Style Reroll
-     */
     private boolean isStyleReroll(ItemStack item) {
         return item != null && item.hasItemMeta() && item.getItemMeta().getPersistentDataContainer().has(plugin.styleRerollKey);
     }
@@ -190,7 +186,7 @@ public class StyleCardListener implements Listener {
             holder.inventory.setItem(cardSlots[i], createRevealedCard(holder.cards[i], i == cardIndex));
         }
 
-        if (plugin.configManager.cardsMenuPickSound()) plugin.playSound(player, Sounds.JAR_USE);
+        if (plugin.configManager.cardsMenuPickSound()) plugin.playSound(player, Sounds.CARD_PICK);
         plugin.sendMessage(player, Messages.USE_STYLE_REROLL, null);
 
         if (!plugin.configManager.cardsMenuCloseAfterReveal()) return;
@@ -208,10 +204,6 @@ public class StyleCardListener implements Listener {
             event.setCancelled(true);
         }
     }
-
-    /**
-     * Holds the state of one open pick a card menu
-     */
     private static class StyleCardHolder implements InventoryHolder {
         private final EquipmentSlot hand;
         private final Style[] cards;
