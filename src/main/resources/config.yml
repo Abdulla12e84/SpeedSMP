@@ -311,5 +311,131 @@ info_menu:
       glowing: false
       amount: 1
 
+# ─── Cards Menu ──────────────────────────────────────────
+# Configure the "Pick a Card" menu that opens when a player uses a Style Reroll.
+# Every card hides a random style, the player picks one and all cards are revealed.
+# All text supports MiniMessage & legacy &-color codes.
+#
+# Menu settings:
+#   title:                 Title of the menu (you can use a resource pack glyph like "\uE001" here,
+#                          the same way the info menu does)
+#   size:                  Inventory size: 9, 18, 27, 36, 45 or 54
+#   card-slots:            Slots where the cards are placed, one card per slot (must be below size)
+#   reveal-ticks:          How long the revealed cards stay before the menu closes
+#                          (in ticks, 20 ticks = 1 second) (Cap : 1-600)
+#   close-after-reveal:    true/false - close the menu automatically after reveal-ticks
+#                          (if false the player closes it themselves)
+#   fill-empty-slots:      true/false - fill every empty slot with the filler item
+#   enabled-styles:        Styles that can appear behind the cards (empty list = all styles)
+#                          e.g. [STORM, PHANTOM, EMBER]
+#   allow-duplicate-styles: true/false - if false, cards show different styles
+#                          (until every enabled style is used, then it starts over)
+#   chosen-lore:           Lore line added to the card the player picked
+#   not-picked-lore:       Lore line added to the other cards
+#   chosen-glowing:        true/false - enchant glow on the picked card
+#   not-picked-glowing:    true/false - enchant glow on the other cards
+#   open-sound:            true/false - play the open sound when the menu opens
+#   pick-sound:            true/false - play the jar sound when a card is picked
+#
+# Every item below (filler, hidden-card, decorations, items) supports these options:
+#   material:          Bukkit Material name (e.g. PAPER, NETHER_STAR)
+#   name:              Display name
+#   lore:              List of lore lines
+#   custom-model-data: Custom model data integer (optional, default: 0)
+#   glowing:           true/false - adds enchant glow (optional, default: false)
+#   amount:            Stack amount (optional, default: 1)
+#   slot:              Inventory slot - only for decorations
+#
+cards_menu:
+  title: "<aqua>Pick a Card"
+  size: 54
+  card-slots: [11, 13, 15, 20, 22, 24, 29, 31, 33]
+  reveal-ticks: 40
+  close-after-reveal: true
+  fill-empty-slots: true
+  enabled-styles: []
+  allow-duplicate-styles: true
+  chosen-lore: "<aqua>◆ Your new style"
+  not-picked-lore: "<gray>◆ Not picked"
+  chosen-glowing: true
+  not-picked-glowing: false
+  open-sound: true
+  pick-sound: true
 
+  # The pane that fills every empty slot (when fill-empty-slots is true)
+  filler:
+    material: "GRAY_STAINED_GLASS_PANE"
+    name: " "
+    custom-model-data: 0
+    glowing: false
+    amount: 1
 
+  # The face down card, shown on every card slot before a card is picked
+  hidden-card:
+    material: "PAPER"
+    name: "<aqua><i:false>Mystery Card"
+    lore:
+      - "<gray><i:false>Click to reveal your new style"
+    custom-model-data: 0
+    glowing: false
+    amount: 1
+
+  # Extra items placed in the menu (not clickable), add as many as you want.
+  # Example: a title banner or a hint item. Remove the "#" to enable it.
+  decorations: {}
+  #  info:
+  #    material: "BOOK"
+  #    slot: 4
+  #    name: "<aqua>Choose wisely"
+  #    lore:
+  #      - "<gray>Pick one card to get a new style"
+  #    custom-model-data: 0
+  #    glowing: false
+  #    amount: 1
+
+  # The revealed card of each style, the key is the style name.
+  # A style without an entry here uses its item from info_menu instead
+  # (storm, phantom and ember do that by default).
+  items:
+    chrono:
+      material: "CLOCK"
+      name: "<aqua><i:false>Chrono"
+      lore: []
+      custom-model-data: 0
+      glowing: false
+      amount: 1
+    bulwark:
+      material: "SHIELD"
+      name: "<aqua><i:false>Bulwark"
+      lore: []
+      custom-model-data: 0
+      glowing: false
+      amount: 1
+    confuser:
+      material: "ENDER_EYE"
+      name: "<aqua><i:false>Confuser"
+      lore: []
+      custom-model-data: 0
+      glowing: false
+      amount: 1
+    slime:
+      material: "SLIME_BALL"
+      name: "<aqua><i:false>Slime"
+      lore: []
+      custom-model-data: 0
+      glowing: false
+      amount: 1
+    trickster:
+      material: "ARROW"
+      name: "<aqua><i:false>Trickster"
+      lore: []
+      custom-model-data: 0
+      glowing: false
+      amount: 1
+    leaper:
+      material: "BREEZE_ROD"
+      name: "<aqua><i:false>Leaper"
+      lore: []
+      custom-model-data: 0
+      glowing: false
+      amount: 1

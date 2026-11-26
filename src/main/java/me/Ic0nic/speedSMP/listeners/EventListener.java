@@ -88,10 +88,8 @@ public class EventListener implements Listener {
 
         } else if (item.getItemMeta().getPersistentDataContainer().has(plugin.styleRerollKey)) {
 
-
-            item.setAmount(item.getAmount() - 1);
-            playerAbilityState.rerollStyle();
-            plugin.sendMessage(player, Messages.USE_STYLE_REROLL, null);
+            event.setCancelled(true);
+            plugin.styleCardListener.open(player, event.getHand());
         }
     }
 
