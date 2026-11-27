@@ -48,7 +48,9 @@ public class StormAbilityHandler extends AbstractAbilityHandler {
         }
 
         Location loc = player.getLocation();
+
         loc.set(entity.getLocation().x(), entity.getLocation().y(), entity.getLocation().z());
+        loc.subtract(entity.getLocation().toVector().subtract(player.getLocation().toVector()).normalize());
         player.teleport(loc);
         player.getWorld().strikeLightningEffect(entity.getLocation());
         Vector knockbackVec = null;

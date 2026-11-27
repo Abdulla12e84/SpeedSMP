@@ -74,7 +74,7 @@ abilities:
 
 
     # ability duration (in ticks) (Cap : 20-600)
-    duration: 200
+    duration: 300
     # ability's knockback resistance (in percentage) (Cap : 0.1-1)
     knockback-resistance: 1
     # ability's absorption hearts gained (2 hearts per level) (integer) (Cap : 1-10)
@@ -113,6 +113,10 @@ abilities:
 
     # scale increase per slimeball eaten (flat amount) (Cap : 0.1-1)
     scale-increase: 0.15
+    # resistance per slimeball eaten (percentage) (Cap : 0.01-0.1)
+    resistance-per-slimeball: 0.05
+    # reach per slimeball eaten (flat amount) (Cap:0.05-0.5)
+    reach-per-slimeball : 0.1
     # limit for slimeballs eaten (Cap : 1-10)
     slimeball-limit: 4
 
@@ -133,10 +137,10 @@ abilities:
 
     # how much to increase step height (in blocks) (Cap : 0.5-1.5)
     step-height-increase: 0.5
-    # how much to increase safe fall distance (in blocks) (Cap : 1-10)
-    safe-fall-increase: 3
-    # launch power (Cap : 0.2-5)
-    launch-power: 2
+    # how much to increase safe fall distance (in blocks) (Cap : 1-100)
+    safe-fall-increase: 15
+    # launch power (Cap : 0.2-20)
+    launch-power: 3
 
 
 # ─── Storm Ultimate Tuning ───────────────────────────────
@@ -255,46 +259,8 @@ info_menu:
       amount: 1
     chrono:
       material: "NETHER_STAR"
-      slot: 24
-      name: "<gradient:#d7af36:#93751d>ᴇᴍʙᴇʀ</gradient>"
-      lore:
-        - ""
-        - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜ ᴡɪʟʟ ʜᴀᴠᴇ ᴄʜᴀʀɢᴇ ᴍᴇᴛᴏʀ ᴛʜᴀᴛ ʜᴏʟᴅ ᴜᴘ ᴛᴏ ₅ ᴄʜᴀʀɢᴇѕ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴄʜᴀʀɢᴇ ɪᴛ ʙʏ ѕᴘʀɪɴᴛɪɴɢ ꜰʟʏɪɴɢ ᴏʀ ѕᴡɪᴍɪɴɢ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴡʜᴇɴ ᴄʜᴀʀɢᴇᴅ ʏᴏᴜ ʜɪᴛ ᴡɪʟʟ ᴅᴇᴀʟ ᴇхᴛʀᴀ ᴅᴀᴍᴀɢᴇ"
-        - ""
-        - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>ɢʀᴇᴀᴛʟʏ ɪɴᴄʀᴇᴀѕᴇѕ ʏᴏᴜʀ ѕᴘᴇᴇᴅ"
-        - "<#D7AF36>◆</#D7AF36> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴍᴀхᴇѕ ᴏᴜᴛ ʏᴏᴜʀ ᴄʜᴀʀɢᴇѕ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
-        - ""
-      custom-model-data: 4
-      glowing: false
-      amount: 1
-    bulwark:
-      material: "NETHER_STAR"
-      slot: 24
-      name: "<gradient:#d7af36:#93751d>ᴇᴍʙᴇʀ</gradient>"
-      lore:
-        - ""
-        - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜ ᴡɪʟʟ ʜᴀᴠᴇ ᴄʜᴀʀɢᴇ ᴍᴇᴛᴏʀ ᴛʜᴀᴛ ʜᴏʟᴅ ᴜᴘ ᴛᴏ ₅ ᴄʜᴀʀɢᴇѕ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴄʜᴀʀɢᴇ ɪᴛ ʙʏ ѕᴘʀɪɴᴛɪɴɢ ꜰʟʏɪɴɢ ᴏʀ ѕᴡɪᴍɪɴɢ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴡʜᴇɴ ᴄʜᴀʀɢᴇᴅ ʏᴏᴜ ʜɪᴛ ᴡɪʟʟ ᴅᴇᴀʟ ᴇхᴛʀᴀ ᴅᴀᴍᴀɢᴇ"
-        - ""
-        - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>ɢʀᴇᴀᴛʟʏ ɪɴᴄʀᴇᴀѕᴇѕ ʏᴏᴜʀ ѕᴘᴇᴇᴅ"
-        - "<#D7AF36>◆</#D7AF36> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴍᴀхᴇѕ ᴏᴜᴛ ʏᴏᴜʀ ᴄʜᴀʀɢᴇѕ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
-        - ""
-      custom-model-data: 5
-      glowing: false
-      amount: 1
-    confuser:
-      material: "NETHER_STAR"
-      slot: 24
-      name: "<gradient:#d7af36:#93751d>ᴇᴍʙᴇʀ</gradient>"
+      slot: 25
+      name: "<gradient:#d7af36:#93751d>CHRONO</gradient>"
       lore:
         - ""
         - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
@@ -308,6 +274,101 @@ info_menu:
         - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
         - ""
       custom-model-data: 6
+      glowing: false
+      amount: 1
+    bulwark:
+      material: "NETHER_STAR"
+      slot: 26
+      name: "<gradient:#d7af36:#93751d>BULWARK</gradient>"
+      lore:
+        - ""
+        - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜ ᴡɪʟʟ ʜᴀᴠᴇ ᴄʜᴀʀɢᴇ ᴍᴇᴛᴏʀ ᴛʜᴀᴛ ʜᴏʟᴅ ᴜᴘ ᴛᴏ ₅ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴄʜᴀʀɢᴇ ɪᴛ ʙʏ ѕᴘʀɪɴᴛɪɴɢ ꜰʟʏɪɴɢ ᴏʀ ѕᴡɪᴍɪɴɢ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴡʜᴇɴ ᴄʜᴀʀɢᴇᴅ ʏᴏᴜ ʜɪᴛ ᴡɪʟʟ ᴅᴇᴀʟ ᴇхᴛʀᴀ ᴅᴀᴍᴀɢᴇ"
+        - ""
+        - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#D7AF36>◆</#D7AF36> <white>ɢʀᴇᴀᴛʟʏ ɪɴᴄʀᴇᴀѕᴇѕ ʏᴏᴜʀ ѕᴘᴇᴇᴅ"
+        - "<#D7AF36>◆</#D7AF36> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴍᴀхᴇѕ ᴏᴜᴛ ʏᴏᴜʀ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
+        - ""
+      custom-model-data: 7
+      glowing: false
+      amount: 1
+    confuser:
+      material: "NETHER_STAR"
+      slot: 27
+      name: "<gradient:#d7af36:#93751d>CONFUSER</gradient>"
+      lore:
+        - ""
+        - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜ ᴡɪʟʟ ʜᴀᴠᴇ ᴄʜᴀʀɢᴇ ᴍᴇᴛᴏʀ ᴛʜᴀᴛ ʜᴏʟᴅ ᴜᴘ ᴛᴏ ₅ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴄʜᴀʀɢᴇ ɪᴛ ʙʏ ѕᴘʀɪɴᴛɪɴɢ ꜰʟʏɪɴɢ ᴏʀ ѕᴡɪᴍɪɴɢ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴡʜᴇɴ ᴄʜᴀʀɢᴇᴅ ʏᴏᴜ ʜɪᴛ ᴡɪʟʟ ᴅᴇᴀʟ ᴇхᴛʀᴀ ᴅᴀᴍᴀɢᴇ"
+        - ""
+        - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#D7AF36>◆</#D7AF36> <white>ɢʀᴇᴀᴛʟʏ ɪɴᴄʀᴇᴀѕᴇѕ ʏᴏᴜʀ ѕᴘᴇᴇᴅ"
+        - "<#D7AF36>◆</#D7AF36> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴍᴀхᴇѕ ᴏᴜᴛ ʏᴏᴜʀ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
+        - ""
+      custom-model-data: 8
+      glowing: false
+      amount: 1
+    slime:
+      material: "NETHER_STAR"
+      slot: 28
+      name: "<gradient:#d7af36:#93751d>ѕʟɪᴍᴇ</gradient>"
+      lore:
+        - ""
+        - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜ ᴡɪʟʟ ʜᴀᴠᴇ ᴄʜᴀʀɢᴇ ᴍᴇᴛᴏʀ ᴛʜᴀᴛ ʜᴏʟᴅ ᴜᴘ ᴛᴏ ₅ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴄʜᴀʀɢᴇ ɪᴛ ʙʏ ѕᴘʀɪɴᴛɪɴɢ ꜰʟʏɪɴɢ ᴏʀ ѕᴡɪᴍɪɴɢ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴡʜᴇɴ ᴄʜᴀʀɢᴇᴅ ʏᴏᴜ ʜɪᴛ ᴡɪʟʟ ᴅᴇᴀʟ ᴇхᴛʀᴀ ᴅᴀᴍᴀɢᴇ"
+        - ""
+        - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#D7AF36>◆</#D7AF36> <white>ɢʀᴇᴀᴛʟʏ ɪɴᴄʀᴇᴀѕᴇѕ ʏᴏᴜʀ ѕᴘᴇᴇᴅ"
+        - "<#D7AF36>◆</#D7AF36> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴍᴀхᴇѕ ᴏᴜᴛ ʏᴏᴜʀ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
+        - ""
+      custom-model-data: 9
+      glowing: false
+      amount: 1
+    trickster:
+      material: "NETHER_STAR"
+      slot: 29
+      name: "<gradient:#d7af36:#93751d>TRICKSTER</gradient>"
+      lore:
+        - ""
+        - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜ ᴡɪʟʟ ʜᴀᴠᴇ ᴄʜᴀʀɢᴇ ᴍᴇᴛᴏʀ ᴛʜᴀᴛ ʜᴏʟᴅ ᴜᴘ ᴛᴏ ₅ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴄʜᴀʀɢᴇ ɪᴛ ʙʏ ѕᴘʀɪɴᴛɪɴɢ ꜰʟʏɪɴɢ ᴏʀ ѕᴡɪᴍɪɴɢ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴡʜᴇɴ ᴄʜᴀʀɢᴇᴅ ʏᴏᴜ ʜɪᴛ ᴡɪʟʟ ᴅᴇᴀʟ ᴇхᴛʀᴀ ᴅᴀᴍᴀɢᴇ"
+        - ""
+        - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#D7AF36>◆</#D7AF36> <white>ɢʀᴇᴀᴛʟʏ ɪɴᴄʀᴇᴀѕᴇѕ ʏᴏᴜʀ ѕᴘᴇᴇᴅ"
+        - "<#D7AF36>◆</#D7AF36> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴍᴀхᴇѕ ᴏᴜᴛ ʏᴏᴜʀ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
+        - ""
+      custom-model-data: 10
+      glowing: false
+      amount: 1
+    leaper:
+      material: "NETHER_STAR"
+      slot: 30
+      name: "<gradient:#d7af36:#93751d>LEAPER</gradient>"
+      lore:
+        - ""
+        - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜ ᴡɪʟʟ ʜᴀᴠᴇ ᴄʜᴀʀɢᴇ ᴍᴇᴛᴏʀ ᴛʜᴀᴛ ʜᴏʟᴅ ᴜᴘ ᴛᴏ ₅ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴄʜᴀʀɢᴇ ɪᴛ ʙʏ ѕᴘʀɪɴᴛɪɴɢ ꜰʟʏɪɴɢ ᴏʀ ѕᴡɪᴍɪɴɢ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴡʜᴇɴ ᴄʜᴀʀɢᴇᴅ ʏᴏᴜ ʜɪᴛ ᴡɪʟʟ ᴅᴇᴀʟ ᴇхᴛʀᴀ ᴅᴀᴍᴀɢᴇ"
+        - ""
+        - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#D7AF36>◆</#D7AF36> <white>ɢʀᴇᴀᴛʟʏ ɪɴᴄʀᴇᴀѕᴇѕ ʏᴏᴜʀ ѕᴘᴇᴇᴅ"
+        - "<#D7AF36>◆</#D7AF36> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴍᴀхᴇѕ ᴏᴜᴛ ʏᴏᴜʀ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
+        - ""
+      custom-model-data: 11
       glowing: false
       amount: 1
 

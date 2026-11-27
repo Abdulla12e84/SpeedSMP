@@ -26,9 +26,9 @@ public class LeaperConfigData extends AbstractConfigData {
     public void load(ConfigurationSection config) {
         super.load(config);
 
-        stepHeightIncrease = Math.clamp(config.getDouble("stepHeightIncrease", stepHeightIncrease), 0.5, 1.5);
-        safeFallIncrease = Math.clamp(config.getDouble("safeFallIncrease",safeFallIncrease), 1, 10);
-        launchPower =  Math.clamp(config.getDouble("launchPower", launchPower), 0.2, 5);
+        stepHeightIncrease = Math.clamp(config.getDouble("step-height-increase", stepHeightIncrease), 0.5, 1.5);
+        safeFallIncrease = Math.clamp(config.getDouble("safe-fall-increase",safeFallIncrease), 1, 100);
+        launchPower =  Math.clamp(config.getDouble("launch-power", launchPower), 0.2, 20);
     }
 
     public double getStepHeightIncrease() { return stepHeightIncrease; }

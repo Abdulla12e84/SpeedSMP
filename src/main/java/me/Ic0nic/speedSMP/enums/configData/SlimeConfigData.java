@@ -11,7 +11,7 @@ public class SlimeConfigData extends AbstractConfigData {
     }
 
 
-    private double scaleBase= 0.111, sneakingSpeed= 0.1, bouncinessBase = 0.5, consumeSeconds = 3f, scaleIncrease = 0.15;
+    private double scaleBase= 0.111, sneakingSpeed= 0.1, bouncinessBase = 0.5, consumeSeconds = 3f, scaleIncrease = 0.15, reachPerSlimeball = 0.1, resistancePerSlimeball = 0.05;
     private int slimeballCount = 3, slimeballDuration = 600, slimeballLimit = 4, duration = 400;
 
     @Override
@@ -37,6 +37,9 @@ public class SlimeConfigData extends AbstractConfigData {
         scaleIncrease = Math.clamp(config.getDouble("scale-increase", scaleIncrease),0.1,1);
         slimeballLimit = Math.clamp(config.getInt("slimeball-limit", slimeballLimit),1,10);
         duration = Math.clamp(config.getInt("duration", duration),100,1200);
+
+        reachPerSlimeball = Math.clamp(config.getDouble("reach-per-slimeball", reachPerSlimeball), 0.01,0.5);
+        resistancePerSlimeball = Math.clamp(config.getDouble("resistance-per-slimeball", reachPerSlimeball), 0.01, 0.1);
 
 
 
@@ -79,4 +82,8 @@ public class SlimeConfigData extends AbstractConfigData {
     public int getDuration() {
         return duration;
     }
+
+    public double getReachPerSlimeball() { return reachPerSlimeball;}
+
+    public double getResistancePerSlimeball() { return resistancePerSlimeball; }
 }

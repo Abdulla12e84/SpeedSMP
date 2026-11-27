@@ -32,35 +32,7 @@ public class ChronoAbilityHandler extends AbstractAbilityHandler {
     @Override
     public boolean ultimateAbility(PlayerAbilityState playerAbilityState) {
         ChronoConfigData configData = (ChronoConfigData) Style.CHRONO.configData;
-        /*Location savedLocation = playerAbilityState.player.getLocation();
-        Bukkit.getScheduler().runTaskLater(playerAbilityState.plugin,() -> {
-            if (savedLocation.getWorld() != playerAbilityState.player.getLocation().getWorld()) {
-                playerAbilityState.plugin.sendMessage(playerAbilityState.player, Messages.CHRONO_ULTIMATE_FAIL, null);
-                return;
-            }
 
-            int[] particles = {20};
-            Location effectsLoc = playerAbilityState.player.getLocation().add(0,1,0);
-            Bukkit.getScheduler().runTaskTimer(playerAbilityState.plugin, task -> {
-
-                playerAbilityState.player.getWorld().spawnParticle(Particle.DUST, effectsLoc, particles[0],0.5,0.5,0.5,dustOptions1) ;
-                playerAbilityState.player.getWorld().spawnParticle(Particle.DUST, effectsLoc, particles[0],0.5,0.5,0.5,dustOptions2) ;
-
-                if (--particles[0] == 0) {
-                    task.cancel();
-                }
-            }, 0L, 1L);
-
-
-            playerAbilityState.plugin.soundsManager.playSound(playerAbilityState.player, Sounds.CHRONO_ULTIMATE_SUCCESS);
-
-
-
-
-            playerAbilityState.player.teleport(savedLocation);
-
-            playerAbilityState.plugin.sendMessage(playerAbilityState.player, Messages.CHRONO_ULTIMATE_SUCCESS, null);
-        }, configData.getTimeUntillTeleportBack());*/
         ArrayList<Player> slowedPlayers = new ArrayList<>(), previousSlowedPlayers = new ArrayList<>();
         HashSet<Player> currentlySlowedPlayers = new HashSet<>();
 
@@ -127,8 +99,8 @@ public class ChronoAbilityHandler extends AbstractAbilityHandler {
                     cords[1] = abilityLoc.getY() + range * Math.cos(angles[0]);
                     cords[2] = abilityLoc.getZ() + range * Math.sin(angles[0]) * Math.sin(angles[1]);
 
-                    playerAbilityState.player.getWorld().spawnParticle(Particle.DUST, cords[0], cords[1], cords[2], 2, 0.1, 0.1, 0.1, dustOptions1);
-                    playerAbilityState.player.getWorld().spawnParticle(Particle.DUST, cords[0], cords[1], cords[2], 2, 0.1, 0.1, 0.1, dustOptions2);
+                    playerAbilityState.player.getWorld().spawnParticle(Particle.DUST, cords[0], cords[1], cords[2], 1, 0.1, 0.1, 0.1, dustOptions1);
+                    playerAbilityState.player.getWorld().spawnParticle(Particle.DUST, cords[0], cords[1], cords[2], 1, 0.1, 0.1, 0.1, dustOptions2);
 
                     angles[0] = (angles[0] + increment1) % Math.PI;
                     angles[1] = (angles[1] + increment2) % boundary;

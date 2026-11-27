@@ -6,6 +6,7 @@ import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.*;
 import me.Ic0nic.speedSMP.enums.Messages;
 import me.Ic0nic.speedSMP.enums.Sounds;
 import me.Ic0nic.speedSMP.enums.Style;
+import me.Ic0nic.speedSMP.enums.abilityHandlers.EmberAbilityHandler;
 import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
@@ -18,7 +19,6 @@ import org.bukkit.event.entity.ProjectileLaunchEvent;
 
 import java.util.ArrayList;
 import java.util.Random;
-import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * A playerAbilityState is an object that holds all player related values and methods for a player
@@ -38,7 +38,7 @@ public class PlayerAbilityState {
     public final AutoDodgeHandler autoDodgeHandler = new AutoDodgeHandler(this);
     public final SlownessStackCounter slowStackCounter = new SlownessStackCounter(this);
     public final SprintTrackerHandler sprintTrackerHandler = new SprintTrackerHandler(this);
-    public final DoubleSpeedHandler doubleSpeedHandler = new DoubleSpeedHandler(this);
+    public final EmberDataHandler emberDataHandler = new EmberDataHandler(this);
     public final BulwarkTankSlownessHandler bulwarkTankSlownessHandler = new BulwarkTankSlownessHandler(this);
     public final SlimeSizeHandler slimeSizeHandler;
     public final Cooldown cooldown = new Cooldown(this);
@@ -78,6 +78,7 @@ public class PlayerAbilityState {
 
         if (wasPassiveUnlocked != isPassiveUnlocked) {
             if (isPassiveUnlocked) {
+                style.abilityHandler.onStyleUnequip(this);
                 style.abilityHandler.onStyleEquip(this);
             } else {
                 style.abilityHandler.onStyleUnequip(this);
@@ -107,17 +108,17 @@ public class PlayerAbilityState {
 
         speedAttr.removeModifier(PlayerAbilityState.speedModifierKey);
         speedAttr.removeModifier(SlownessStackCounter.slownessModifierKey);
-        speedAttr.removeModifier(DoubleSpeedHandler.doubleSpeedKey);
+        speedAttr.removeModifier(EmberAbilityHandler.key);
 
         speedAttr.addModifier(new AttributeModifier(speedModifierKey, plugin.configManager.speedPerLevel() * speed, AttributeModifier.Operation.ADD_SCALAR));
         speedAttr.addModifier(new AttributeModifier(SlownessStackCounter.slownessModifierKey, slowStackCounter.getAppliedSlowness(), AttributeModifier.Operation.ADD_SCALAR));
-        if (doubleSpeedHandler.hasDoubleSpeedOn()) {
-            speedAttr.addModifier(new AttributeModifier(DoubleSpeedHandler.doubleSpeedKey, 1 , AttributeModifier.Operation.MULTIPLY_SCALAR_1));
-        }
+        /*if (emberDataHandler.hasSpeedBuffOn()) {
+            speedAttr.addModifier(new AttributeModifier(EmberDataHandler.key, 1 , AttributeModifier.Operation.MULTIPLY_SCALAR_1));
+        }*/
 
 
 
-        //speedAttr.setBaseValue(0.1* (1 + (plugin.configManager.speedPerLevel() * (speed * (doubleSpeedHandler.hasDoubleSpeedOn()?2:1)))-slowStackCounter.getAppliedSlowness()));
+        //speedAttr.setBaseValue(0.1* (1 + (plugin.configManager.speedPerLevel() * (speed * (emberDataHandler.hasDoubleSpeedOn()?2:1)))-slowStackCounter.getAppliedSlowness()));
     }
 
 

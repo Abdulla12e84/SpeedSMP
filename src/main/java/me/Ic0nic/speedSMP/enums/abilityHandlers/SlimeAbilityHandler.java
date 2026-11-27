@@ -105,7 +105,7 @@ public class SlimeAbilityHandler extends AbstractAbilityHandler {
             attribute.addModifier(new AttributeModifier(key, configData.getSneakingSpeed(), AttributeModifier.Operation.ADD_NUMBER));
         }
 
-        if (playerAbilityState.plugin.isSuitableVersion) {
+        if (playerAbilityState.plugin.versionManager.is26_2()) {
             attribute = playerAbilityState.player.getAttribute(Attribute.BOUNCINESS);
 
             if (attribute != null) {
@@ -132,7 +132,7 @@ public class SlimeAbilityHandler extends AbstractAbilityHandler {
             attribute.removeModifier(key);
         }
 
-        if (playerAbilityState.plugin.isSuitableVersion) {
+        if (playerAbilityState.plugin.versionManager.is26_2()) {
             attribute = playerAbilityState.player.getAttribute(Attribute.BOUNCINESS);
 
             if (attribute != null) {
@@ -159,5 +159,16 @@ public class SlimeAbilityHandler extends AbstractAbilityHandler {
             zombie.setShouldBurnInDay(false);
         }
 
+    }
+
+    /**
+     * reduces damage based on eaten slimeballs
+     * @param playerAbilityState The attacker
+     * @param event The damage event
+     */
+    public void onAttemptsAttacked(PlayerAbilityState playerAbilityState, EntityDamageByEntityEvent event) {
+        SlimeConfigData configData = (SlimeConfigData) Style.SLIME.configData;
+
+        event.setDamage(event.getDamage() * (1 - configData.getResistancePerSlimeball() * playerAbilityState.slimeSizeHandler.getEatenSlimeballs()));
     }
 }
