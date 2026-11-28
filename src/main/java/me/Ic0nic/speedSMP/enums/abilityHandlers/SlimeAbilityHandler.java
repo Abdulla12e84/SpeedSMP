@@ -171,4 +171,15 @@ public class SlimeAbilityHandler extends AbstractAbilityHandler {
 
         event.setDamage(event.getDamage() * (1 - configData.getResistancePerSlimeball() * playerAbilityState.slimeSizeHandler.getEatenSlimeballs()));
     }
+
+    /**
+     * produces the passive number that is displayed in actionbar
+     * @param playerAbilityState
+     * @return
+     */
+    @Override
+    public String getPassiveDisplay(PlayerAbilityState playerAbilityState) {
+
+        return Integer.toString(playerAbilityState.slimeSizeHandler.getEatenSlimeballs());
+    }
 }

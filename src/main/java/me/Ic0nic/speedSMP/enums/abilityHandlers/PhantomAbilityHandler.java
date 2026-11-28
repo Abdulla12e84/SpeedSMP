@@ -5,6 +5,8 @@ import me.Ic0nic.speedSMP.SpeedSMP;
 import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
 import me.Ic0nic.speedSMP.enums.Messages;
 import me.Ic0nic.speedSMP.enums.Sounds;
+import me.Ic0nic.speedSMP.enums.Style;
+import me.Ic0nic.speedSMP.enums.configData.PhantomConfigData;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
@@ -28,6 +30,7 @@ public class PhantomAbilityHandler extends AbstractAbilityHandler {
     private final static NamespacedKey key = new NamespacedKey("speedsmp","phantom");
     @Override
     public boolean ultimateAbility(PlayerAbilityState playerAbilityState) {
+        PhantomConfigData configData = (PhantomConfigData) Style.PHANTOM.configData;
 
         Player player = playerAbilityState.player;
         SpeedSMP plugin = playerAbilityState.plugin;
@@ -35,7 +38,7 @@ public class PhantomAbilityHandler extends AbstractAbilityHandler {
         for (Player p : Bukkit.getOnlinePlayers()) {
             p.hideEntity(plugin, player);
         }
-        player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 200, 1, false, false));
+        player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, configData.getDuration(), 1, false, false));
 
         final double[] radius = {0.5};
         final int[] height = {0};
@@ -57,7 +60,7 @@ public class PhantomAbilityHandler extends AbstractAbilityHandler {
         Bukkit.getScheduler().runTaskLater(plugin, effectTask::cancel, 20L);
 
         if (playerAbilityState.plugin.versionManager.is21_9()) {
-            int[] timer = {200};
+            int[] timer = {configData.getDuration()};
             Mannequin[] mannequin = new Mannequin[1];
             ResolvableProfile profile = ResolvableProfile.resolvableProfile().addProperties(player.getPlayerProfile().getProperties()).build();
 
@@ -104,7 +107,7 @@ public class PhantomAbilityHandler extends AbstractAbilityHandler {
                 });
 
 
-            }, 19L, 60L);
+            }, 19L, configData.getPingInterval());
         }
 
 
@@ -123,11 +126,11 @@ public class PhantomAbilityHandler extends AbstractAbilityHandler {
                             new Particle.DustOptions(org.bukkit.Color.WHITE, 1.5f + wave));
                 }, j * 2L);
             }
-            int duration = 200;
+            int duration = configData.getLegacyGlowDuration();
             if (playerAbilityState.plugin.versionManager.is21_9())
-                duration = 50;
+                duration = configData.getGlowDuration();
             player.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING, duration, 0));
-        }, 200L);
+        }, configData.getDuration());
 
         return true;
     }
@@ -153,7 +156,8 @@ public class PhantomAbilityHandler extends AbstractAbilityHandler {
      */
     @Override
     public void onAttemptsAttack(PlayerAbilityState playerAbilityState, EntityDamageByEntityEvent event) {
-        if (playerAbilityState.cooldown.getUltimateCooldown() <= 200) event.setDamage(event.getDamage() * 0.5);
+        PhantomConfigData configData = (PhantomConfigData) Style.PHANTOM.configData;
+        if (playerAbilityState.cooldown.getUltimateCooldown() <= configData.getDuration()) event.setDamage(event.getDamage() * (1-configData.getDamageNerfDuringPhantom()));
     }
 
     /**
@@ -167,4 +171,15 @@ public class PhantomAbilityHandler extends AbstractAbilityHandler {
         playerAbilityState.autoDodgeHandler.incrementHitCount();
     }
 
+
+    /**
+     * produces the passive number that is displayed in actionbar
+     * @param playerAbilityState
+     * @return
+     */
+    @Override
+    public String getPassiveDisplay(PlayerAbilityState playerAbilityState) {
+
+        return String.format("%.1f", playerAbilityState.autoDodgeHandler.getRemainingTime());
+    }
 }

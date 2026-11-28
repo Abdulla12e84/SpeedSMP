@@ -20,4 +20,8 @@ public enum Style {
     public final boolean sendAutomaticAbilityMessage;
 
 
+    public boolean isEnabled() {
+        return this.configData.getEnabled();
+    }
+
 }

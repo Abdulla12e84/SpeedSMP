@@ -2,6 +2,7 @@ package me.Ic0nic.speedSMP.abilityHandlers.stateComponents;
 
 import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
 import me.Ic0nic.speedSMP.enums.Style;
+import me.Ic0nic.speedSMP.enums.configData.EmberConfigData;
 import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitTask;
 
@@ -22,6 +23,7 @@ public class SprintTrackerHandler {
     private BukkitTask chargeTask ;
     private BukkitTask gracePeriodTask;
 
+    int lastDetectedCharge = 0;
 
 
 
@@ -44,8 +46,13 @@ public class SprintTrackerHandler {
         if (chargeTask != null)
             chargeTask.cancel();
         chargeTask = Bukkit.getScheduler().runTaskTimer(playerAbilityState.plugin, () -> {
+            int currentDetectedCharge = (int) this.getSprintBonusDamage();
+            if (currentDetectedCharge != lastDetectedCharge) {
+                playerAbilityState.plugin.actionBarListener.refreshActionBar(playerAbilityState);
+            }
+            lastDetectedCharge = currentDetectedCharge;
 
-        }, 0L, 20L);
+        }, 0L, 1L);
     }
 
     /**
@@ -93,16 +100,17 @@ public class SprintTrackerHandler {
     public double getSprintBonusDamage() {
         if (lastSprinted == null)
             return 0;
-        double rate = 20;
-        if (playerAbilityState.cooldown.getUltimateCooldown() <= 300)
-            rate = 17;
+        EmberConfigData configData = (EmberConfigData) Style.EMBER.configData;
+        double rate = configData.getPassiveRate();
+        if (playerAbilityState.emberDataHandler.isAbilityActive())
+            rate = configData.getAbilityPassiveRate();
 
 
 
         rate *= 0.1 / (playerAbilityState.plugin.configManager.speedPerLevel() * playerAbilityState.getSpeed());
 
         double charge = (Bukkit.getCurrentTick() - lastSprinted.get()) / rate;
-        return Math.min(charge, playerAbilityState.cooldown.getUltimateCooldown() <= 300 ? 10 : 5);
+        return Math.min(charge, playerAbilityState.emberDataHandler.isAbilityActive() ? configData.getAbilityChargeLimit() : configData.getChargeLimit());
     }
 
     /**

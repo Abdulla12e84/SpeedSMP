@@ -73,7 +73,7 @@ public class EmberDataHandler {
             }, j * 2L);
         }
         PlayerAbilityState victimAbilityState = playerAbilityState.plugin.abilityManager.getPlayerAbilityState(detonatedPlayer);
-        playerAbilityState.player.sendMessage("planting " + victimAbilityState.player.getName() + " with " + power + " explosion");
+        //playerAbilityState.player.sendMessage("planting " + victimAbilityState.player.getName() + " with " + power + " explosion");
         ((EmberAbilityHandler) Style.EMBER.abilityHandler).detonate(victimAbilityState, victimAbilityState == playerAbilityState, power);
     }
 

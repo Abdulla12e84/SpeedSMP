@@ -60,6 +60,7 @@ public class ConfigManager {
         Bukkit.addRecipe(styleRerollRecipe);
 
         config = plugin.getConfig();
+        config.options().copyDefaults(true);
         loadConfig();
         loadInfoMenu();
 
@@ -134,7 +135,7 @@ public class ConfigManager {
 
 
         for (Style style : Style.values()) {
-            style.configData.load(config.getConfigurationSection("abilities." + style.name().toLowerCase()));
+            style.configData.load(config.getConfigurationSection("abilities." + style.name().toLowerCase()), plugin);
         }
 
     }

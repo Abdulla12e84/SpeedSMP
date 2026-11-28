@@ -230,6 +230,7 @@ public class AbilityManager implements Listener {
         if (!victimAbilityState.isPassiveUnlocked()) return;
 
         plugin.packetManager.refreshArmor(victimAbilityState);
+        plugin.actionBarListener.refreshActionBar(victimAbilityState);
 
     }
 

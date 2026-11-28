@@ -68,6 +68,8 @@ public class SlimeSizeHandler {
             }
         }
 
+        playerAbilityState.plugin.actionBarListener.refreshActionBar(playerAbilityState);
+
     }
 
     public int explode() {

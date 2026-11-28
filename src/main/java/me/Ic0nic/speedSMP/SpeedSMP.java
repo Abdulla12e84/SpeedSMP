@@ -62,6 +62,23 @@ public final class SpeedSMP extends JavaPlugin {
 
         abilityManager.start();
         configManager.start();
+
+        boolean atleast_one_style_enabled = false;
+        for (Style style : Style.values()) {
+            if (style.isEnabled()) {
+                atleast_one_style_enabled = true;
+                break;
+            }
+        }
+
+        if (!atleast_one_style_enabled) {
+            getLogger().severe("disabling the plugin because no styles are enabled, please enable styles via config");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+
+
+
         dataManager.start();
         messagesManager.start();
         soundsManager.start();

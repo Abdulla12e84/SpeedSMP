@@ -1,5 +1,6 @@
 package me.Ic0nic.speedSMP.enums.configData;
 
+import me.Ic0nic.speedSMP.SpeedSMP;
 import me.Ic0nic.speedSMP.enums.Messages;
 import me.Ic0nic.speedSMP.enums.Sounds;
 import org.bukkit.configuration.ConfigurationSection;
@@ -24,8 +25,8 @@ public class SlimeConfigData extends AbstractConfigData {
      * @param config The configuration section to be used for loading
      */
     @Override
-    public void load(ConfigurationSection config) {
-        super.load(config);
+    public void load(ConfigurationSection config, SpeedSMP plugin) {
+        super.load(config, plugin);
 
         scaleBase = Math.clamp(config.getDouble("scale-base", scaleBase),0.001,1);
         sneakingSpeed = Math.clamp(config.getDouble("sneaking-speed", sneakingSpeed),0.1,1);
@@ -86,4 +87,13 @@ public class SlimeConfigData extends AbstractConfigData {
     public double getReachPerSlimeball() { return reachPerSlimeball;}
 
     public double getResistancePerSlimeball() { return resistancePerSlimeball; }
+
+    /**
+     * determines if certain dependencies are met for a style to function properly such as depended plugins and correct versions
+     * @return availability of the style
+     */
+    @Override
+    protected boolean isAvailable(SpeedSMP plugin) {
+        return plugin.versionManager.is26_2();
+    }
 }

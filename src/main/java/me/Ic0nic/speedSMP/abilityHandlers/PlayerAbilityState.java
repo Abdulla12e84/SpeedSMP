@@ -18,6 +18,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.ProjectileLaunchEvent;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Random;
 
 /**
@@ -151,8 +152,9 @@ public class PlayerAbilityState {
      * Rerolls the player's style randomly
      */
     public void rerollStyle() {
-        Style style = Style.values()[(new Random()).nextInt(Style.values().length)];
-        setStyle(style);
+        ArrayList<Style> styles = new ArrayList<>(Arrays.asList(Style.values()));
+        styles.removeIf(s -> !s.isEnabled());
+        setStyle(styles.get(new Random().nextInt(styles.size())));
     }
 
 

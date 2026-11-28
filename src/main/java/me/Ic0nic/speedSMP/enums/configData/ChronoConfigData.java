@@ -1,5 +1,6 @@
 package me.Ic0nic.speedSMP.enums.configData;
 
+import me.Ic0nic.speedSMP.SpeedSMP;
 import me.Ic0nic.speedSMP.enums.Messages;
 import me.Ic0nic.speedSMP.enums.Sounds;
 import org.bukkit.configuration.ConfigurationSection;
@@ -30,8 +31,8 @@ public class ChronoConfigData extends AbstractConfigData {
      * @param config The configuration section to be used for loading
      */
     @Override
-    public void load(ConfigurationSection config) {
-        super.load(config);
+    public void load(ConfigurationSection config, SpeedSMP plugin) {
+        super.load(config, plugin);
 
 
         enderPearlNewCooldown   = Math.clamp(config.getInt("ender-pearl-new-cooldown", enderPearlNewCooldown),1,20);
@@ -66,6 +67,16 @@ public class ChronoConfigData extends AbstractConfigData {
     public int getDuration() {return duration;}
     public double getRange() {return range;}
     public double getSlowedTicks() {return slowedTicks;}
+
+
+    /**
+     * determines if certain dependencies are met for a style to function properly such as depended plugins and correct versions
+     * @return availability of the style
+     */
+    @Override
+    protected boolean isAvailable(SpeedSMP plugin) {
+        return plugin.packetManager.isAvailable();
+    }
 
 
 }

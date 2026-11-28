@@ -48,8 +48,22 @@ public class BulwarkTankSlownessHandler {
         if (!list.isEmpty()) {
             speedAttr.addModifier(new AttributeModifier(key, lastEffect.slowness, AttributeModifier.Operation.ADD_SCALAR));
         }
+        playerAbilityState.plugin.actionBarListener.refreshActionBar(playerAbilityState);
 
 
+    }
 
+    public double getDuration() {
+        if (list.isEmpty()) return 0;
+        SlownessEffect lastEffect = list.getFirst();
+        int longestTime = lastEffect.expiryTime;
+        for (int i = 1 ; i < list.size(); i++) {
+            lastEffect = list.get(i);
+            if (lastEffect.expiryTime > longestTime) {
+                longestTime = lastEffect.expiryTime;
+            }
+        }
+
+        return longestTime/20d;
     }
 }

@@ -1,8 +1,10 @@
 package me.Ic0nic.speedSMP.enums.configData;
 
+import me.Ic0nic.speedSMP.SpeedSMP;
 import me.Ic0nic.speedSMP.enums.Messages;
 import me.Ic0nic.speedSMP.enums.Sounds;
 import org.bukkit.configuration.ConfigurationSection;
+import org.checkerframework.checker.units.qual.Speed;
 
 
 /**
@@ -23,8 +25,8 @@ public class ConfuserConfigData extends AbstractConfigData {
      * @param config The configuration section to be used for loading
      */
     @Override
-    public void load(ConfigurationSection config) {
-        super.load(config);
+    public void load(ConfigurationSection config, SpeedSMP plugin) {
+        super.load(config, plugin);
 
         // NOTE FORGOT TO APPLY CAPS
         requiresSight = config.getBoolean("requires-sight", requiresSight);
@@ -44,4 +46,14 @@ public class ConfuserConfigData extends AbstractConfigData {
     public double getRange() { return range; }
     public double getAirDragReduction() { return airDragReduction; }
     public double getVerticalKnockbackBoost() { return verticalKnockbackBoost; }
+
+
+    /**
+     * determines if certain dependencies are met for a style to function properly such as depended plugins and correct versions
+     * @return availability of the style
+     */
+    @Override
+    protected boolean isAvailable(SpeedSMP plugin) {
+        return plugin.versionManager.is26_2();
+    }
 }

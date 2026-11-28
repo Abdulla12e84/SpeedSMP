@@ -1,6 +1,8 @@
 package me.Ic0nic.speedSMP.enums.abilityHandlers;
 
 import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
+import me.Ic0nic.speedSMP.enums.Style;
+import me.Ic0nic.speedSMP.enums.configData.EmberConfigData;
 import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
@@ -21,7 +23,7 @@ public class EmberAbilityHandler extends AbstractAbilityHandler {
 
     @Override
     public boolean ultimateAbility(PlayerAbilityState playerAbilityState) {
-
+        EmberConfigData configData = (EmberConfigData) Style.EMBER.configData;
 
         AttributeInstance speedAttr = playerAbilityState.player.getAttribute(Attribute.MOVEMENT_SPEED);
 
@@ -29,13 +31,13 @@ public class EmberAbilityHandler extends AbstractAbilityHandler {
 
         playerAbilityState.emberDataHandler.detonatedPlayer = playerAbilityState.player;
 
-        speedAttr.addModifier(new AttributeModifier(key, 0.1, AttributeModifier.Operation.MULTIPLY_SCALAR_1));
+        speedAttr.addModifier(new AttributeModifier(key, configData.getSpeedBuff(), AttributeModifier.Operation.MULTIPLY_SCALAR_1));
         playerAbilityState.emberDataHandler.startAbility();
         Bukkit.getScheduler().runTaskLater(playerAbilityState.plugin, () -> {
 
             playerAbilityState.emberDataHandler.stopAbility(playerAbilityState.sprintTrackerHandler.getSprintBonusDamage());
             playerAbilityState.sprintTrackerHandler.resetSprint();
-        }, 160L);
+        }, configData.getDuration());
 
         playerAbilityState.player.getWorld().spawnParticle(Particle.EXPLOSION_EMITTER, playerAbilityState.player.getLocation(), 0);
          Bukkit.getScheduler().runTaskTimer(playerAbilityState.plugin, thisTask -> {
@@ -68,16 +70,17 @@ public class EmberAbilityHandler extends AbstractAbilityHandler {
     }
 
     public void detonate(PlayerAbilityState playerAbilityState, boolean isUser, double power) {
-        float pwr = (float) Math.max(1, Math.pow(power, 4/5d));
+        EmberConfigData configData = (EmberConfigData) Style.EMBER.configData;
+        float pwr = (float) Math.max(1, Math.pow(power, configData.getGrowthRate()));
         if (isUser) {
 
-            playerAbilityState.player.getWorld().createExplosion(playerAbilityState.player, pwr, true, false);
+            playerAbilityState.player.getWorld().createExplosion(playerAbilityState.player, pwr, configData.getCauseFire(), false);
             return;
         }
 
-        int[] timer = {60};
+        int[] timer = {configData.getDetonateDelay()};
         Bukkit.getScheduler().runTaskLater(playerAbilityState.plugin, () -> {
-            playerAbilityState.player.getWorld().createExplosion(playerAbilityState.player.getLocation(), pwr, true, false);
+            playerAbilityState.player.getWorld().createExplosion(playerAbilityState.player.getLocation(), pwr, configData.getCauseFire(), false);
         }, timer[0]);
         Bukkit.getScheduler().runTaskTimer(playerAbilityState.plugin, task -> {
             playerAbilityState.player.getWorld().spawnParticle(Particle.FLAME, playerAbilityState.player.getLocation().add(0,1,0),3,0.5,0.5, 0.5,0);
@@ -98,6 +101,7 @@ public class EmberAbilityHandler extends AbstractAbilityHandler {
     @Override
     public void onAttacked(PlayerAbilityState playerAbilityState, EntityDamageByEntityEvent event) {
         playerAbilityState.sprintTrackerHandler.resetSprint();
+        playerAbilityState.plugin.actionBarListener.refreshActionBar(playerAbilityState);
     }
 
     /**
@@ -136,6 +140,18 @@ public class EmberAbilityHandler extends AbstractAbilityHandler {
         playerAbilityState.emberDataHandler.detonatedPlayer = victim;
         playerAbilityState.emberDataHandler.stopAbility(playerAbilityState.sprintTrackerHandler.getSprintBonusDamage());
         playerAbilityState.sprintTrackerHandler.resetSprint();
+        playerAbilityState.plugin.actionBarListener.refreshActionBar(playerAbilityState);
     }
 
+
+    /**
+     * produces the passive number that is displayed in actionbar
+     * @param playerAbilityState
+     * @return
+     */
+    @Override
+    public String getPassiveDisplay(PlayerAbilityState playerAbilityState) {
+
+        return String.valueOf((int) playerAbilityState.sprintTrackerHandler.getSprintBonusDamage());
+    }
 }

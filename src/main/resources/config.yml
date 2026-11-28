@@ -29,16 +29,75 @@ count-entities-hit: true
 
 # The section for configuring variables used in abilities
 #
+# cooldown: The cooldown of the ability in ticks (20 ticks = 1 second) (Cap : 100-6000)
+# enable : (values can be : true - false - force)
+#     true - enables the style if available
+#     false - disables style
+#     force - force enables the style even if it's not available
 
 abilities:
   storm:
     cooldown: 1200
+    enable: true
+    # ability range (in blocks) (Cap : 5-25)
+    range: 15
+    # ability damage (in percentage of max health) (Cap : 0.05-0.5)
+    damage: 0.25
+    # chained ability damage (in percentage of max health) (Cap : 0.05-0.5)
+    chain-damage: 0.15
+
+
+    # slow duration (in ticks) ( 20 ticks = 1 second ) (Cap : 20-200)
+    slow-duration: 60
+    # slow amplifier (in scalar) (Cap : -0.01 - -0.1)
+    slow-amplifier: -0.05
+
   phantom:
     cooldown: 1200
+    enable: true
+
+    # duration of phantom ability (in ticks) (Cap: 40-400 )
+    duration : 200
+    # duration of glow after phantom ability ends (in ticks) (Cap: 12-120)
+    glow-duration: 60
+    # duration of glow after phantom ability ends (when version is below 1.21.9) (in ticks) (Cap : 40-400)
+    legacy-glow-duration: 200
+    # damage nerf phantom has while being invisible (percentage) (Cap: 0.1-0.9)
+    damage-nerf-during-phantom: 0.5
+    # the interval between each afterimage phantom ability spawns (in ticks) (Cap : 20-100)
+    ping-interval: 50
+    # duration of the auto dodge state (in ticks) (Cap: 20-400)
+    passive-duration: 100
+    # how many hits required by the passive to proc (Cap : 2-10)
+    passive-hits-needed: 3
   ember:
     cooldown: 1200
+    enable: true
+
+    # speed increase during ability activation (in percentage) (Cap: 0-0.5)
+    speed-buff: 0.1
+    # duration of ability (in ticks) (20-600)
+    duration: 160
+    # growth rate of explosion power (exponent of charge) (Cap: 0.3-1)
+    growth-rate: 0.8
+    # charge limit of the passive (Cap: 2-30)
+    charge-limit: 5
+    # charge limit of the passive during ability (Cap: 5-60)
+    ability-charge-limit: 10
+    # cause fire
+    cause-fire: true
+    # passive rate at which the player gains charge (Cap : 1-50)
+    passive-rate: 20
+    # passive rate at which the player gains charge during ability (Cap : 1-50)
+    ability-passive-rate: 17
+    # detonate delay when a player plants a bomb into someone (in ticks) (Cap: 1-200)
+    detonate-delay: 60
+
+
+
   chrono:
     cooldown: 1200
+    enable: true
 
     # Ender Pearls cooldown when the player has the passive (in ticks) ( 10 ticks = 0.5 seconds ) (Cap : 1-20)
     ender-pearl-new-cooldown: 10
@@ -60,7 +119,7 @@ abilities:
 
   bulwark:
     cooldown: 1200
-
+    enable: true
     # reduces incoming damage when sneaking by a percentage (0.2 = 20%) (Cap : 0.05 - 0.4)
     sneaking-resistance: 0.2
     # when is the passive is used it increases slowness (in ticks) (Cap : 0-40)
@@ -84,6 +143,7 @@ abilities:
 
 
   confuser:
+    enable: true
     cooldown: 1200
     # range of the swap ability (in Blocks) (Cap : 1-100)
     range: 15
@@ -95,6 +155,7 @@ abilities:
     vertical-knockback-boost: 0.3
 
   slime:
+    enable: true
     cooldown: 1200
 
     # how much the player scale player is increased when they get the passive (in percentage) (Cap : 0.001-1)
@@ -126,6 +187,7 @@ abilities:
 
 
   trickster:
+    enable: true
     cooldown: 1200
 
 
@@ -133,6 +195,7 @@ abilities:
     range: 15
 
   leaper:
+    enable: true
     cooldown: 1200
 
     # how much to increase step height (in blocks) (Cap : 0.5-1.5)

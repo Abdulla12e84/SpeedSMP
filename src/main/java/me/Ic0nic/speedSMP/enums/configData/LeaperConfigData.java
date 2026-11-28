@@ -1,5 +1,6 @@
 package me.Ic0nic.speedSMP.enums.configData;
 
+import me.Ic0nic.speedSMP.SpeedSMP;
 import me.Ic0nic.speedSMP.enums.Messages;
 import me.Ic0nic.speedSMP.enums.Sounds;
 import org.bukkit.configuration.ConfigurationSection;
@@ -23,8 +24,8 @@ public class LeaperConfigData extends AbstractConfigData {
      * @param config The configuration section to be used for loading
      */
     @Override
-    public void load(ConfigurationSection config) {
-        super.load(config);
+    public void load(ConfigurationSection config, SpeedSMP plugin) {
+        super.load(config, plugin);
 
         stepHeightIncrease = Math.clamp(config.getDouble("step-height-increase", stepHeightIncrease), 0.5, 1.5);
         safeFallIncrease = Math.clamp(config.getDouble("safe-fall-increase",safeFallIncrease), 1, 100);

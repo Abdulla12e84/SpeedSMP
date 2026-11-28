@@ -116,4 +116,12 @@ public abstract class AbstractAbilityHandler {
 
     }
 
+    /**
+     * produces the passive number that is displayed in actionbar
+     * @param playerAbilityState
+     * @return
+     */
+    public String getPassiveDisplay(PlayerAbilityState playerAbilityState) {
+        return "";
+    }
 }
