@@ -9,7 +9,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
-import org.bukkit.event.Listener;
+
 import org.bukkit.scheduler.BukkitRunnable;
 
 import java.io.File;
@@ -19,22 +19,22 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.UUID;
 
-public class ActionBarListener implements Listener {
+public class ActionBarListener {
 
     public SpeedSMP plugin;
     public static boolean enabled = true;
 
     private static final HashMap<UUID, ActionBarDisplay> lastCycleMessage = new HashMap<>();
     private final HashMap<UUID, Double> phantomDodgeTimers = new HashMap<>();
-    private int cooldownTickCounter = 0;
     private final MiniMessage miniMessage = MiniMessage.miniMessage();
 
     private File actionBarFile;
     FileConfiguration actionBarConfig;
     YamlConfiguration defaultActionBarConfig;
 
-    private final StyleData phantomStyleData, stormStyleData, emberStyleData;
-    private String trueSlownessIcon, falseSlownessIcon;
+    private final StyleData phantomStyleData, stormStyleData, emberStyleData, chronoStyleData, bulwarkStyleData, confuserStyleData, slimeStyleData, tricksterStyleData, leaperStyleData;
+    private String trueSlownessIcon;
+    public String falseSlownessIcon;
 
     public ActionBarListener(SpeedSMP plugin) {
         this.plugin = plugin;
@@ -44,6 +44,12 @@ public class ActionBarListener implements Listener {
         phantomStyleData = new StyleData(Style.PHANTOM,this);
         stormStyleData = new StyleData(Style.STORM,this);
         emberStyleData = new StyleData(Style.EMBER,this);
+        chronoStyleData = new StyleData(Style.CHRONO, this);
+        confuserStyleData = new StyleData(Style.CONFUSER, this);
+        bulwarkStyleData = new StyleData(Style.BULWARK, this);
+        slimeStyleData = new StyleData(Style.SLIME, this);
+        tricksterStyleData = new StyleData(Style.TRICKSTER, this);
+        leaperStyleData = new StyleData(Style.LEAPER, this);
         defaultActionBarConfig = YamlConfiguration.loadConfiguration(new InputStreamReader(plugin.getResource("actionbar.yml")));
         reloadActionBarConfig();
     }
@@ -76,118 +82,115 @@ public class ActionBarListener implements Listener {
         phantomStyleData.load();
         stormStyleData.load();
         emberStyleData.load();
+        chronoStyleData.load();
+        confuserStyleData.load();
+        bulwarkStyleData.load();
+        slimeStyleData.load();
+        tricksterStyleData.load();
+        leaperStyleData.load();
+
         trueSlownessIcon = actionBarConfig.getString("styles.storm.icons.true_slowness_icon", "❄");
         falseSlownessIcon = actionBarConfig.getString("styles.storm.icons.false_slowness_icon", "❌");
     }
 
     public void start() {
-        new BukkitRunnable() {
-            @Override
-            public void run() {
-                if (!enabled) return;
+        Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+            if (!enabled) return;
 
-                cooldownTickCounter++;
-                boolean shouldUpdateCooldown = (cooldownTickCounter >= 10);
-                if (shouldUpdateCooldown) {
-                    cooldownTickCounter = 0;
-                }
 
-                PlayerAbilityState playerAbilityState;
-
-                for (Player player : Bukkit.getOnlinePlayers()) {
-                    playerAbilityState = plugin.abilityManager.getPlayerAbilityState(player);
-                    Style playerStyle = playerAbilityState.getStyle();
-
-                    int speedLevel = playerAbilityState.getSpeed();
-                    String romanSpeed = convertToRoman(speedLevel);
-
-                    boolean hasCooldown = playerAbilityState.isUltimateCooldownActive();
-                    boolean isPassiveReady = (speedLevel >= plugin.configManager.passiveLevelRequirement());
-                    boolean hasRequiredLevelForAbility = (speedLevel >= plugin.configManager.ultimateLevelRequirement());
-                    boolean isAbilityReady = hasRequiredLevelForAbility && !hasCooldown;
-
-                    StyleData styleData = phantomStyleData;
-                    if (playerStyle == Style.STORM) {
-                        styleData = stormStyleData;
-                    } else if (playerStyle == Style.EMBER) {
-                        styleData = emberStyleData;
-                    }
-
-                    String selectedFormat;
-                    if (!isPassiveReady) {
-                        selectedFormat = styleData.INACTIVE_PASSIVE_FORMAT;
-                    } else if (!hasRequiredLevelForAbility) {
-
-                        selectedFormat = styleData.INACTIVE_ABILITY_FORMAT;
-                    } else {
-
-                        selectedFormat = styleData.FORMAT;
-                    }
-
-                    if (selectedFormat == null) {
-                        selectedFormat = "%speed% | %passive_num% %passive_icon% | %cooldown_icons% %ability_icon%";
-                    }
-
-                    String passiveNum="";
-
-                    if (playerStyle == Style.PHANTOM) {
-                        double currentDodgeSeconds = 0.0;
-                        if (playerAbilityState.autoDodgeHandler.hasAutoDodge()) {
-                            if (!phantomDodgeTimers.containsKey(player.getUniqueId())) {
-                                phantomDodgeTimers.put(player.getUniqueId(), 5.0);
-                            }
-                            double timeLeft = phantomDodgeTimers.get(player.getUniqueId());
-                            if (timeLeft > 0.0) {
-                                currentDodgeSeconds = timeLeft;
-                                phantomDodgeTimers.put(player.getUniqueId(), Math.max(0.0, timeLeft - 0.1));
-                            }
-                        } else {
-                            phantomDodgeTimers.remove(player.getUniqueId());
-                        }
-
-                        passiveNum = String.format("%.1f", currentDodgeSeconds);
-                    } else if (playerStyle == Style.EMBER) {
-                        passiveNum = String.valueOf((int) playerAbilityState.sprintTrackerHandler.getSprintBonusDamage());
-                    } else if (playerStyle == Style.STORM) {
-                        int slownessLevel = playerAbilityState.slowStackCounter.getLastSlowedPlayerEffect();
-                        passiveNum = slownessLevel >0 ? slownessLevel+"" : falseSlownessIcon;
-                    }
-
-                    String passiveIcon = styleData.PASSIVE_ICON;
-                    String activeAbilityIcon = styleData.ACTIVE_ABILITY;
-                    String inactiveAbilityIcon = styleData.INACTIVE_ABILITY;
-                    String inactiveCooldownIcon = styleData.INACTIVE_COOLDOWN;
-                    String chargedCooldownIcon = styleData.CHARGED_COOLDOWN;
-
-                    String cooldownIcon = hasCooldown ? getStyleCooldownSymbol(playerStyle,playerAbilityState, styleData.COOLDOWN_ANIMATIONS, shouldUpdateCooldown)
-                            : (hasRequiredLevelForAbility ? chargedCooldownIcon : inactiveCooldownIcon);
-                    String abilityIcon = isAbilityReady ? activeAbilityIcon : inactiveAbilityIcon;
-
-                    String finalBarText = selectedFormat
-                            .replace("%speed%", romanSpeed)
-                            .replace("%passive_num%", passiveNum)
-                            .replace("%passive_icon%", passiveIcon)
-                            .replace("%cooldown_icons%", cooldownIcon)
-                            .replace("%ability_icon%", abilityIcon);
-
-                    ActionBarDisplay lastCycle = lastCycleMessage.get(player.getUniqueId());
-                    if (lastCycle == null || !lastCycle.format().equals(finalBarText)) {
-                        lastCycle = new ActionBarDisplay(finalBarText, miniMessage.deserialize(finalBarText));
-                        lastCycleMessage.put(player.getUniqueId(), lastCycle);
-                    }
-
-                    player.sendActionBar(lastCycle.display());
-                }
+            for (Player player : Bukkit.getOnlinePlayers()) {
+                refreshActionBar(plugin.abilityManager.getPlayerAbilityState(player));
             }
-        }.runTaskTimer(plugin, 0L, plugin.configManager.actionBarUpdate());
+        }, 0L, plugin.configManager.actionBarUpdate());
+
     }
 
-    private String getStyleCooldownSymbol(Style style, PlayerAbilityState PAS, List<String> cooldownIcons, boolean updatePercentage) {
+
+    public void refreshActionBar(PlayerAbilityState playerAbilityState) {
+        if (!enabled) return;
+        Player player = playerAbilityState.player;
+        Style playerStyle = playerAbilityState.getStyle();
+
+        int speedLevel = playerAbilityState.getSpeed();
+        String romanSpeed = convertToRoman(speedLevel);
+
+        boolean hasCooldown = playerAbilityState.cooldown.isUltimateCooldownActive();
+        boolean isPassiveReady = playerAbilityState.isPassiveUnlocked();
+        boolean hasRequiredLevelForAbility = (speedLevel >= plugin.configManager.ultimateLevelRequirement());
+        boolean isAbilityReady = hasRequiredLevelForAbility && !hasCooldown;
+
+        StyleData styleData = getStyleData(playerStyle);
+
+        String selectedFormat;
+        if (!isPassiveReady) {
+            selectedFormat = styleData.INACTIVE_PASSIVE_FORMAT;
+        } else if (!hasRequiredLevelForAbility) {
+
+            selectedFormat = styleData.INACTIVE_ABILITY_FORMAT;
+        } else {
+
+            selectedFormat = styleData.FORMAT;
+        }
+
+        if (selectedFormat == null) {
+            selectedFormat = "%speed% | %passive_num% %passive_icon% | %cooldown_icons% %ability_icon%";
+        }
+
+        String passiveNum= playerStyle.abilityHandler.getPassiveDisplay(playerAbilityState);
+
+        String passiveIcon = styleData.PASSIVE_ICON;
+        String activeAbilityIcon = styleData.ACTIVE_ABILITY;
+        String inactiveAbilityIcon = styleData.INACTIVE_ABILITY;
+        String inactiveCooldownIcon = styleData.INACTIVE_COOLDOWN;
+        String chargedCooldownIcon = styleData.CHARGED_COOLDOWN;
+
+        String cooldownIcon = hasCooldown ? getStyleCooldownSymbol(playerStyle,playerAbilityState, styleData.COOLDOWN_ANIMATIONS)
+                : (hasRequiredLevelForAbility ? chargedCooldownIcon : inactiveCooldownIcon);
+        String abilityIcon = isAbilityReady ? activeAbilityIcon : inactiveAbilityIcon;
+
+        String finalBarText = selectedFormat
+                .replace("%speed%", romanSpeed)
+                .replace("%passive_num%", passiveNum)
+                .replace("%passive_icon%", passiveIcon)
+                .replace("%cooldown_icons%", cooldownIcon)
+                .replace("%ability_icon%", abilityIcon);
+
+        ActionBarDisplay lastCycle = lastCycleMessage.get(player.getUniqueId());
+        if (lastCycle == null || !lastCycle.format().equals(finalBarText)) {
+            lastCycle = new ActionBarDisplay(finalBarText, miniMessage.deserialize(finalBarText));
+            lastCycleMessage.put(player.getUniqueId(), lastCycle);
+        }
+
+        player.sendActionBar(lastCycle.display());
+    }
+
+    private StyleData getStyleData(Style style) {
+        if (style == Style.STORM) {
+            return stormStyleData;
+        } else if (style == Style.EMBER) {
+            return emberStyleData;
+        } else if (style == Style.CHRONO) {
+            return chronoStyleData;
+        } else if (style == Style.CONFUSER) {
+            return confuserStyleData;
+        } else if (style == Style.BULWARK) {
+            return bulwarkStyleData;
+        } else if (style == Style.SLIME) {
+            return slimeStyleData;
+        } else if (style == Style.TRICKSTER) {
+            return tricksterStyleData;
+        } else if (style == Style.LEAPER) {
+            return leaperStyleData;
+        }
+        return phantomStyleData;
+    }
+
+    private String getStyleCooldownSymbol(Style style, PlayerAbilityState PAS, List<String> cooldownIcons) {
 
         if (cooldownIcons.isEmpty()) {
             return "\ue491";
         }
-        double ticksPassed = PAS.getUltimateCooldown();
+        double ticksPassed = PAS.cooldown.getUltimateCooldown();
 
         double percentage = 1-  (ticksPassed/style.configData.getCooldown());
 

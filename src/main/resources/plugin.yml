@@ -12,6 +12,9 @@ commands:
   speedsmp:
 
 
+softdepend:
+  - packetevents
+
 permissions:
   speedsmp.set:
     description: Allow setting player speed

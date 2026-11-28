@@ -38,6 +38,8 @@ public class UpdateNotifier implements Listener {
             link = json.get("url").getAsString();
             notes = json.get("notes").getAsString();
             plugin.getLogger().info("New version " + latest + " is out: " + link);
+
+
         } catch (Exception e) {
             plugin.getLogger().warning("Update check failed: " + e.getMessage());
         }

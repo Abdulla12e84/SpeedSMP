@@ -3,6 +3,8 @@ package me.Ic0nic.speedSMP.enums.abilityHandlers;
 import me.Ic0nic.speedSMP.SpeedSMP;
 import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
 import me.Ic0nic.speedSMP.enums.Messages;
+import me.Ic0nic.speedSMP.enums.configData.StormConfigData;
+import me.Ic0nic.speedSMP.enums.Style;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Particle;
@@ -11,6 +13,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 
@@ -20,13 +23,18 @@ import org.bukkit.util.Vector;
  */
 public class StormAbilityHandler extends AbstractAbilityHandler {
     @Override
-    public boolean ultimateAbility(Player player, SpeedSMP plugin) {
+    public boolean ultimateAbility(PlayerAbilityState playerAbilityState) {
+        StormConfigData configData = (StormConfigData) Style.STORM.configData;
+
+        Player player = playerAbilityState.player;
+        SpeedSMP plugin = playerAbilityState.plugin;
+
         LivingEntity entity = null;
-        boolean isChained = plugin.abilityManager.getPlayerAbilityState(player).getUltimateCooldown() <= 30;
+        boolean isChained = plugin.abilityManager.getPlayerAbilityState(player).cooldown.getUltimateCooldown() <= 30;
         double closestAngle = plugin.configManager.stormUltimateAngleTolerance();
         if (isChained) closestAngle = plugin.configManager.stormUltimateChainedAngleTolerance();
 
-        for (Entity current : player.getNearbyEntities(15, 15, 15)) {
+        for (Entity current : player.getNearbyEntities(configData.getRange(), configData.getRange(), configData.getRange())) {
             if (!(current instanceof LivingEntity)) continue;
             Vector toTarget = current.getLocation().toVector().subtract(player.getLocation().toVector()).normalize();
             Vector lookDir = player.getLocation().getDirection();
@@ -43,19 +51,22 @@ public class StormAbilityHandler extends AbstractAbilityHandler {
         }
 
         Location loc = player.getLocation();
+
         loc.set(entity.getLocation().x(), entity.getLocation().y(), entity.getLocation().z());
+        loc.subtract(entity.getLocation().toVector().subtract(player.getLocation().toVector()).normalize());
         player.teleport(loc);
         player.getWorld().strikeLightningEffect(entity.getLocation());
         Vector knockbackVec = null;
         playKnockbackPathEffect(entity, knockbackVec, plugin);
 
+
+        playerAbilityState.stormDamageBypass =true;
         if (isChained) {
-            entity.setHealth(Math.max(0, entity.getHealth() - (entity.getAttribute(Attribute.MAX_HEALTH).getValue() * 0.15)));
+            entity.damage(entity.getAttribute(Attribute.MAX_HEALTH).getValue() * configData.getChainedDamage(), player);
         } else {
-            entity.setHealth(Math.max(0, entity.getHealth() - (entity.getAttribute(Attribute.MAX_HEALTH).getValue() * 0.25)));
+            entity.damage(entity.getAttribute(Attribute.MAX_HEALTH).getValue() * configData.getDamage(), player);
         }
 
-        entity.damage(0.1, player);
 
         float yaw = (float) Math.toRadians(loc.getYaw() + (Math.random() * 180 - 90));
         knockbackVec = new Vector(-Math.sin(yaw), 1, Math.cos(yaw));
@@ -123,9 +134,41 @@ public class StormAbilityHandler extends AbstractAbilityHandler {
      */
     @Override
     public void onAttack(PlayerAbilityState playerAbilityState, EntityDamageByEntityEvent event) {
-        if (event.getEntity() instanceof Player victim) {
-            playerAbilityState.plugin.abilityManager.applySlowness(victim);
-            playerAbilityState.slowStackCounter.updateLastSlowedPlayer(victim);
-        }
+        if (!(event.getEntity() instanceof Player victim)) return;
+        playerAbilityState.plugin.abilityManager.applySlowness(victim);
+        playerAbilityState.slowStackCounter.updateLastSlowedPlayer(victim);
+        playerAbilityState.plugin.actionBarListener.refreshActionBar(playerAbilityState);
+
+
+    }
+
+
+    /**
+     * changes damage to true damage when attacked by a storm ability
+     *
+     * @param playerAbilityState The attacker
+     * @param event The damage event
+     */
+    @Override
+    public void onAttemptsAttack(PlayerAbilityState playerAbilityState, EntityDamageByEntityEvent event) {
+        if (!playerAbilityState.stormDamageBypass) return;
+
+        event.setDamage(EntityDamageEvent.DamageModifier.ARMOR, 0);
+        event.setDamage(EntityDamageEvent.DamageModifier.MAGIC, 0);
+
+
+
+        playerAbilityState.stormDamageBypass = false;
+    }
+
+    /**
+     * produces the passive number that is displayed in actionbar
+     * @param playerAbilityState
+     * @return
+     */
+    @Override
+    public String getPassiveDisplay(PlayerAbilityState playerAbilityState) {
+        int slownessLevel = playerAbilityState.slowStackCounter.getLastSlowedPlayerEffect();
+        return slownessLevel >0 ? slownessLevel+"" : playerAbilityState.plugin.actionBarListener.falseSlownessIcon;
     }
 }

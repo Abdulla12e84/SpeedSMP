@@ -1,23 +1,25 @@
 package me.Ic0nic.speedSMP.abilityHandlers;
 
+import com.destroystokyo.paper.event.entity.EntityKnockbackByEntityEvent;
 import me.Ic0nic.speedSMP.SpeedSMP;
-import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.AutoDodgeHandler;
-import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.DoubleSpeedHandler;
-import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.SlownessStackCounter;
-import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.SprintTrackerHandler;
+import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.*;
 import me.Ic0nic.speedSMP.enums.Messages;
 import me.Ic0nic.speedSMP.enums.Sounds;
 import me.Ic0nic.speedSMP.enums.Style;
+import me.Ic0nic.speedSMP.enums.abilityHandlers.EmberAbilityHandler;
 import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.Zombie;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.ProjectileLaunchEvent;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Random;
-import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * A playerAbilityState is an object that holds all player related values and methods for a player
@@ -37,18 +39,28 @@ public class PlayerAbilityState {
     public final AutoDodgeHandler autoDodgeHandler = new AutoDodgeHandler(this);
     public final SlownessStackCounter slowStackCounter = new SlownessStackCounter(this);
     public final SprintTrackerHandler sprintTrackerHandler = new SprintTrackerHandler(this);
-    public final DoubleSpeedHandler doubleSpeedHandler = new DoubleSpeedHandler(this);
+    public final EmberDataHandler emberDataHandler = new EmberDataHandler(this);
+    public final BulwarkTankSlownessHandler bulwarkTankSlownessHandler = new BulwarkTankSlownessHandler(this);
+    public final SlimeSizeHandler slimeSizeHandler;
+    public final Cooldown cooldown = new Cooldown(this);
+    public boolean stormDamageBypass = false;
+    public final ArrayList<Zombie> summonedZombies = new ArrayList<>();
 
-    private AtomicInteger ultimateCooldown ;
     private int lastChainedAttack = -1;
-    public boolean doubleSpeed;
+    public Player lastAttackedPlayer;
 
     public PlayerAbilityState(Player player, SpeedSMP plugin) {
         this.player = player;
         this.plugin = plugin;
-        doubleSpeed = false;
         speed = 0;
         style = Style.EMBER;
+
+        slimeSizeHandler = new SlimeSizeHandler(this);
+        if (isPassiveUnlocked()) {
+            style.abilityHandler.onStyleEquip(this);
+        }
+
+
     }
 
 
@@ -60,8 +72,20 @@ public class PlayerAbilityState {
      */
     public boolean setSpeed(int speed) {
         if (speed < plugin.configManager.minLevel() || speed > plugin.configManager.maxLevel()) return false;
+        boolean wasPassiveUnlocked = isPassiveUnlocked();
         this.speed = speed;
         updateSpeed();
+        boolean isPassiveUnlocked = isPassiveUnlocked();
+
+        if (wasPassiveUnlocked != isPassiveUnlocked) {
+            if (isPassiveUnlocked) {
+                style.abilityHandler.onStyleUnequip(this);
+                style.abilityHandler.onStyleEquip(this);
+            } else {
+                style.abilityHandler.onStyleUnequip(this);
+            }
+        }
+
         return true;
     }
 
@@ -79,22 +103,23 @@ public class PlayerAbilityState {
      *
      */
     public void updateSpeed() {
+        slimeSizeHandler.clean();
         AttributeInstance speedAttr = player.getAttribute(Attribute.MOVEMENT_SPEED);
         if (speedAttr == null) return;
 
         speedAttr.removeModifier(PlayerAbilityState.speedModifierKey);
         speedAttr.removeModifier(SlownessStackCounter.slownessModifierKey);
-        speedAttr.removeModifier(DoubleSpeedHandler.doubleSpeedKey);
+        speedAttr.removeModifier(EmberAbilityHandler.key);
 
         speedAttr.addModifier(new AttributeModifier(speedModifierKey, plugin.configManager.speedPerLevel() * speed, AttributeModifier.Operation.ADD_SCALAR));
         speedAttr.addModifier(new AttributeModifier(SlownessStackCounter.slownessModifierKey, slowStackCounter.getAppliedSlowness(), AttributeModifier.Operation.ADD_SCALAR));
-        if (doubleSpeedHandler.hasDoubleSpeedOn()) {
-            speedAttr.addModifier(new AttributeModifier(DoubleSpeedHandler.doubleSpeedKey, 1 , AttributeModifier.Operation.MULTIPLY_SCALAR_1));
-        }
+        /*if (emberDataHandler.hasSpeedBuffOn()) {
+            speedAttr.addModifier(new AttributeModifier(EmberDataHandler.key, 1 , AttributeModifier.Operation.MULTIPLY_SCALAR_1));
+        }*/
 
 
 
-        //speedAttr.setBaseValue(0.1* (1 + (plugin.configManager.speedPerLevel() * (speed * (doubleSpeedHandler.hasDoubleSpeedOn()?2:1)))-slowStackCounter.getAppliedSlowness()));
+        //speedAttr.setBaseValue(0.1* (1 + (plugin.configManager.speedPerLevel() * (speed * (emberDataHandler.hasDoubleSpeedOn()?2:1)))-slowStackCounter.getAppliedSlowness()));
     }
 
 
@@ -105,7 +130,11 @@ public class PlayerAbilityState {
      * @return if the style has successfully been changed
      */
     public boolean setStyle(Style style) {
+        if (isPassiveUnlocked())
+            this.style.abilityHandler.onStyleUnequip(this);
         this.style = style;
+        if (isPassiveUnlocked())
+            this.style.abilityHandler.onStyleEquip(this);
         return true;
     }
 
@@ -123,46 +152,27 @@ public class PlayerAbilityState {
      * Rerolls the player's style randomly
      */
     public void rerollStyle() {
-        Style style = Style.values()[(new Random()).nextInt(Style.values().length)];
-        setStyle(style);
+        ArrayList<Style> styles = new ArrayList<>(Arrays.asList(Style.values()));
+        styles.removeIf(s -> !s.isEnabled());
+        setStyle(styles.get(new Random().nextInt(styles.size())));
     }
 
 
 
-    public void setUltimateCooldown() {
-        if (ultimateCooldown == null)
-            ultimateCooldown = new AtomicInteger(Bukkit.getCurrentTick());
-        else
-            ultimateCooldown.set(Bukkit.getCurrentTick());
-    }
 
-    public boolean isUltimateCooldownActive() {
-
-        if (ultimateCooldown == null) return false;
-
-        return Bukkit.getCurrentTick()-ultimateCooldown.get() <= getStyle().configData.getCooldown();
-    }
 
     public boolean canChainAttack() {
-        if (lastChainedAttack != ultimateCooldown.get()) return false;
+        if (lastChainedAttack != cooldown.getUltimateCooldownStart()) return false;
         lastChainedAttack = -1;
-        int ultimateCooldownWindow = getUltimateCooldown();
+        int ultimateCooldownWindow = cooldown.getUltimateCooldown();
         return getStyle() == Style.STORM && ultimateCooldownWindow <= 30 && ultimateCooldownWindow > 5;
     }
     public void setChainAttack(int tick) {
         lastChainedAttack = tick;
     }
 
-    public int getUltimateCooldown() {
-        if (ultimateCooldown == null) return 1201;
 
-        return Bukkit.getCurrentTick()-ultimateCooldown.get();
-    }
 
-    public double getUltimateCooldownRemaining() {
-        if (ultimateCooldown == null) return 0;
-        return Math.floor((getStyle().configData.getCooldown()-(Bukkit.getCurrentTick()-ultimateCooldown.get()))/2.)/10;
-    }
 
     /**
      * attempts to activate player ultimate
@@ -174,10 +184,10 @@ public class PlayerAbilityState {
             return false;
         }
 
-        if (isUltimateCooldownActive()) {
+        if (cooldown.isUltimateCooldownActive()) {
             if (canChainAttack()) {
 
-                Style.STORM.abilityHandler.ultimateAbility(player, plugin);
+                Style.STORM.abilityHandler.ultimateAbility(this);
                 return true;
             }
             plugin.sendMessage(player, Messages.ULTIMATE_COOLDOWN, null);
@@ -185,17 +195,19 @@ public class PlayerAbilityState {
             return false;
         }
 
-
         Style style = getStyle();
-        if (style.abilityHandler.ultimateAbility(player, plugin)) {
-            plugin.sendMessage(player, style.configData.getUltimateMessage(), null);
+        if (style.abilityHandler.ultimateAbility(this)) {
+            if (style.sendAutomaticAbilityMessage)
+                plugin.sendMessage(player, style.configData.getUltimateMessage(), null);
+        } else {
+            return false;
         }
 
         if (plugin.soundsManager != null) {
             plugin.soundsManager.playSound(player, style.configData.getUltimateSound());
         }
 
-        setUltimateCooldown();
+        cooldown.setUltimateCooldown();
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             plugin.sendMessage(player, Messages.ULTIMATE_COOLDOWN_ENDED, null);
             plugin.playSound(player, Sounds.READY_ULTIMATE);
@@ -205,11 +217,17 @@ public class PlayerAbilityState {
     }
 
 
+    public boolean isPassiveUnlocked() {
+        return getSpeed() >= plugin.configManager.passiveLevelRequirement();
+    }
+
+
     /**
      * Calls when the player attacks another entity and redirects it to the player's style ability handler method
      * @param event The damage event
      */
-    public void onAttack( EntityDamageByEntityEvent event) {
+    public void onAttack(EntityDamageByEntityEvent event) {
+        if (!isPassiveUnlocked()) return;
         getStyle().abilityHandler.onAttack(this, event);
     }
 
@@ -218,6 +236,7 @@ public class PlayerAbilityState {
      * @param event The damage event
      */
     public void onAttacked(EntityDamageByEntityEvent event) {
+        if (!isPassiveUnlocked()) return;
         getStyle().abilityHandler.onAttacked(this, event);
     }
 
@@ -226,6 +245,7 @@ public class PlayerAbilityState {
      * @param event The damage event
      */
     public void onAttemptsAttack(EntityDamageByEntityEvent event) {
+        if (!isPassiveUnlocked()) return;
         getStyle().abilityHandler.onAttemptsAttack(this, event);
 
     }
@@ -236,7 +256,38 @@ public class PlayerAbilityState {
      * @param event The damage event
      */
     public void onAttemptsAttacked( EntityDamageByEntityEvent event) {
+        if (!isPassiveUnlocked()) return;
         getStyle().abilityHandler.onAttemptsAttacked(this, event);
     }
+
+
+    /**
+     * Calls when a player attempts throws a projectile and redirects it to the player's style ability handler method
+     * @param event The projectile launch event
+     */
+    public void onAttemptsLaunchProjectile(ProjectileLaunchEvent event) {
+        if (!isPassiveUnlocked()) return;
+        getStyle().abilityHandler.onAttemptsProjectileLaunch(this, event);
+
+    }
+
+    /**
+     * Calls when the player leaves. It properly closes the playerAbilityState
+     */
+    public void onPlayerLeave() {
+        if (!isPassiveUnlocked()) return;
+        style.abilityHandler.onStyleUnequip(this);
+    }
+
+
+    /**
+     * Calls when a player is attempted to get knockbacked by another player and redirects it to the player's style ability handler method
+     * @param event knockback event
+     */
+    public void onAttemptsKnockbacked(EntityKnockbackByEntityEvent event) {
+        if (!isPassiveUnlocked()) return;
+        style.abilityHandler.onAttemptsKnockbacked(this, event);
+    }
+
 }
 

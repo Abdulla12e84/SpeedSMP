@@ -1,6 +1,8 @@
 package me.Ic0nic.speedSMP.abilityHandlers.stateComponents;
 
 import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
+import me.Ic0nic.speedSMP.enums.Style;
+import me.Ic0nic.speedSMP.enums.configData.PhantomConfigData;
 import me.Ic0nic.speedSMP.records.HitCount;
 import org.bukkit.Bukkit;
 import org.bukkit.Particle;
@@ -26,6 +28,7 @@ public class AutoDodgeHandler {
 
 
     private boolean autoDodgeActive ;
+    private int autoDodgeEnd = -1;
 
     private HitCount lastHit;
 
@@ -48,10 +51,18 @@ public class AutoDodgeHandler {
      * start auto dodge ability for 5 secs (100 ticks)
      */
     public void addAutoDodge() {
-        AtomicInteger remaining = new AtomicInteger(100);
+        PhantomConfigData configData = (PhantomConfigData) Style.PHANTOM.configData;
+        AtomicInteger remaining = new AtomicInteger(configData.getPassiveDuration());
         autoDodgeActive = true;
+        autoDodgeEnd = Bukkit.getCurrentTick() + configData.getPassiveDuration();
         BossBar bar = Bukkit.createBossBar("Dodge Ready",  BarColor.PURPLE, BarStyle.SOLID);
         bar.addPlayer(playerAbilityState.player);
+
+        playerAbilityState.plugin.actionBarListener.refreshActionBar(playerAbilityState);
+        // update action bar alternating (every 2 ticks)
+        boolean[] update = {true};
+
+
         Bukkit.getScheduler().runTaskTimer(playerAbilityState.plugin, task -> {
             if (remaining.decrementAndGet() == 0 || !autoDodgeActive) {
                 autoDodgeActive=false;
@@ -60,6 +71,13 @@ public class AutoDodgeHandler {
             }
             bar.setProgress(remaining.get()/100.);
             playerAbilityState.player.getWorld().spawnParticle(Particle.ASH, playerAbilityState.player.getLocation().add(0,1,0), 10, 0.5, 0.5, 0.5);
+
+            update[0] = !update[0];
+
+            if (update[0]) {
+                playerAbilityState.plugin.actionBarListener.refreshActionBar(playerAbilityState);
+            }
+
         },0L, 1L);
     }
 
@@ -69,7 +87,8 @@ public class AutoDodgeHandler {
      *
      */
     public void incrementHitCount() {
-        if (!hasAutoDodge() && playerAbilityState.getUltimateCooldown() > 200) {
+        PhantomConfigData configData = (PhantomConfigData) Style.PHANTOM.configData;
+        if (!hasAutoDodge() && playerAbilityState.cooldown.getUltimateCooldown() > configData.getDuration()) {
             if (lastHit == null)
                 lastHit = new HitCount(0, -1);
 
@@ -77,7 +96,7 @@ public class AutoDodgeHandler {
 
                 lastHit = new HitCount(1, Bukkit.getCurrentTick());
             } else {
-                if (lastHit.hitNum() == 2) {
+                if (lastHit.hitNum() == configData.getPassiveHitsNeeded()-1) {
                     addAutoDodge();
 
                     lastHit =  null;
@@ -89,5 +108,11 @@ public class AutoDodgeHandler {
 
             }
         }
+    }
+
+    public double getRemainingTime() {
+        if (Bukkit.getCurrentTick() > autoDodgeEnd) return 0;
+
+        return (autoDodgeEnd - Bukkit.getCurrentTick()) /20d;
     }
 }
