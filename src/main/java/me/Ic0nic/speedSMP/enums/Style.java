@@ -30,4 +30,8 @@ public enum Style {
     }
 
 
+    public boolean isEnabled() {
+        return this.configData.getEnabled();
+    }
+
 }

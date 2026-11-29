@@ -7,6 +7,7 @@ import me.Ic0nic.speedSMP.enums.Messages;
 import me.Ic0nic.speedSMP.enums.Sounds;
 import me.Ic0nic.speedSMP.enums.Style;
 import me.Ic0nic.speedSMP.managers.worldGuard.WorldGuardManager;
+import me.Ic0nic.speedSMP.enums.abilityHandlers.EmberAbilityHandler;
 import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
@@ -20,8 +21,8 @@ import org.bukkit.event.entity.ProjectileLaunchEvent;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Arrays;
 import java.util.Random;
-import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * A playerAbilityState is an object that holds all player related values and methods for a player
@@ -48,7 +49,7 @@ public class PlayerAbilityState {
     public final AutoDodgeHandler autoDodgeHandler = new AutoDodgeHandler(this);
     public final SlownessStackCounter slowStackCounter = new SlownessStackCounter(this);
     public final SprintTrackerHandler sprintTrackerHandler = new SprintTrackerHandler(this);
-    public final DoubleSpeedHandler doubleSpeedHandler = new DoubleSpeedHandler(this);
+    public final EmberDataHandler emberDataHandler = new EmberDataHandler(this);
     public final BulwarkTankSlownessHandler bulwarkTankSlownessHandler = new BulwarkTankSlownessHandler(this);
     public final SlimeSizeHandler slimeSizeHandler;
     public final Cooldown cooldown = new Cooldown(this);
@@ -118,17 +119,17 @@ public class PlayerAbilityState {
 
         speedAttr.removeModifier(PlayerAbilityState.speedModifierKey);
         speedAttr.removeModifier(SlownessStackCounter.slownessModifierKey);
-        speedAttr.removeModifier(DoubleSpeedHandler.doubleSpeedKey);
+        
 
 
         if (flags.get(WorldGuardManager.Flag.SPEED)) {
             speedAttr.addModifier(new AttributeModifier(speedModifierKey, plugin.configManager.speedPerLevel() * speed, AttributeModifier.Operation.ADD_SCALAR));
-            if (doubleSpeedHandler.hasDoubleSpeedOn()) {
-                speedAttr.addModifier(new AttributeModifier(DoubleSpeedHandler.doubleSpeedKey, 1, AttributeModifier.Operation.MULTIPLY_SCALAR_1));
-            }
         }
         speedAttr.addModifier(new AttributeModifier(SlownessStackCounter.slownessModifierKey, slowStackCounter.getAppliedSlowness(), AttributeModifier.Operation.ADD_SCALAR));
     }
+        /*if (emberDataHandler.hasSpeedBuffOn()) {
+            speedAttr.addModifier(new AttributeModifier(EmberDataHandler.key, 1 , AttributeModifier.Operation.MULTIPLY_SCALAR_1));
+        }*/
 
 
     private boolean passiveAllowedCached = true;
@@ -164,8 +165,9 @@ public class PlayerAbilityState {
      * Rerolls the player's style randomly
      */
     public void rerollStyle() {
-        Style style = Style.values()[(new Random()).nextInt(Style.values().length)];
-        setStyle(style);
+        ArrayList<Style> styles = new ArrayList<>(Arrays.asList(Style.values()));
+        styles.removeIf(s -> !s.isEnabled());
+        setStyle(styles.get(new Random().nextInt(styles.size())));
     }
 
 

@@ -4,7 +4,7 @@ import com.destroystokyo.paper.event.entity.EntityKnockbackByEntityEvent;
 import me.Ic0nic.speedSMP.SpeedSMP;
 import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
 import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.BulwarkTankSlownessHandler;
-import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.DoubleSpeedHandler;
+import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.EmberDataHandler;
 import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.SlownessStackCounter;
 import me.Ic0nic.speedSMP.enums.Style;
 import me.Ic0nic.speedSMP.enums.abilityHandlers.SlimeAbilityHandler;
@@ -67,7 +67,7 @@ public class AbilityManager implements Listener {
 
         speedAttr.removeModifier(PlayerAbilityState.speedModifierKey);
         speedAttr.removeModifier(SlownessStackCounter.slownessModifierKey);
-        speedAttr.removeModifier(DoubleSpeedHandler.doubleSpeedKey);
+        speedAttr.removeModifier(EmberDataHandler.key);
         speedAttr.removeModifier(BulwarkTankSlownessHandler.key);
     }
 
@@ -230,6 +230,7 @@ public class AbilityManager implements Listener {
         if (!victimAbilityState.isPassiveUnlocked()) return;
 
         plugin.packetManager.refreshArmor(victimAbilityState);
+        plugin.actionBarListener.refreshActionBar(victimAbilityState);
 
     }
 

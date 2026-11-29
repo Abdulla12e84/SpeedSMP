@@ -1,5 +1,6 @@
 package me.Ic0nic.speedSMP.enums.configData;
 
+import me.Ic0nic.speedSMP.SpeedSMP;
 import me.Ic0nic.speedSMP.enums.Messages;
 import me.Ic0nic.speedSMP.enums.Sounds;
 import org.bukkit.configuration.ConfigurationSection;
@@ -23,8 +24,8 @@ public class TricksterConfigData extends AbstractConfigData {
      * @param config The configuration section to be used for loading
      */
     @Override
-    public void load(ConfigurationSection config) {
-        super.load(config);
+    public void load(ConfigurationSection config, SpeedSMP plugin) {
+        super.load(config, plugin);
 
 
         range = Math.clamp(config.getInt("range", range), 5, 30);
@@ -32,4 +33,13 @@ public class TricksterConfigData extends AbstractConfigData {
     }
 
     public int getRange() { return range; }
+
+    /**
+     * determines if certain dependencies are met for a style to function properly such as depended plugins and correct versions
+     * @return availability of the style
+     */
+    @Override
+    protected boolean isAvailable(SpeedSMP plugin) {
+        return plugin.packetManager.isAvailable();
+    }
 }

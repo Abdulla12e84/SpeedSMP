@@ -51,4 +51,8 @@ public class PacketManager {
         packetHandler.updateTicks(player, ticks, frozen);
 
     }
+
+    public boolean isAvailable() {
+        return packetHandler != null;
+    }
 }

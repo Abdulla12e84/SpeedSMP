@@ -3,6 +3,8 @@ package me.Ic0nic.speedSMP.enums.abilityHandlers;
 import me.Ic0nic.speedSMP.SpeedSMP;
 import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
 import me.Ic0nic.speedSMP.enums.Messages;
+import me.Ic0nic.speedSMP.enums.configData.StormConfigData;
+import me.Ic0nic.speedSMP.enums.Style;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Particle;
@@ -22,6 +24,7 @@ import org.bukkit.util.Vector;
 public class StormAbilityHandler extends AbstractAbilityHandler {
     @Override
     public boolean ultimateAbility(PlayerAbilityState playerAbilityState) {
+        StormConfigData configData = (StormConfigData) Style.STORM.configData;
 
         Player player = playerAbilityState.player;
         SpeedSMP plugin = playerAbilityState.plugin;
@@ -31,7 +34,7 @@ public class StormAbilityHandler extends AbstractAbilityHandler {
         double closestAngle = plugin.configManager.stormUltimateAngleTolerance();
         if (isChained) closestAngle = plugin.configManager.stormUltimateChainedAngleTolerance();
 
-        for (Entity current : player.getNearbyEntities(15, 15, 15)) {
+        for (Entity current : player.getNearbyEntities(configData.getRange(), configData.getRange(), configData.getRange())) {
             if (!(current instanceof LivingEntity)) continue;
             Vector toTarget = current.getLocation().toVector().subtract(player.getLocation().toVector()).normalize();
             Vector lookDir = player.getLocation().getDirection();
@@ -48,20 +51,21 @@ public class StormAbilityHandler extends AbstractAbilityHandler {
         }
 
         Location loc = player.getLocation();
+
         loc.set(entity.getLocation().x(), entity.getLocation().y(), entity.getLocation().z());
+        loc.subtract(entity.getLocation().toVector().subtract(player.getLocation().toVector()).normalize());
         player.teleport(loc);
         player.getWorld().strikeLightningEffect(entity.getLocation());
         Vector knockbackVec = null;
         playKnockbackPathEffect(entity, knockbackVec, plugin);
 
 
-
-        if (isChained) {
-            entity.damage(entity.getAttribute(Attribute.MAX_HEALTH).getValue() * 0.15, player);
-        } else {
-            entity.damage(entity.getAttribute(Attribute.MAX_HEALTH).getValue() * 0.25, player);
-        }
         playerAbilityState.stormDamageBypass =true;
+        if (isChained) {
+            entity.damage(entity.getAttribute(Attribute.MAX_HEALTH).getValue() * configData.getChainedDamage(), player);
+        } else {
+            entity.damage(entity.getAttribute(Attribute.MAX_HEALTH).getValue() * configData.getDamage(), player);
+        }
 
 
         float yaw = (float) Math.toRadians(loc.getYaw() + (Math.random() * 180 - 90));
@@ -130,10 +134,12 @@ public class StormAbilityHandler extends AbstractAbilityHandler {
      */
     @Override
     public void onAttack(PlayerAbilityState playerAbilityState, EntityDamageByEntityEvent event) {
-        if (event.getEntity() instanceof Player victim) {
-            playerAbilityState.plugin.abilityManager.applySlowness(victim);
-            playerAbilityState.slowStackCounter.updateLastSlowedPlayer(victim);
-        }
+        if (!(event.getEntity() instanceof Player victim)) return;
+        playerAbilityState.plugin.abilityManager.applySlowness(victim);
+        playerAbilityState.slowStackCounter.updateLastSlowedPlayer(victim);
+        playerAbilityState.plugin.actionBarListener.refreshActionBar(playerAbilityState);
+
+
     }
 
 
@@ -153,5 +159,16 @@ public class StormAbilityHandler extends AbstractAbilityHandler {
 
 
         playerAbilityState.stormDamageBypass = false;
+    }
+
+    /**
+     * produces the passive number that is displayed in actionbar
+     * @param playerAbilityState
+     * @return
+     */
+    @Override
+    public String getPassiveDisplay(PlayerAbilityState playerAbilityState) {
+        int slownessLevel = playerAbilityState.slowStackCounter.getLastSlowedPlayerEffect();
+        return slownessLevel >0 ? slownessLevel+"" : playerAbilityState.plugin.actionBarListener.falseSlownessIcon;
     }
 }

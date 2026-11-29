@@ -1,5 +1,6 @@
 package me.Ic0nic.speedSMP.enums.configData;
 
+import me.Ic0nic.speedSMP.SpeedSMP;
 import me.Ic0nic.speedSMP.enums.Messages;
 import me.Ic0nic.speedSMP.enums.Sounds;
 import org.bukkit.configuration.ConfigurationSection;
@@ -28,8 +29,8 @@ public class BulwarkConfigData extends AbstractConfigData {
      * @param config The configuration section to be used for loading
      */
     @Override
-    public void load(ConfigurationSection config) {
-        super.load(config);
+    public void load(ConfigurationSection config, SpeedSMP plugin) {
+        super.load(config, plugin);
 
 
         sneakingResistance = Math.clamp(config.getDouble("sneaking-resistance", sneakingResistance),0.05,0.4);
@@ -80,4 +81,7 @@ public class BulwarkConfigData extends AbstractConfigData {
     public double getDownforce() {
         return downforce;
     }
+
+
+
 }

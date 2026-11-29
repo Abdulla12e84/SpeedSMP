@@ -8,6 +8,8 @@ import org.bukkit.Particle;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
+import me.Ic0nic.speedSMP.enums.Style;
+import me.Ic0nic.speedSMP.enums.configData.StormConfigData;
 
 
 /**
@@ -35,19 +37,19 @@ public class SlownessStackCounter {
      */
     public double getAppliedSlowness() {
         if (slowedStack == null) return 0;
-        if (slowedStack.timeDifference()> 60) {
+        if (slowedStack.timeDifference()> ((StormConfigData) Style.STORM.configData).getSlowDuration()) {
             slowedStack=null;
             return 0;
         }
 
-        return -0.05*slowedStack.slowLevel();
+        return -((StormConfigData) Style.STORM.configData).getSlowAmplifier() * slowedStack.slowLevel();
     }
 
     /**
      * increases the slow stack for the player
      */
     public void incrementSlowness() {
-        if (slowedStack != null && slowedStack.timeDifference() <= 60)
+        if (slowedStack != null && slowedStack.timeDifference() <= ((StormConfigData) Style.STORM.configData).getSlowDuration())
             slowedStack = new slowStack(slowedStack.slowLevel()+1, Bukkit.getCurrentTick());
         else
             slowedStack = new slowStack(1, Bukkit.getCurrentTick());

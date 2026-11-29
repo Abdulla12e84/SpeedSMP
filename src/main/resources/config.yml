@@ -29,16 +29,75 @@ count-entities-hit: true
 
 # The section for configuring variables used in abilities
 #
+# cooldown: The cooldown of the ability in ticks (20 ticks = 1 second) (Cap : 100-6000)
+# enable : (values can be : true - false - force)
+#     true - enables the style if available
+#     false - disables style
+#     force - force enables the style even if it's not available
 
 abilities:
   storm:
     cooldown: 1200
+    enable: true
+    # ability range (in blocks) (Cap : 5-25)
+    range: 15
+    # ability damage (in percentage of max health) (Cap : 0.05-0.5)
+    damage: 0.25
+    # chained ability damage (in percentage of max health) (Cap : 0.05-0.5)
+    chain-damage: 0.15
+
+
+    # slow duration (in ticks) ( 20 ticks = 1 second ) (Cap : 20-200)
+    slow-duration: 60
+    # slow amplifier (in scalar) (Cap : -0.01 - -0.1)
+    slow-amplifier: -0.05
+
   phantom:
     cooldown: 1200
+    enable: true
+
+    # duration of phantom ability (in ticks) (Cap: 40-400 )
+    duration : 200
+    # duration of glow after phantom ability ends (in ticks) (Cap: 12-120)
+    glow-duration: 60
+    # duration of glow after phantom ability ends (when version is below 1.21.9) (in ticks) (Cap : 40-400)
+    legacy-glow-duration: 200
+    # damage nerf phantom has while being invisible (percentage) (Cap: 0.1-0.9)
+    damage-nerf-during-phantom: 0.5
+    # the interval between each afterimage phantom ability spawns (in ticks) (Cap : 20-100)
+    ping-interval: 50
+    # duration of the auto dodge state (in ticks) (Cap: 20-400)
+    passive-duration: 100
+    # how many hits required by the passive to proc (Cap : 2-10)
+    passive-hits-needed: 3
   ember:
     cooldown: 1200
+    enable: true
+
+    # speed increase during ability activation (in percentage) (Cap: 0-0.5)
+    speed-buff: 0.1
+    # duration of ability (in ticks) (20-600)
+    duration: 160
+    # growth rate of explosion power (exponent of charge) (Cap: 0.3-1)
+    growth-rate: 0.8
+    # charge limit of the passive (Cap: 2-30)
+    charge-limit: 5
+    # charge limit of the passive during ability (Cap: 5-60)
+    ability-charge-limit: 10
+    # cause fire
+    cause-fire: true
+    # passive rate at which the player gains charge (Cap : 1-50)
+    passive-rate: 20
+    # passive rate at which the player gains charge during ability (Cap : 1-50)
+    ability-passive-rate: 17
+    # detonate delay when a player plants a bomb into someone (in ticks) (Cap: 1-200)
+    detonate-delay: 60
+
+
+
   chrono:
     cooldown: 1200
+    enable: true
 
     # Ender Pearls cooldown when the player has the passive (in ticks) ( 10 ticks = 0.5 seconds ) (Cap : 1-20)
     ender-pearl-new-cooldown: 10
@@ -60,7 +119,7 @@ abilities:
 
   bulwark:
     cooldown: 1200
-
+    enable: true
     # reduces incoming damage when sneaking by a percentage (0.2 = 20%) (Cap : 0.05 - 0.4)
     sneaking-resistance: 0.2
     # when is the passive is used it increases slowness (in ticks) (Cap : 0-40)
@@ -74,7 +133,7 @@ abilities:
 
 
     # ability duration (in ticks) (Cap : 20-600)
-    duration: 200
+    duration: 300
     # ability's knockback resistance (in percentage) (Cap : 0.1-1)
     knockback-resistance: 1
     # ability's absorption hearts gained (2 hearts per level) (integer) (Cap : 1-10)
@@ -84,17 +143,19 @@ abilities:
 
 
   confuser:
+    enable: true
     cooldown: 1200
     # range of the swap ability (in Blocks) (Cap : 1-100)
     range: 15
     # if the swap ability requires a line of sight between user and target
     requires-sight: true
-    # the percentage of air drag reduced by passive (in percentage) (Cap: 0-1)
+    # the percentage of air drag reduced by passive (in percentage) (Cap: -1 - 0)
     air-drag-reduction: -0.3
     # the percentage of vertical boost done by passive (in percentage)
     vertical-knockback-boost: 0.3
 
   slime:
+    enable: true
     cooldown: 1200
 
     # how much the player scale player is increased when they get the passive (in percentage) (Cap : 0.001-1)
@@ -113,6 +174,10 @@ abilities:
 
     # scale increase per slimeball eaten (flat amount) (Cap : 0.1-1)
     scale-increase: 0.15
+    # resistance per slimeball eaten (percentage) (Cap : 0.01-0.1)
+    resistance-per-slimeball: 0.05
+    # reach per slimeball eaten (flat amount) (Cap:0.05-0.5)
+    reach-per-slimeball : 0.1
     # limit for slimeballs eaten (Cap : 1-10)
     slimeball-limit: 4
 
@@ -122,6 +187,7 @@ abilities:
 
 
   trickster:
+    enable: true
     cooldown: 1200
 
 
@@ -129,14 +195,15 @@ abilities:
     range: 15
 
   leaper:
+    enable: true
     cooldown: 1200
 
     # how much to increase step height (in blocks) (Cap : 0.5-1.5)
     step-height-increase: 0.5
-    # how much to increase safe fall distance (in blocks) (Cap : 1-10)
-    safe-fall-increase: 3
-    # launch power (Cap : 0.2-5)
-    launch-power: 2
+    # how much to increase safe fall distance (in blocks) (Cap : 1-100)
+    safe-fall-increase: 15
+    # launch power (Cap : 0.2-20)
+    launch-power: 3
 
 
 # ─── Storm Ultimate Tuning ───────────────────────────────
@@ -255,46 +322,8 @@ info_menu:
       amount: 1
     chrono:
       material: "NETHER_STAR"
-      slot: 24
-      name: "<gradient:#d7af36:#93751d>ᴇᴍʙᴇʀ</gradient>"
-      lore:
-        - ""
-        - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜ ᴡɪʟʟ ʜᴀᴠᴇ ᴄʜᴀʀɢᴇ ᴍᴇᴛᴏʀ ᴛʜᴀᴛ ʜᴏʟᴅ ᴜᴘ ᴛᴏ ₅ ᴄʜᴀʀɢᴇѕ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴄʜᴀʀɢᴇ ɪᴛ ʙʏ ѕᴘʀɪɴᴛɪɴɢ ꜰʟʏɪɴɢ ᴏʀ ѕᴡɪᴍɪɴɢ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴡʜᴇɴ ᴄʜᴀʀɢᴇᴅ ʏᴏᴜ ʜɪᴛ ᴡɪʟʟ ᴅᴇᴀʟ ᴇхᴛʀᴀ ᴅᴀᴍᴀɢᴇ"
-        - ""
-        - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>ɢʀᴇᴀᴛʟʏ ɪɴᴄʀᴇᴀѕᴇѕ ʏᴏᴜʀ ѕᴘᴇᴇᴅ"
-        - "<#D7AF36>◆</#D7AF36> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴍᴀхᴇѕ ᴏᴜᴛ ʏᴏᴜʀ ᴄʜᴀʀɢᴇѕ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
-        - ""
-      custom-model-data: 4
-      glowing: false
-      amount: 1
-    bulwark:
-      material: "NETHER_STAR"
-      slot: 24
-      name: "<gradient:#d7af36:#93751d>ᴇᴍʙᴇʀ</gradient>"
-      lore:
-        - ""
-        - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜ ᴡɪʟʟ ʜᴀᴠᴇ ᴄʜᴀʀɢᴇ ᴍᴇᴛᴏʀ ᴛʜᴀᴛ ʜᴏʟᴅ ᴜᴘ ᴛᴏ ₅ ᴄʜᴀʀɢᴇѕ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴄʜᴀʀɢᴇ ɪᴛ ʙʏ ѕᴘʀɪɴᴛɪɴɢ ꜰʟʏɪɴɢ ᴏʀ ѕᴡɪᴍɪɴɢ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴡʜᴇɴ ᴄʜᴀʀɢᴇᴅ ʏᴏᴜ ʜɪᴛ ᴡɪʟʟ ᴅᴇᴀʟ ᴇхᴛʀᴀ ᴅᴀᴍᴀɢᴇ"
-        - ""
-        - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>ɢʀᴇᴀᴛʟʏ ɪɴᴄʀᴇᴀѕᴇѕ ʏᴏᴜʀ ѕᴘᴇᴇᴅ"
-        - "<#D7AF36>◆</#D7AF36> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴍᴀхᴇѕ ᴏᴜᴛ ʏᴏᴜʀ ᴄʜᴀʀɢᴇѕ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
-        - ""
-      custom-model-data: 5
-      glowing: false
-      amount: 1
-    confuser:
-      material: "NETHER_STAR"
-      slot: 24
-      name: "<gradient:#d7af36:#93751d>ᴇᴍʙᴇʀ</gradient>"
+      slot: 25
+      name: "<gradient:#d7af36:#93751d>CHRONO</gradient>"
       lore:
         - ""
         - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
@@ -308,6 +337,101 @@ info_menu:
         - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
         - ""
       custom-model-data: 6
+      glowing: false
+      amount: 1
+    bulwark:
+      material: "NETHER_STAR"
+      slot: 26
+      name: "<gradient:#d7af36:#93751d>BULWARK</gradient>"
+      lore:
+        - ""
+        - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜ ᴡɪʟʟ ʜᴀᴠᴇ ᴄʜᴀʀɢᴇ ᴍᴇᴛᴏʀ ᴛʜᴀᴛ ʜᴏʟᴅ ᴜᴘ ᴛᴏ ₅ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴄʜᴀʀɢᴇ ɪᴛ ʙʏ ѕᴘʀɪɴᴛɪɴɢ ꜰʟʏɪɴɢ ᴏʀ ѕᴡɪᴍɪɴɢ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴡʜᴇɴ ᴄʜᴀʀɢᴇᴅ ʏᴏᴜ ʜɪᴛ ᴡɪʟʟ ᴅᴇᴀʟ ᴇхᴛʀᴀ ᴅᴀᴍᴀɢᴇ"
+        - ""
+        - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#D7AF36>◆</#D7AF36> <white>ɢʀᴇᴀᴛʟʏ ɪɴᴄʀᴇᴀѕᴇѕ ʏᴏᴜʀ ѕᴘᴇᴇᴅ"
+        - "<#D7AF36>◆</#D7AF36> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴍᴀхᴇѕ ᴏᴜᴛ ʏᴏᴜʀ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
+        - ""
+      custom-model-data: 7
+      glowing: false
+      amount: 1
+    confuser:
+      material: "NETHER_STAR"
+      slot: 27
+      name: "<gradient:#d7af36:#93751d>CONFUSER</gradient>"
+      lore:
+        - ""
+        - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜ ᴡɪʟʟ ʜᴀᴠᴇ ᴄʜᴀʀɢᴇ ᴍᴇᴛᴏʀ ᴛʜᴀᴛ ʜᴏʟᴅ ᴜᴘ ᴛᴏ ₅ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴄʜᴀʀɢᴇ ɪᴛ ʙʏ ѕᴘʀɪɴᴛɪɴɢ ꜰʟʏɪɴɢ ᴏʀ ѕᴡɪᴍɪɴɢ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴡʜᴇɴ ᴄʜᴀʀɢᴇᴅ ʏᴏᴜ ʜɪᴛ ᴡɪʟʟ ᴅᴇᴀʟ ᴇхᴛʀᴀ ᴅᴀᴍᴀɢᴇ"
+        - ""
+        - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#D7AF36>◆</#D7AF36> <white>ɢʀᴇᴀᴛʟʏ ɪɴᴄʀᴇᴀѕᴇѕ ʏᴏᴜʀ ѕᴘᴇᴇᴅ"
+        - "<#D7AF36>◆</#D7AF36> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴍᴀхᴇѕ ᴏᴜᴛ ʏᴏᴜʀ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
+        - ""
+      custom-model-data: 8
+      glowing: false
+      amount: 1
+    slime:
+      material: "NETHER_STAR"
+      slot: 28
+      name: "<gradient:#d7af36:#93751d>ѕʟɪᴍᴇ</gradient>"
+      lore:
+        - ""
+        - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜ ᴡɪʟʟ ʜᴀᴠᴇ ᴄʜᴀʀɢᴇ ᴍᴇᴛᴏʀ ᴛʜᴀᴛ ʜᴏʟᴅ ᴜᴘ ᴛᴏ ₅ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴄʜᴀʀɢᴇ ɪᴛ ʙʏ ѕᴘʀɪɴᴛɪɴɢ ꜰʟʏɪɴɢ ᴏʀ ѕᴡɪᴍɪɴɢ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴡʜᴇɴ ᴄʜᴀʀɢᴇᴅ ʏᴏᴜ ʜɪᴛ ᴡɪʟʟ ᴅᴇᴀʟ ᴇхᴛʀᴀ ᴅᴀᴍᴀɢᴇ"
+        - ""
+        - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#D7AF36>◆</#D7AF36> <white>ɢʀᴇᴀᴛʟʏ ɪɴᴄʀᴇᴀѕᴇѕ ʏᴏᴜʀ ѕᴘᴇᴇᴅ"
+        - "<#D7AF36>◆</#D7AF36> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴍᴀхᴇѕ ᴏᴜᴛ ʏᴏᴜʀ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
+        - ""
+      custom-model-data: 9
+      glowing: false
+      amount: 1
+    trickster:
+      material: "NETHER_STAR"
+      slot: 29
+      name: "<gradient:#d7af36:#93751d>TRICKSTER</gradient>"
+      lore:
+        - ""
+        - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜ ᴡɪʟʟ ʜᴀᴠᴇ ᴄʜᴀʀɢᴇ ᴍᴇᴛᴏʀ ᴛʜᴀᴛ ʜᴏʟᴅ ᴜᴘ ᴛᴏ ₅ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴄʜᴀʀɢᴇ ɪᴛ ʙʏ ѕᴘʀɪɴᴛɪɴɢ ꜰʟʏɪɴɢ ᴏʀ ѕᴡɪᴍɪɴɢ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴡʜᴇɴ ᴄʜᴀʀɢᴇᴅ ʏᴏᴜ ʜɪᴛ ᴡɪʟʟ ᴅᴇᴀʟ ᴇхᴛʀᴀ ᴅᴀᴍᴀɢᴇ"
+        - ""
+        - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#D7AF36>◆</#D7AF36> <white>ɢʀᴇᴀᴛʟʏ ɪɴᴄʀᴇᴀѕᴇѕ ʏᴏᴜʀ ѕᴘᴇᴇᴅ"
+        - "<#D7AF36>◆</#D7AF36> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴍᴀхᴇѕ ᴏᴜᴛ ʏᴏᴜʀ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
+        - ""
+      custom-model-data: 10
+      glowing: false
+      amount: 1
+    leaper:
+      material: "NETHER_STAR"
+      slot: 30
+      name: "<gradient:#d7af36:#93751d>LEAPER</gradient>"
+      lore:
+        - ""
+        - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜ ᴡɪʟʟ ʜᴀᴠᴇ ᴄʜᴀʀɢᴇ ᴍᴇᴛᴏʀ ᴛʜᴀᴛ ʜᴏʟᴅ ᴜᴘ ᴛᴏ ₅ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴄʜᴀʀɢᴇ ɪᴛ ʙʏ ѕᴘʀɪɴᴛɪɴɢ ꜰʟʏɪɴɢ ᴏʀ ѕᴡɪᴍɪɴɢ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴡʜᴇɴ ᴄʜᴀʀɢᴇᴅ ʏᴏᴜ ʜɪᴛ ᴡɪʟʟ ᴅᴇᴀʟ ᴇхᴛʀᴀ ᴅᴀᴍᴀɢᴇ"
+        - ""
+        - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#D7AF36>◆</#D7AF36> <white>ɢʀᴇᴀᴛʟʏ ɪɴᴄʀᴇᴀѕᴇѕ ʏᴏᴜʀ ѕᴘᴇᴇᴅ"
+        - "<#D7AF36>◆</#D7AF36> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴍᴀхᴇѕ ᴏᴜᴛ ʏᴏᴜʀ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
+        - ""
+      custom-model-data: 11
       glowing: false
       amount: 1
 

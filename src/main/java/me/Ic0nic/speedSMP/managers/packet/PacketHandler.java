@@ -88,7 +88,7 @@ public class PacketHandler extends PacketListenerAbstract {
      * @param frozen if tick rate is frozen or not
      */
     public void updateTicks(Player player, double ticks , boolean frozen) {
-        api.getPlayerManager().sendPacket(player, new WrapperPlayServerTickingState((float)ticks, frozen));
+        api.getPlayerManager().sendPacketSilently(player, new WrapperPlayServerTickingState((float)ticks, frozen));
 
     }
 
