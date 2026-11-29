@@ -11,6 +11,7 @@ import me.Ic0nic.speedSMP.listeners.DigestibleSlimeListener;
 import me.Ic0nic.speedSMP.listeners.EventListener;
 import me.Ic0nic.speedSMP.managers.*;
 import me.Ic0nic.speedSMP.managers.packet.PacketManager;
+import me.Ic0nic.speedSMP.managers.worldGuard.WorldGuardManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -30,6 +31,11 @@ import java.util.List;
 
 public final class SpeedSMP extends JavaPlugin {
 
+    private static SpeedSMP instance;
+    public static SpeedSMP getInstance() {
+        return instance;
+    }
+
     public DataManager dataManager = new DataManager(this);
     public ConfigManager configManager = new ConfigManager(this);
     public SoundsManager soundsManager = new SoundsManager(this);
@@ -38,6 +44,7 @@ public final class SpeedSMP extends JavaPlugin {
     public UpdateNotifier updateNotifier = new UpdateNotifier(this);
     public DigestibleSlimeListener digestibleSlimeListener;
     public PacketManager packetManager;
+    public WorldGuardManager worldGuardManager = new WorldGuardManager(this);
     public VersionManager versionManager;
 
     public SpeedComExecuter executor;
@@ -48,7 +55,15 @@ public final class SpeedSMP extends JavaPlugin {
 
 
     @Override
+    public void onLoad() {
+        worldGuardManager.registerFlags();
+    }
+
+    @Override
     public void onEnable() {
+        instance = this;
+        checkVersion();
+        worldGuardManager.onEnable();
         versionManager = new VersionManager(this);
 
         PlayerAbilityState.speedModifierKey = new NamespacedKey(this, "speedModifierKey");
@@ -99,6 +114,7 @@ public final class SpeedSMP extends JavaPlugin {
     @Override
     public void onDisable() {
         dataManager.end();
+        instance = null;
     }
 
     public ItemStack createSpeedJar() {

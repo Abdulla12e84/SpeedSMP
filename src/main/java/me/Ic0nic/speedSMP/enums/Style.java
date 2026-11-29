@@ -14,10 +14,20 @@ public enum Style {
     TRICKSTER(new TricksterAbilityHandler(), new TricksterConfigData(1200), false),
     LEAPER(new LeaperAbilityHandler(), new LeaperConfigData(1200), true);
 
-    Style( AbstractAbilityHandler abilityHandler, AbstractConfigData configData, boolean sendAutomaticAbilityMessage) {  this.abilityHandler = abilityHandler; this.configData = configData; this.sendAutomaticAbilityMessage = sendAutomaticAbilityMessage; }
+    Style( AbstractAbilityHandler abilityHandler, AbstractConfigData configData, boolean sendAutomaticAbilityMessage) {
+        this.abilityHandler = abilityHandler;
+        this.configData = configData;
+        this.sendAutomaticAbilityMessage = sendAutomaticAbilityMessage;
+        this.displayName = name().charAt(0) + name().substring(1).toLowerCase();
+    }
     public final AbstractAbilityHandler abilityHandler;
     public final AbstractConfigData configData;
     public final boolean sendAutomaticAbilityMessage;
+    public final String displayName;
+
+    public String getDisplayName() {
+        return displayName;
+    }
 
 
     public boolean isEnabled() {

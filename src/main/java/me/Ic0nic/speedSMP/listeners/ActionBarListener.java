@@ -3,6 +3,7 @@ package me.Ic0nic.speedSMP.listeners;
 import me.Ic0nic.speedSMP.SpeedSMP;
 import me.Ic0nic.speedSMP.enums.Style;
 import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
+import me.Ic0nic.speedSMP.managers.worldGuard.WorldGuardManager;
 import me.Ic0nic.speedSMP.records.ActionBarDisplay;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
@@ -99,6 +100,7 @@ public class ActionBarListener {
 
 
             for (Player player : Bukkit.getOnlinePlayers()) {
+                if (!playerAbilityState.flags.get(WorldGuardManager.Flag.ACTIONBAR)) continue;
                 refreshActionBar(plugin.abilityManager.getPlayerAbilityState(player));
             }
         }, 0L, plugin.configManager.actionBarUpdate());
@@ -223,15 +225,25 @@ class StyleData {
 
     public void load() {
         String prefix = "styles."+style.toString().toLowerCase();
-        PASSIVE_ICON = actionBarListener.actionBarConfig.getString(prefix + ".icons.passive_icon", actionBarListener.defaultActionBarConfig.getString(prefix + ".passive_icon"));
+        PASSIVE_ICON = actionBarListener.actionBarConfig.getString(prefix + ".icons.passive_icon", actionBarListener.defaultActionBarConfig.getString(prefix + ".icons.passive_icon", ""));
+        if (PASSIVE_ICON == null) PASSIVE_ICON = "";
 
-        ACTIVE_ABILITY = actionBarListener.actionBarConfig.getString(prefix + ".icons.active_ability", actionBarListener.defaultActionBarConfig.getString(prefix + ".icons.active_ability"));
-        INACTIVE_ABILITY = actionBarListener.actionBarConfig.getString(prefix + ".icons.inactive_ability", actionBarListener.defaultActionBarConfig.getString(prefix + ".icons.inactive_ability"));
-        INACTIVE_COOLDOWN = actionBarListener.actionBarConfig.getString(prefix + ".icons.inactive_cooldown", actionBarListener.defaultActionBarConfig.getString(prefix + ".icons.inactive_cooldown"));
-        CHARGED_COOLDOWN = actionBarListener.actionBarConfig.getString(prefix + ".icons.charged_cooldown", actionBarListener.defaultActionBarConfig.getString(prefix + ".icons.charged_cooldown"));
-        FORMAT = actionBarListener.actionBarConfig.getString(prefix + ".format", actionBarListener.defaultActionBarConfig.getString(prefix + ".format"));
-        INACTIVE_PASSIVE_FORMAT = actionBarListener.actionBarConfig.getString(prefix + ".inactive-passive-format",actionBarListener.defaultActionBarConfig.getString(prefix + ".inactive-passive-format"));
-        INACTIVE_ABILITY_FORMAT = actionBarListener.actionBarConfig.getString(prefix + ".inactive-ability-format",actionBarListener.defaultActionBarConfig.getString(prefix + ".inactive-ability-format"));
+        ACTIVE_ABILITY = actionBarListener.actionBarConfig.getString(prefix + ".icons.active_ability", actionBarListener.defaultActionBarConfig.getString(prefix + ".icons.active_ability", ""));
+        if (ACTIVE_ABILITY == null) ACTIVE_ABILITY = "";
+
+        INACTIVE_ABILITY = actionBarListener.actionBarConfig.getString(prefix + ".icons.inactive_ability", actionBarListener.defaultActionBarConfig.getString(prefix + ".icons.inactive_ability", ""));
+        if (INACTIVE_ABILITY == null) INACTIVE_ABILITY = "";
+
+        INACTIVE_COOLDOWN = actionBarListener.actionBarConfig.getString(prefix + ".icons.inactive_cooldown", actionBarListener.defaultActionBarConfig.getString(prefix + ".icons.inactive_cooldown", ""));
+        if (INACTIVE_COOLDOWN == null) INACTIVE_COOLDOWN = "";
+
+        CHARGED_COOLDOWN = actionBarListener.actionBarConfig.getString(prefix + ".icons.charged_cooldown", actionBarListener.defaultActionBarConfig.getString(prefix + ".icons.charged_cooldown", ""));
+        if (CHARGED_COOLDOWN == null) CHARGED_COOLDOWN = "";
+
+        FORMAT = actionBarListener.actionBarConfig.getString(prefix + ".format", actionBarListener.defaultActionBarConfig.getString(prefix + ".format", ""));
+        INACTIVE_PASSIVE_FORMAT = actionBarListener.actionBarConfig.getString(prefix + ".inactive-passive-format", actionBarListener.defaultActionBarConfig.getString(prefix + ".inactive-passive-format", ""));
+        INACTIVE_ABILITY_FORMAT = actionBarListener.actionBarConfig.getString(prefix + ".inactive-ability-format", actionBarListener.defaultActionBarConfig.getString(prefix + ".inactive-ability-format", ""));
+
         COOLDOWN_ANIMATIONS = actionBarListener.actionBarConfig.getStringList(prefix + ".cooldown-animation");
         if (COOLDOWN_ANIMATIONS.isEmpty()) {
             COOLDOWN_ANIMATIONS = actionBarListener.defaultActionBarConfig.getStringList(prefix + ".cooldown-animation");

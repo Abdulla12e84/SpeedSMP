@@ -92,7 +92,7 @@ public class MessagesManager {
 
                 case "{level}" : replacement = Integer.toString(plugin.abilityManager.getPlayerAbilityState(player).getSpeed()); break;
 
-                case "{style}" : replacement = plugin.abilityManager.getPlayerAbilityState(player).getStyle().toString(); break;
+                case "{style}" : replacement = plugin.abilityManager.getPlayerAbilityState(player).getStyle().getDisplayName(); break;
 
                 case "{slowness}" : replacement = Integer.toString(plugin.abilityManager.getPlayerAbilityState(player).slowStackCounter.getSlownessLevel()); break;
 
@@ -116,7 +116,7 @@ public class MessagesManager {
 
                     if (target == null) break;
 
-                    replacement = plugin.abilityManager.getPlayerAbilityState(target).getStyle().toString(); break;
+                    replacement = plugin.abilityManager.getPlayerAbilityState(target).getStyle().getDisplayName(); break;
 
                 case "{targetSlowness}" :
 

@@ -6,6 +6,8 @@ import me.Ic0nic.speedSMP.enums.Sounds;
 import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -29,6 +31,8 @@ public class EventListener implements Listener {
         plugin.dataManager.registerPlayer(player);
 
     }
+
+
 
     @EventHandler
     public void onPlayerQuit(PlayerQuitEvent event) {
@@ -128,6 +132,5 @@ public class EventListener implements Listener {
         if (event.getView().title().equals(Component.text("Recipe Speed Jar")) || event.getView().title().equals(Component.text("Recipe Style Reroll")) || event.getView().title().equals(Component.text("\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE000").color(NamedTextColor.WHITE)))
             event.setCancelled(true);
     }
-
 
 }
