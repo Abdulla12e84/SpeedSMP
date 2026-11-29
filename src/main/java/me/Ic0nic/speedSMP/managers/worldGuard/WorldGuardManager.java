@@ -1,22 +1,24 @@
-package me.Ic0nic.speedSMP.managers;
+package me.Ic0nic.speedSMP.managers.worldGuard;
 
 import me.Ic0nic.speedSMP.SpeedSMP;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.Plugin;
 
 public class WorldGuardManager {
 
     private WorldGuardHandler worldGuardHandler;
     private final SpeedSMP plugin;
-    private boolean worldGuardEnabled = false;
+    //private boolean worldGuardEnabled = false;
 
     public WorldGuardManager(SpeedSMP plugin) {
         this.plugin = plugin;
     }
 
     public void registerFlags() {
-        if (Bukkit.getPluginManager().getPlugin("WorldGuard") == null) {
+        Plugin worldGuard = plugin.getServer().getPluginManager().getPlugin("WorldGuard");
+        if (worldGuard == null || !worldGuard.isEnabled()) {
             plugin.getLogger().info("WorldGuard was not found, region flags are disabled");
             return;
         }
@@ -31,12 +33,16 @@ public class WorldGuardManager {
     }
 
     public void onEnable() {
-        worldGuardEnabled = worldGuardHandler != null
+        /*worldGuardEnabled = worldGuardHandler != null
                 && worldGuardHandler.areFlagsRegistered()
-                && Bukkit.getPluginManager().isPluginEnabled("WorldGuard");
+                && Bukkit.getPluginManager().isPluginEnabled("WorldGuard");*/
+
+        if (worldGuardHandler != null) {
+            worldGuardHandler.onEnable();
+        }
     }
 
-    public boolean isWorldGuardEnabled() {
+    /*public boolean isWorldGuardEnabled() {
         return worldGuardEnabled;
     }
 
@@ -46,22 +52,26 @@ public class WorldGuardManager {
     }
 
     public boolean isPassiveAllowed(Player player) {
-        if (!worldGuardEnabled) return true;
-        return worldGuardHandler.isPassiveAllowed(player.getLocation());
+        return isPassiveAllowed(player.getLocation());
     }
 
-    public boolean isPassiveAllowed(Player player, Location location) {
+    public boolean isPassiveAllowed(Location location) {
         if (!worldGuardEnabled) return true;
         return worldGuardHandler.isPassiveAllowed(location);
     }
 
     public boolean isModifiedSpeedAllowed(Player player) {
-        if (!worldGuardEnabled) return true;
-        return worldGuardHandler.isModifiedSpeedAllowed(player.getLocation());
+        return isModifiedSpeedAllowed(player.getLocation());
     }
 
-    public boolean isModifiedSpeedAllowed(Player player, Location location) {
+    public boolean isModifiedSpeedAllowed( Location location) {
         if (!worldGuardEnabled) return true;
         return worldGuardHandler.isModifiedSpeedAllowed(location);
+    }*/
+
+
+    public enum Flag {
+        ULTIMATE, PASSIVE, SPEED, ACTIONBAR;
     }
+
 }

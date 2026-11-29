@@ -30,48 +30,9 @@ public class EventListener implements Listener {
         plugin.abilityManager.register(player);
         plugin.dataManager.registerPlayer(player);
 
-        Bukkit.getScheduler().runTask(plugin, () -> {
-            if (player.isOnline()) {
-                PlayerAbilityState state = plugin.abilityManager.getPlayerAbilityState(player);
-                state.updateSpeed();
-                state.updatePassives();
-            }
-        });
     }
 
-    @EventHandler
-    public void onPlayerTeleport(PlayerTeleportEvent event) {
-        if (!plugin.worldGuardManager.isWorldGuardEnabled()) return;
-        Player player = event.getPlayer();
-        Location to = event.getTo();
-        if (to == null) return;
-        boolean fromSpeedAllowed = plugin.worldGuardManager.isModifiedSpeedAllowed(player, event.getFrom());
-        boolean toSpeedAllowed = plugin.worldGuardManager.isModifiedSpeedAllowed(player, to);
-        boolean fromPassiveAllowed = plugin.worldGuardManager.isPassiveAllowed(player, event.getFrom());
-        boolean toPassiveAllowed = plugin.worldGuardManager.isPassiveAllowed(player, to);
 
-        if (fromSpeedAllowed != toSpeedAllowed || fromPassiveAllowed != toPassiveAllowed) {
-            Bukkit.getScheduler().runTask(plugin, () -> {
-                if (player.isOnline()) {
-                    PlayerAbilityState state = plugin.abilityManager.getPlayerAbilityState(player);
-                    if (fromSpeedAllowed != toSpeedAllowed) state.updateSpeed();
-                    if (fromPassiveAllowed != toPassiveAllowed) state.updatePassives();
-                }
-            });
-        }
-    }
-
-    @EventHandler
-    public void onPlayerRespawn(PlayerRespawnEvent event) {
-        Player player = event.getPlayer();
-        Bukkit.getScheduler().runTask(plugin, () -> {
-            if (player.isOnline()) {
-                PlayerAbilityState state = plugin.abilityManager.getPlayerAbilityState(player);
-                state.updateSpeed();
-                state.updatePassives();
-            }
-        });
-    }
 
     @EventHandler
     public void onPlayerQuit(PlayerQuitEvent event) {
@@ -172,21 +133,4 @@ public class EventListener implements Listener {
             event.setCancelled(true);
     }
 
-    @EventHandler(ignoreCancelled = true)
-    public void onPlayerMove(PlayerMoveEvent event) {
-        if (!event.hasChangedBlock()) return;
-        if (!plugin.worldGuardManager.isWorldGuardEnabled()) return;
-
-        Player player = event.getPlayer();
-        boolean fromSpeedAllowed = plugin.worldGuardManager.isModifiedSpeedAllowed(player, event.getFrom());
-        boolean toSpeedAllowed = plugin.worldGuardManager.isModifiedSpeedAllowed(player, event.getTo());
-        boolean fromPassiveAllowed = plugin.worldGuardManager.isPassiveAllowed(player, event.getFrom());
-        boolean toPassiveAllowed = plugin.worldGuardManager.isPassiveAllowed(player, event.getTo());
-
-        if (fromSpeedAllowed != toSpeedAllowed || fromPassiveAllowed != toPassiveAllowed) {
-            PlayerAbilityState state = plugin.abilityManager.getPlayerAbilityState(player);
-            if (fromSpeedAllowed != toSpeedAllowed) state.updateSpeed();
-            if (fromPassiveAllowed != toPassiveAllowed) state.updatePassives();
-        }
-    }
 }

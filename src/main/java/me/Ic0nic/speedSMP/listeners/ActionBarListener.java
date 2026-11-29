@@ -3,6 +3,7 @@ package me.Ic0nic.speedSMP.listeners;
 import me.Ic0nic.speedSMP.SpeedSMP;
 import me.Ic0nic.speedSMP.enums.Style;
 import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
+import me.Ic0nic.speedSMP.managers.worldGuard.WorldGuardManager;
 import me.Ic0nic.speedSMP.records.ActionBarDisplay;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
@@ -109,16 +110,7 @@ public class ActionBarListener {
 
                 for (Player player : Bukkit.getOnlinePlayers()) {
                     playerAbilityState = plugin.abilityManager.getPlayerAbilityState(player);
-                    if (plugin.worldGuardManager.isWorldGuardEnabled()) {
-                        boolean speedAllowed = plugin.worldGuardManager.isModifiedSpeedAllowed(player);
-                        if (speedAllowed != playerAbilityState.isSpeedAllowedCached()) {
-                            playerAbilityState.updateSpeed();
-                        }
-                        boolean passiveAllowed = plugin.worldGuardManager.isPassiveAllowed(player);
-                        if (passiveAllowed != playerAbilityState.isPassiveAllowedCached()) {
-                            playerAbilityState.updatePassives();
-                        }
-                    }
+                    if (!playerAbilityState.flags.get(WorldGuardManager.Flag.ACTIONBAR)) continue;
                     Style playerStyle = playerAbilityState.getStyle();
 
                     int speedLevel = playerAbilityState.getSpeed();

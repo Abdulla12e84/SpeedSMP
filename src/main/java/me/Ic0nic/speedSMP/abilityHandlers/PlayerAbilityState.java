@@ -6,6 +6,7 @@ import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.*;
 import me.Ic0nic.speedSMP.enums.Messages;
 import me.Ic0nic.speedSMP.enums.Sounds;
 import me.Ic0nic.speedSMP.enums.Style;
+import me.Ic0nic.speedSMP.managers.worldGuard.WorldGuardManager;
 import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
@@ -17,6 +18,8 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.ProjectileLaunchEvent;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -29,6 +32,13 @@ public class PlayerAbilityState {
 
     public final Player player;
     public final SpeedSMP plugin;
+
+    public final HashMap<WorldGuardManager.Flag, Boolean> flags = new HashMap<>(Map.of(
+            WorldGuardManager.Flag.ACTIONBAR, true,
+            WorldGuardManager.Flag.PASSIVE, true,
+            WorldGuardManager.Flag.ULTIMATE, true,
+            WorldGuardManager.Flag.SPEED, true
+    ) );
 
     private int speed;
     private Style style;
@@ -74,7 +84,16 @@ public class PlayerAbilityState {
         boolean wasPassiveUnlocked = isPassiveUnlocked();
         this.speed = speed;
         updateSpeed();
-        updatePassives();
+        boolean isPassiveUnlocked = isPassiveUnlocked();
+
+        if (wasPassiveUnlocked != isPassiveUnlocked) {
+            if (isPassiveUnlocked) {
+                style.abilityHandler.onStyleUnequip(this);
+                style.abilityHandler.onStyleEquip(this);
+            } else {
+                style.abilityHandler.onStyleUnequip(this);
+            }
+        }
 
         return true;
     }
@@ -88,11 +107,6 @@ public class PlayerAbilityState {
         return speed;
     }
 
-    private boolean speedAllowedCached = true;
-
-    public boolean isSpeedAllowedCached() {
-        return speedAllowedCached;
-    }
 
     /**
      * updates player's movement speed attribute according to the player `speed level` and `speedPerLevel`
@@ -106,8 +120,8 @@ public class PlayerAbilityState {
         speedAttr.removeModifier(SlownessStackCounter.slownessModifierKey);
         speedAttr.removeModifier(DoubleSpeedHandler.doubleSpeedKey);
 
-        speedAllowedCached = plugin.worldGuardManager.isModifiedSpeedAllowed(player);
-        if (speedAllowedCached) {
+
+        if (flags.get(WorldGuardManager.Flag.SPEED)) {
             speedAttr.addModifier(new AttributeModifier(speedModifierKey, plugin.configManager.speedPerLevel() * speed, AttributeModifier.Operation.ADD_SCALAR));
             if (doubleSpeedHandler.hasDoubleSpeedOn()) {
                 speedAttr.addModifier(new AttributeModifier(DoubleSpeedHandler.doubleSpeedKey, 1, AttributeModifier.Operation.MULTIPLY_SCALAR_1));
@@ -119,24 +133,7 @@ public class PlayerAbilityState {
 
     private boolean passiveAllowedCached = true;
 
-    public boolean isPassiveAllowedCached() {
-        return passiveAllowedCached;
-    }
 
-    /**
-     * updates player's passive abilities/modifiers according to WorldGuard region permissions and level
-     */
-    public void updatePassives() {
-        boolean shouldBeActive = isPassiveUnlocked() && plugin.worldGuardManager.isPassiveAllowed(player);
-        if (shouldBeActive != passiveAllowedCached) {
-            passiveAllowedCached = shouldBeActive;
-            if (shouldBeActive) {
-                style.abilityHandler.onStyleEquip(this);
-            } else {
-                style.abilityHandler.onStyleUnequip(this);
-            }
-        }
-    }
 
     /**
      * sets the style of player
@@ -145,11 +142,10 @@ public class PlayerAbilityState {
      * @return if the style has successfully been changed
      */
     public boolean setStyle(Style style) {
-        if (passiveAllowedCached && isPassiveUnlocked())
+        if (isPassiveUnlocked())
             this.style.abilityHandler.onStyleUnequip(this);
         this.style = style;
-        passiveAllowedCached = isPassiveUnlocked() && plugin.worldGuardManager.isPassiveAllowed(player);
-        if (passiveAllowedCached)
+        if (isPassiveUnlocked())
             this.style.abilityHandler.onStyleEquip(this);
         return true;
     }
@@ -199,7 +195,7 @@ public class PlayerAbilityState {
             return false;
         }
 
-        if (!plugin.worldGuardManager.isUltimateAllowed(player)) {
+        if (!flags.get(WorldGuardManager.Flag.ULTIMATE)) {
             if (plugin.executor != null) {
                 plugin.executor.sendErrorMessage(player, "You cannot use your ultimate ability in this area!");
             }
@@ -240,7 +236,7 @@ public class PlayerAbilityState {
 
 
     public boolean isPassiveUnlocked() {
-        return getSpeed() >= plugin.configManager.passiveLevelRequirement();
+        return getSpeed() >= plugin.configManager.passiveLevelRequirement() && flags.get(WorldGuardManager.Flag.PASSIVE);
     }
 
 
@@ -249,7 +245,7 @@ public class PlayerAbilityState {
      * @param event The damage event
      */
     public void onAttack(EntityDamageByEntityEvent event) {
-        if (!isPassiveUnlocked() || !plugin.worldGuardManager.isPassiveAllowed(player)) return;
+        if (!isPassiveUnlocked()) return;
         getStyle().abilityHandler.onAttack(this, event);
     }
 
@@ -258,7 +254,7 @@ public class PlayerAbilityState {
      * @param event The damage event
      */
     public void onAttacked(EntityDamageByEntityEvent event) {
-        if (!isPassiveUnlocked() || !plugin.worldGuardManager.isPassiveAllowed(player)) return;
+        if (!isPassiveUnlocked()) return;
         getStyle().abilityHandler.onAttacked(this, event);
     }
 
@@ -267,7 +263,7 @@ public class PlayerAbilityState {
      * @param event The damage event
      */
     public void onAttemptsAttack(EntityDamageByEntityEvent event) {
-        if (!isPassiveUnlocked() || !plugin.worldGuardManager.isPassiveAllowed(player)) return;
+        if (!isPassiveUnlocked()) return;
         getStyle().abilityHandler.onAttemptsAttack(this, event);
 
     }
@@ -278,7 +274,7 @@ public class PlayerAbilityState {
      * @param event The damage event
      */
     public void onAttemptsAttacked( EntityDamageByEntityEvent event) {
-        if (!isPassiveUnlocked() || !plugin.worldGuardManager.isPassiveAllowed(player)) return;
+        if (!isPassiveUnlocked()) return;
         getStyle().abilityHandler.onAttemptsAttacked(this, event);
     }
 
@@ -288,7 +284,7 @@ public class PlayerAbilityState {
      * @param event The projectile launch event
      */
     public void onAttemptsLaunchProjectile(ProjectileLaunchEvent event) {
-        if (!isPassiveUnlocked() || !plugin.worldGuardManager.isPassiveAllowed(player)) return;
+        if (!isPassiveUnlocked()) return;
         getStyle().abilityHandler.onAttemptsProjectileLaunch(this, event);
 
     }
@@ -307,8 +303,38 @@ public class PlayerAbilityState {
      * @param event knockback event
      */
     public void onAttemptsKnockbacked(EntityKnockbackByEntityEvent event) {
-        if (!isPassiveUnlocked() || !plugin.worldGuardManager.isPassiveAllowed(player)) return;
+        if (!isPassiveUnlocked()) return;
         style.abilityHandler.onAttemptsKnockbacked(this, event);
+    }
+
+    /**
+     * calls when a flag is changed (WorldGuard plugin support)
+     *
+     */
+    public void changeFlag(WorldGuardManager.Flag flag, boolean value) {
+        if (flag == WorldGuardManager.Flag.PASSIVE) {
+            boolean wasPassiveUnlocked = isPassiveUnlocked();
+            flags.put(flag, value);
+            boolean isPassiveUnlocked = isPassiveUnlocked();
+
+            if (isPassiveUnlocked != wasPassiveUnlocked) {
+                style.abilityHandler.onStyleUnequip(this);
+                if (isPassiveUnlocked) {
+                    style.abilityHandler.onStyleEquip(this);
+                }
+            }
+        } else if (flag == WorldGuardManager.Flag.SPEED) {
+            flags.put(flag, value);
+            updateSpeed();
+
+
+        }else {
+            flags.put(flag, value);
+        }
+
+
+
+
     }
 
 }
