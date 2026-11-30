@@ -52,7 +52,7 @@ public class AbilityManager implements Listener {
     }
 
 
-    public void     register(Player player) {
+    public void  register(Player player) {
 
         playerAbilityStates.put(player, new PlayerAbilityState(player, plugin));
 

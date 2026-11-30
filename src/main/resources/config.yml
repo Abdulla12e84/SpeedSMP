@@ -324,7 +324,6 @@ info_menu:
 #   close-after-reveal:      true/false - closes the menu after reveal-ticks
 #                            (if false the player has to close it themselves)
 #   fill-empty-slots:        true/false - fills every empty slot with the filler item
-#   enabled-styles:          Styles that can appear behind the cards (empty list = all styles)
 #                            e.g. [STORM, PHANTOM, EMBER]
 #   allow-duplicate-styles:  true/false - if false, every card shows a different style
 #                            (once all enabled styles are used it starts over)
@@ -351,7 +350,6 @@ cards_menu:
   reveal-ticks: 40
   close-after-reveal: true
   fill-empty-slots: false
-  enabled-styles: []
   allow-duplicate-styles: true
   chosen-lore: "<aqua>◆ Your new style"
   not-picked-lore: "<gray>◆ Not picked"
@@ -400,70 +398,4 @@ cards_menu:
   #    glowing: false
   #    amount: 1
 
-  # The revealed card of each style, the key is the style name.
-  # A style without an entry here uses its item from info_menu instead.
-  items:
-    storm:
-      material: "NETHER_STAR"
-      name: "<gradient:#2f729e:#24465c><i:false>ѕᴛᴏʀᴍ</gradient>"
-      lore: []
-      custom-model-data: 5
-      glowing: false
-      amount: 1
-    phantom:
-      material: "NETHER_STAR"
-      name: "<gradient:#616e90:#3c455c><i:false>ᴘʜᴀɴᴛᴏᴍ</gradient>"
-      lore: []
-      custom-model-data: 4
-      glowing: false
-      amount: 1
-    ember:
-      material: "NETHER_STAR"
-      name: "<gradient:#d7af36:#93751d><i:false>ᴇᴍʙᴇʀ</gradient>"
-      lore: []
-      custom-model-data: 3
-      glowing: false
-      amount: 1
-    chrono:
-      material: "NETHER_STAR"
-      name: "<aqua><i:false>Chrono"
-      lore: []
-      custom-model-data: 6
-      glowing: false
-      amount: 1
-    bulwark:
-      material: "NETHER_STAR"
-      name: "<aqua><i:false>Bulwark"
-      lore: []
-      custom-model-data: 6
-      glowing: false
-      amount: 1
-    confuser:
-      material: "NETHER_STAR"
-      name: "<aqua><i:false>Confuser"
-      lore: []
-      custom-model-data: 6
-      glowing: false
-      amount: 1
-    slime:
-      material: "NETHER_STAR"
-      name: "<aqua><i:false>Slime"
-      lore: []
-      custom-model-data: 6
-      glowing: false
-      amount: 1
-    trickster:
-      material: "NETHER_STAR"
-      name: "<aqua><i:false>Trickster"
-      lore: []
-      custom-model-data: 6
-      glowing: false
-      amount: 1
-    leaper:
-      material: "NETHER_STAR"
-      name: "<aqua><i:false>Leaper"
-      lore: []
-      custom-model-data: 6
-      glowing: false
-      amount: 1
 

@@ -22,11 +22,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.EnumMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class StyleCardListener implements Listener {
@@ -63,9 +59,8 @@ public class StyleCardListener implements Listener {
      */
     public void open(Player player, EquipmentSlot hand) {
         int[] cardSlots = plugin.configManager.getCardsMenuSlots();
-        Style[] cards = pickStyles(cardSlots.length);
 
-        StyleCardHolder holder = new StyleCardHolder(hand, cards);
+        StyleCardHolder holder = new StyleCardHolder(hand);
         Inventory inventory = Bukkit.createInventory(holder, plugin.configManager.getCardsMenuSize(), plugin.configManager.getCardsMenuTitle());
         holder.inventory = inventory;
 
@@ -90,21 +85,23 @@ public class StyleCardListener implements Listener {
      * @param count How many cards the menu has
      * @return One style per card
      */
-    private Style[] pickStyles(int count) {
-        List<Style> enabled = plugin.configManager.getCardsMenuStyles();
+    private Style[] pickStyles(int count, int chosenIndex) {
+        List<Style> allStyles = Arrays.asList(Style.values());
         Style[] cards = new Style[count];
         List<Style> pool = new ArrayList<>();
-        for (int i = 0; i < count; i++) {
-            if (plugin.configManager.cardsMenuAllowDuplicates()) {
-                cards[i] = enabled.get(ThreadLocalRandom.current().nextInt(enabled.size()));
-            } else {
-                if (pool.isEmpty()) {
-                    pool.addAll(enabled);
-                    Collections.shuffle(pool);
-                }
-                cards[i] = pool.removeFirst();
+        if (plugin.configManager.cardsMenuAllowDuplicates()) {
+            for (int i = 0; i < count; i++) {
+                cards[i] = allStyles.get(ThreadLocalRandom.current().nextInt(allStyles.size()));
+            }
+        } else {
+            Collections.shuffle(allStyles);
+            for (int i = 0; i < count; i++) {
+                cards[i] = allStyles.get(i);
             }
         }
+
+        cards[chosenIndex] = Style.values()[ThreadLocalRandom.current().nextInt(Style.values().length)];
+
         return cards;
     }
 
@@ -161,7 +158,7 @@ public class StyleCardListener implements Listener {
                 break;
             }
         }
-        if (cardIndex == -1 || cardIndex >= holder.cards.length) return;
+        if (cardIndex == -1 ) return;
 
         ItemStack held = player.getInventory().getItem(holder.hand);
         if (!isStyleReroll(held)) {
@@ -179,11 +176,13 @@ public class StyleCardListener implements Listener {
             player.getInventory().setItem(holder.hand, null);
         }
 
-        PlayerAbilityState playerAbilityState = plugin.abilityManager.getPlayerAbilityState(player);
-        playerAbilityState.setStyle(holder.cards[cardIndex]);
+        Style[] cards = pickStyles(cardSlots.length, cardIndex);
 
-        for (int i = 0; i < cardSlots.length && i < holder.cards.length; i++) {
-            holder.inventory.setItem(cardSlots[i], createRevealedCard(holder.cards[i], i == cardIndex));
+        PlayerAbilityState playerAbilityState = plugin.abilityManager.getPlayerAbilityState(player);
+        playerAbilityState.setStyle(cards[cardIndex]);
+
+        for (int i = 0; i < cardSlots.length && i < cards.length; i++) {
+            holder.inventory.setItem(cardSlots[i], createRevealedCard(cards[i], i == cardIndex));
         }
 
         if (plugin.configManager.cardsMenuPickSound()) plugin.playSound(player, Sounds.CARD_PICK);
@@ -206,13 +205,11 @@ public class StyleCardListener implements Listener {
     }
     private static class StyleCardHolder implements InventoryHolder {
         private final EquipmentSlot hand;
-        private final Style[] cards;
         private Inventory inventory;
         private boolean picked = false;
 
-        private StyleCardHolder(EquipmentSlot hand, Style[] cards) {
+        private StyleCardHolder(EquipmentSlot hand) {
             this.hand = hand;
-            this.cards = cards;
         }
 
         @Override

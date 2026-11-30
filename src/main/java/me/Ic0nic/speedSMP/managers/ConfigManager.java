@@ -48,7 +48,6 @@ public class ConfigManager {
     private boolean cardsMenuFillEmpty = true, cardsMenuAllowDuplicates = true, cardsMenuCloseAfterReveal = true;
     private boolean cardsMenuChosenGlowing = true, cardsMenuNotPickedGlowing = false;
     private boolean cardsMenuOpenSound = true, cardsMenuPickSound = true;
-    private List<Style> cardsMenuStyles = new ArrayList<>(List.of(Style.values()));
 
     public ConfigManager(SpeedSMP plugin) {
         this.plugin = plugin;
@@ -208,7 +207,6 @@ public class ConfigManager {
     public boolean cardsMenuNotPickedGlowing() { return cardsMenuNotPickedGlowing; }
     public boolean cardsMenuOpenSound() { return cardsMenuOpenSound; }
     public boolean cardsMenuPickSound() { return cardsMenuPickSound; }
-    public List<Style> getCardsMenuStyles() { return new ArrayList<>(cardsMenuStyles); }
     public Map<Integer, ItemStack> getCardsMenuDecorations() {
         Map<Integer, ItemStack> copy = new HashMap<>();
         cardsMenuDecorations.forEach((slot, item) -> copy.put(slot, item.clone()));
@@ -418,16 +416,6 @@ public class ConfigManager {
         cardsMenuOpenSound = menu.getBoolean("open-sound", true);
         cardsMenuPickSound = menu.getBoolean("pick-sound", true);
 
-        List<Style> styles = new ArrayList<>();
-        for (String name : menu.getStringList("enabled-styles")) {
-            try {
-                Style style = Style.valueOf(name.toUpperCase());
-                if (!styles.contains(style)) styles.add(style);
-            } catch (IllegalArgumentException e) {
-                plugin.getLogger().warning("[cards_menu] Unknown style '" + name + "' in enabled-styles, skipping.");
-            }
-        }
-        cardsMenuStyles = styles.isEmpty() ? new ArrayList<>(List.of(Style.values())) : styles;
 
         int[] slots = DEFAULT_CARD_SLOTS;
         List<Integer> slotList = menu.getIntegerList("card-slots");
@@ -479,7 +467,7 @@ public class ConfigManager {
             }
         }
 
-        ConfigurationSection itemsSection = menu.getConfigurationSection("items");
+        ConfigurationSection itemsSection = config.getConfigurationSection("info_menu.items");
         if (itemsSection == null) return;
 
         for (String key : itemsSection.getKeys(false)) {
