@@ -468,6 +468,7 @@ info_menu:
 #   slot:              Inventory slot (0-53) (only for decorations)
 #
 cards_menu:
+  # !!!!!!!!!!!!!!!!!!!!!!! DO NOT CHANGE THE TITLE IF YOU DONT KNOW WHAT ARE YOU DOING !!!!!!!!!!!!!!!!!!!!!!!
   title: "<white>"
   size: 54
   card-slots: [12, 13, 14, 21, 22, 23, 30, 31, 32]
