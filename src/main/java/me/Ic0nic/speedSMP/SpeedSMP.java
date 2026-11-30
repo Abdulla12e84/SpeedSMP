@@ -1,8 +1,8 @@
 package me.Ic0nic.speedSMP;
 
 import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
-import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.EmberDataHandler;
 import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.SlownessStackCounter;
+import me.Ic0nic.speedSMP.commandExecutor.SpeedComExecuter;
 import me.Ic0nic.speedSMP.enums.Messages;
 import me.Ic0nic.speedSMP.enums.Sounds;
 import me.Ic0nic.speedSMP.enums.Style;
@@ -64,7 +64,7 @@ public final class SpeedSMP extends JavaPlugin {
     @Override
     public void onEnable() {
         instance = this;
-        checkVersion();
+
         worldGuardManager.onEnable();
         versionManager = new VersionManager(this);
 

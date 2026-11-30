@@ -22,14 +22,14 @@ public abstract class AbstractConfigData {
      * This method is called when config.yml is loaded/reloaded, and it would load all values into this object
      * @param config The configuration section to be used for loading
      */
-    public void load(ConfigurationSection config, SpeedSMP plugin) {
+    public void load(ConfigurationSection config) {
         cooldown = Math.clamp(config.getInt("cooldown", 1200), 100, 1000);
 
         String enable = config.getString("enabled", "true");
 
         switch(enable.trim().toLowerCase()) {
             case "true":
-                enabled = isAvailable(plugin);
+                enabled = isAvailable(SpeedSMP.getInstance());
 
 
                 break;

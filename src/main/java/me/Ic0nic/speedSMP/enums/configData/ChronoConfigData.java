@@ -31,8 +31,8 @@ public class ChronoConfigData extends AbstractConfigData {
      * @param config The configuration section to be used for loading
      */
     @Override
-    public void load(ConfigurationSection config, SpeedSMP plugin) {
-        super.load(config, plugin);
+    public void load(ConfigurationSection config) {
+        super.load(config);
 
 
         enderPearlNewCooldown   = Math.clamp(config.getInt("ender-pearl-new-cooldown", enderPearlNewCooldown),1,20);

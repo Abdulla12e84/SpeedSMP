@@ -25,8 +25,8 @@ public class SlimeConfigData extends AbstractConfigData {
      * @param config The configuration section to be used for loading
      */
     @Override
-    public void load(ConfigurationSection config, SpeedSMP plugin) {
-        super.load(config, plugin);
+    public void load(ConfigurationSection config) {
+        super.load(config);
 
         scaleBase = Math.clamp(config.getDouble("scale-base", scaleBase),0.001,1);
         sneakingSpeed = Math.clamp(config.getDouble("sneaking-speed", sneakingSpeed),0.1,1);

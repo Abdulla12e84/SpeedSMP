@@ -156,7 +156,7 @@ public class ConfigManager {
 
 
         for (Style style : Style.values()) {
-            style.configData.load(config.getConfigurationSection("abilities." + style.name().toLowerCase()), plugin);
+            style.configData.load(config.getConfigurationSection("abilities." + style.name().toLowerCase()));
         }
 
     }

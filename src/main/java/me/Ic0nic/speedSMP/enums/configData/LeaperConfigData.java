@@ -24,8 +24,8 @@ public class LeaperConfigData extends AbstractConfigData {
      * @param config The configuration section to be used for loading
      */
     @Override
-    public void load(ConfigurationSection config, SpeedSMP plugin) {
-        super.load(config, plugin);
+    public void load(ConfigurationSection config) {
+        super.load(config);
 
         stepHeightIncrease = Math.clamp(config.getDouble("step-height-increase", stepHeightIncrease), 0.5, 1.5);
         safeFallIncrease = Math.clamp(config.getDouble("safe-fall-increase",safeFallIncrease), 1, 100);

@@ -25,8 +25,8 @@ public class ConfuserConfigData extends AbstractConfigData {
      * @param config The configuration section to be used for loading
      */
     @Override
-    public void load(ConfigurationSection config, SpeedSMP plugin) {
-        super.load(config, plugin);
+    public void load(ConfigurationSection config) {
+        super.load(config);
 
         // NOTE FORGOT TO APPLY CAPS
         requiresSight = config.getBoolean("requires-sight", requiresSight);

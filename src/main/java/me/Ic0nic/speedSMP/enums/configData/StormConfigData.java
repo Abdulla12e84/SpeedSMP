@@ -29,8 +29,8 @@ public class StormConfigData extends AbstractConfigData {
      * @param config The configuration section to be used for loading
      */
     @Override
-    public void load(ConfigurationSection config, SpeedSMP plugin) {
-        super.load(config, plugin);
+    public void load(ConfigurationSection config) {
+        super.load(config);
 
 
         range = Math.clamp(config.getDouble("range", range), 5, 25);

@@ -24,8 +24,8 @@ public class TricksterConfigData extends AbstractConfigData {
      * @param config The configuration section to be used for loading
      */
     @Override
-    public void load(ConfigurationSection config, SpeedSMP plugin) {
-        super.load(config, plugin);
+    public void load(ConfigurationSection config) {
+        super.load(config);
 
 
         range = Math.clamp(config.getInt("range", range), 5, 30);
