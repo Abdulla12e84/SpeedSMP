@@ -36,7 +36,7 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
         }
     }
 
-    private void sendErrorMessage(CommandSender sender, String errorDetail) {
+    public void sendErrorMessage(CommandSender sender, String errorDetail) {
         String errorFormat = "<red>Error  : <gray>%message%";
 
         if (plugin.messagesManager != null) {
@@ -364,12 +364,26 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                 break;
 
             case "give":
-                if (args.length == 3) {
-                    if (sender.hasPermission("speedSMP.give")) {
+                if (args.length == 3 || args.length == 4) {
+                    if (sender.hasPermission("speedsmp.give")) {
                         Player target = Bukkit.getPlayer(args[1]);
                         if (target == null) {
                             sendErrorMessage(sender, "Player not found!");
                             return true;
+                        }
+
+                        int amount = 1;
+                        if (args.length == 4) {
+                            try {
+                                amount = Integer.parseInt(args[3]);
+                                if (amount <= 0) {
+                                    sendErrorMessage(sender, "Amount must be greater than 0!");
+                                    return true;
+                                }
+                            } catch (NumberFormatException e) {
+                                sendErrorMessage(sender, "Amount must be a valid number!");
+                                return true;
+                            }
                         }
 
                         ItemStack itemStack = null;
@@ -380,8 +394,9 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                         }
 
                         if (itemStack != null) {
+                            itemStack.setAmount(amount);
                             target.getInventory().addItem(itemStack);
-                            sendSuccessMessage(sender, "Successfully gave item to " + target.getName());
+                            sendSuccessMessage(sender, "Successfully gave " + amount + "x item to " + target.getName());
                         } else {
                             sendErrorMessage(sender, "Invalid item type! Use speed_jar or style_reroll.");
                         }
@@ -390,7 +405,7 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
                         return true;
                     }
                 } else {
-                    sendErrorMessage(sender, "Usage: /speedsmp give [player] [item]");
+                    sendErrorMessage(sender, "Usage: /speedsmp give <player> <item> [amount]");
                     return true;
                 }
                 break;
@@ -497,20 +512,20 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
             player.sendMessage(mm.deserialize("<gray>◆ <aqua>/speedsmp activateultimate <dark_gray>» <white>Activate your ultimate"));
             player.sendMessage(mm.deserialize("<gray>◆ <aqua>/speedsmp control <dark_gray>» <white>Toggle Shift + F ultimate activation"));
 
-            if (sender.hasPermission("speedSMP.set")) {
+            if (sender.hasPermission("speedsmp.set")) {
                 player.sendMessage(mm.deserialize("<gray>◆ <aqua>/speedsmp setspeed <gray><player> <amount> <dark_gray>» <white>Set player's speed"));
                 player.sendMessage(mm.deserialize("<gray>◆ <aqua>/speedsmp setstyle <gray><player> <style> <dark_gray>» <white>Set player's style"));
             }
 
-            if (sender.hasPermission("speedSMP.give")) {
-                player.sendMessage(mm.deserialize("<gray>◆ <aqua>/speedsmp give <gray><player> <item> <dark_gray>» <white>Give custom items"));
+            if (sender.hasPermission("speedsmp.give")) {
+                player.sendMessage(mm.deserialize("<gray>◆ <aqua>/speedsmp give <gray><player> <item> [amount] <dark_gray>» <white>Give custom items"));
             }
 
-            if (sender.hasPermission("speedSMP.reload")) {
+            if (sender.hasPermission("speedsmp.reload")) {
                 player.sendMessage(mm.deserialize("<gray>◆ <aqua>/speedsmp reload <dark_gray>» <white>Reload plugin files"));
             }
 
-            if (sender.hasPermission("speedSMP.debug")) {
+            if (sender.hasPermission("speedsmp.debug")) {
                 player.sendMessage(mm.deserialize("<gray>◆ <aqua>/speedsmp debug <gray><option> <dark_gray>» <white>Debug plugin systems"));
             }
 
@@ -525,7 +540,7 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
             sender.sendMessage("§7◆ §b/speedsmp control §8» §fToggle Shift + F ultimate activation");
             sender.sendMessage("§7◆ §b/speedsmp setspeed <player> <amount> §8» §fSet player's speed");
             sender.sendMessage("§7◆ §b/speedsmp setstyle <player> <style> §8» §fSet player's style");
-            sender.sendMessage("§7◆ §b/speedsmp give <player> <item> §8» §fGive custom items");
+            sender.sendMessage("§7◆ §b/speedsmp give <player> <item> [amount] §8» §fGive custom items");
             sender.sendMessage("§7◆ §b/speedsmp reload §8» §fReload plugin files");
             sender.sendMessage("§7◆ §b/speedsmp debug <option> §8» §fDebug plugin systems");
             sender.sendMessage("§8╰────────────────────────────────────────────────────────");
@@ -534,32 +549,38 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command cmd, String label, String[] args) {
+        List<String> completions = new ArrayList<>();
+
         if (args.length == 1) {
-            List<String> completions = new ArrayList<>(List.of("view"));
+            completions.add("view");
+
             if (sender.hasPermission("speedsmp.set")) {
-                completions.add("setSpeed");
-                completions.add("setStyle");
-            }
-            if (sender.hasPermission("speedSMP.reload")) {
-                completions.add("reload");
-            }
-            if (sender.hasPermission("speedSMP.debug")) {
-                completions.add("debug");
+                completions.add("setspeed");
+                completions.add("setstyle");
             }
             if (sender.hasPermission("speedsmp.give")) {
                 completions.add("give");
+            }
+            if (sender.hasPermission("speedsmp.reload")) {
+                completions.add("reload");
+            }
+            if (sender.hasPermission("speedsmp.debug")) {
+                completions.add("debug");
             }
             if (sender instanceof Player player) {
                 completions.add("info");
                 completions.add("recipe");
                 completions.add("control");
                 int level = plugin.abilityManager.getPlayerAbilityState(player).getSpeed();
-                if (level > plugin.configManager.minLevel())
+                if (level > plugin.configManager.minLevel()) {
                     completions.add("withdraw");
-                if (level >= plugin.configManager.ultimateLevelRequirement())
-                    completions.add("activateUltimate");
+                }
+                if (level >= plugin.configManager.ultimateLevelRequirement()) {
+                    completions.add("activateultimate");
+                }
             }
-            return completions;
+
+            return org.bukkit.util.StringUtil.copyPartialMatches(args[0], completions, new ArrayList<>());
         }
 
         String currentSubCommand = args[0].toLowerCase();
@@ -567,71 +588,80 @@ public class SpeedComExecuter implements CommandExecutor, TabCompleter {
         if (args.length == 2) {
             switch (currentSubCommand) {
                 case "view":
-                    if (sender.hasPermission("speedSMP.view")) {
-                        return Bukkit.getOnlinePlayers().stream().map(Player::getName).toList();
+                    if (sender.hasPermission("speedsmp.view")) {
+                        completions.addAll(Bukkit.getOnlinePlayers().stream().map(Player::getName).toList());
                     }
                     break;
                 case "setspeed", "setstyle":
-                    if (sender.hasPermission("speedSMP.set")) {
-                        return Bukkit.getOnlinePlayers().stream().map(Player::getName).toList();
+                    if (sender.hasPermission("speedsmp.set")) {
+                        completions.addAll(Bukkit.getOnlinePlayers().stream().map(Player::getName).toList());
                     }
                     break;
                 case "give":
-                    if (sender.hasPermission("speedSMP.give")) {
-                        return Bukkit.getOnlinePlayers().stream().map(Player::getName).toList();
+                    if (sender.hasPermission("speedsmp.give")) {
+                        completions.addAll(Bukkit.getOnlinePlayers().stream().map(Player::getName).toList());
                     }
                     break;
                 case "withdraw":
                     if (sender instanceof Player player) {
-                        if (plugin.abilityManager.getPlayerAbilityState(player).getSpeed() > plugin.configManager.minLevel())
-                            return List.of("<Integer>");
+                        int currentSpeed = plugin.abilityManager.getPlayerAbilityState(player).getSpeed();
+                        if (currentSpeed > plugin.configManager.minLevel()) {
+                            completions.addAll(List.of("1", "5", "10", String.valueOf(currentSpeed)));
+                        }
                     }
                     break;
                 case "debug":
-                    if (sender.hasPermission("speedSMP.debug")) {
-                        return List.of("actionbar", "configmessage", "sound");
+                    if (sender.hasPermission("speedsmp.debug")) {
+                        completions.addAll(List.of("actionbar", "configmessage", "sound"));
                     }
                     break;
                 case "recipe":
                     if (sender instanceof Player) {
-                        return List.of("speed_Jar", "style_Reroll");
+                        completions.addAll(List.of("speed_jar", "style_reroll"));
                     }
                     break;
             }
+            return org.bukkit.util.StringUtil.copyPartialMatches(args[1], completions, new ArrayList<>());
         }
 
         if (args.length == 3) {
-
             switch (currentSubCommand) {
                 case "setspeed":
-                    if (sender.hasPermission("speedSMP.set")) {
-                        return List.of("<Integer>");
+                    if (sender.hasPermission("speedsmp.set")) {
+                        completions.addAll(List.of("1", "5", "10", "20"));
                     }
                     break;
                 case "setstyle":
-                    if (sender.hasPermission("speedSMP.set")) {
-                        return Arrays.stream(Style.values()).map(Style::toString).toList();
-                    }
-                    break;
-                case "debug":
-
-                    if (sender.hasPermission("speedSMP.debug")) {
-                        String debugSub = args[1].toLowerCase();
-                        if (debugSub.equals("configmessage")) {
-                            return Arrays.stream(Messages.values()).map(Messages::toString).toList();
-                        } else if (debugSub.equals("sound")) {
-                            return Arrays.stream(Sounds.values()).map(Sounds::toString).toList();
-                        }
+                    if (sender.hasPermission("speedsmp.set")) {
+                        completions.addAll(Arrays.stream(Style.values()).map(Style::getDisplayName).toList());
                     }
                     break;
                 case "give":
-                    if (sender.hasPermission("speedSMP.give")) {
-                        return List.of("speed_Jar", "style_Reroll");
+                    if (sender.hasPermission("speedsmp.give")) {
+                        completions.addAll(List.of("speed_jar", "style_reroll"));
+                    }
+                    break;
+                case "debug":
+                    if (sender.hasPermission("speedsmp.debug")) {
+                        String debugSub = args[1].toLowerCase();
+                        if (debugSub.equals("configmessage")) {
+                            completions.addAll(Arrays.stream(Messages.values()).map(Messages::name).toList());
+                        } else if (debugSub.equals("sound")) {
+                            completions.addAll(Arrays.stream(Sounds.values()).map(Sounds::name).toList());
+                        }
                     }
                     break;
             }
-
+            return org.bukkit.util.StringUtil.copyPartialMatches(args[2], completions, new ArrayList<>());
         }
+
+        if (args.length == 4) {
+            if (currentSubCommand.equals("give") && sender.hasPermission("speedsmp.give")) {
+                completions.addAll(List.of("1", "5", "16", "32", "64"));
+                return org.bukkit.util.StringUtil.copyPartialMatches(args[3], completions, new ArrayList<>());
+            }
+        }
+
         return List.of();
     }
 }

@@ -1,6 +1,6 @@
 package me.Ic0nic.speedSMP.managers.packet;
 
-import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerTickingState;
+
 import me.Ic0nic.speedSMP.SpeedSMP;
 import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
 import org.bukkit.entity.Player;
@@ -50,5 +50,9 @@ public class PacketManager {
         if (packetHandler == null) return;
         packetHandler.updateTicks(player, ticks, frozen);
 
+    }
+
+    public boolean isAvailable() {
+        return packetHandler != null;
     }
 }

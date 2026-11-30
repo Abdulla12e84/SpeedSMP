@@ -6,6 +6,8 @@ import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.*;
 import me.Ic0nic.speedSMP.enums.Messages;
 import me.Ic0nic.speedSMP.enums.Sounds;
 import me.Ic0nic.speedSMP.enums.Style;
+import me.Ic0nic.speedSMP.managers.worldGuard.WorldGuardManager;
+import me.Ic0nic.speedSMP.enums.abilityHandlers.EmberAbilityHandler;
 import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
@@ -17,8 +19,10 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.ProjectileLaunchEvent;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Arrays;
 import java.util.Random;
-import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * A playerAbilityState is an object that holds all player related values and methods for a player
@@ -30,6 +34,13 @@ public class PlayerAbilityState {
     public final Player player;
     public final SpeedSMP plugin;
 
+    public final HashMap<WorldGuardManager.Flag, Boolean> flags = new HashMap<>(Map.of(
+            WorldGuardManager.Flag.ACTIONBAR, true,
+            WorldGuardManager.Flag.PASSIVE, true,
+            WorldGuardManager.Flag.ULTIMATE, true,
+            WorldGuardManager.Flag.SPEED, true
+    ) );
+
     private int speed;
     private Style style;
 
@@ -38,7 +49,7 @@ public class PlayerAbilityState {
     public final AutoDodgeHandler autoDodgeHandler = new AutoDodgeHandler(this);
     public final SlownessStackCounter slowStackCounter = new SlownessStackCounter(this);
     public final SprintTrackerHandler sprintTrackerHandler = new SprintTrackerHandler(this);
-    public final DoubleSpeedHandler doubleSpeedHandler = new DoubleSpeedHandler(this);
+    public final EmberDataHandler emberDataHandler = new EmberDataHandler(this);
     public final BulwarkTankSlownessHandler bulwarkTankSlownessHandler = new BulwarkTankSlownessHandler(this);
     public final SlimeSizeHandler slimeSizeHandler;
     public final Cooldown cooldown = new Cooldown(this);
@@ -78,6 +89,7 @@ public class PlayerAbilityState {
 
         if (wasPassiveUnlocked != isPassiveUnlocked) {
             if (isPassiveUnlocked) {
+                style.abilityHandler.onStyleUnequip(this);
                 style.abilityHandler.onStyleEquip(this);
             } else {
                 style.abilityHandler.onStyleUnequip(this);
@@ -96,29 +108,32 @@ public class PlayerAbilityState {
         return speed;
     }
 
+
     /**
      * updates player's movement speed attribute according to the player `speed level` and `speedPerLevel`
      *
      */
     public void updateSpeed() {
-        slimeSizeHandler.clean();
         AttributeInstance speedAttr = player.getAttribute(Attribute.MOVEMENT_SPEED);
         if (speedAttr == null) return;
 
         speedAttr.removeModifier(PlayerAbilityState.speedModifierKey);
         speedAttr.removeModifier(SlownessStackCounter.slownessModifierKey);
-        speedAttr.removeModifier(DoubleSpeedHandler.doubleSpeedKey);
+        
 
-        speedAttr.addModifier(new AttributeModifier(speedModifierKey, plugin.configManager.speedPerLevel() * speed, AttributeModifier.Operation.ADD_SCALAR));
-        speedAttr.addModifier(new AttributeModifier(SlownessStackCounter.slownessModifierKey, slowStackCounter.getAppliedSlowness(), AttributeModifier.Operation.ADD_SCALAR));
-        if (doubleSpeedHandler.hasDoubleSpeedOn()) {
-            speedAttr.addModifier(new AttributeModifier(DoubleSpeedHandler.doubleSpeedKey, 1 , AttributeModifier.Operation.MULTIPLY_SCALAR_1));
+
+        if (flags.get(WorldGuardManager.Flag.SPEED)) {
+            speedAttr.addModifier(new AttributeModifier(speedModifierKey, plugin.configManager.speedPerLevel() * speed, AttributeModifier.Operation.ADD_SCALAR));
         }
-
-
-
-        //speedAttr.setBaseValue(0.1* (1 + (plugin.configManager.speedPerLevel() * (speed * (doubleSpeedHandler.hasDoubleSpeedOn()?2:1)))-slowStackCounter.getAppliedSlowness()));
+        speedAttr.addModifier(new AttributeModifier(SlownessStackCounter.slownessModifierKey, slowStackCounter.getAppliedSlowness(), AttributeModifier.Operation.ADD_SCALAR));
     }
+        /*if (emberDataHandler.hasSpeedBuffOn()) {
+            speedAttr.addModifier(new AttributeModifier(EmberDataHandler.key, 1 , AttributeModifier.Operation.MULTIPLY_SCALAR_1));
+        }*/
+
+
+    private boolean passiveAllowedCached = true;
+
 
 
     /**
@@ -150,8 +165,9 @@ public class PlayerAbilityState {
      * Rerolls the player's style randomly
      */
     public void rerollStyle() {
-        Style style = Style.values()[(new Random()).nextInt(Style.values().length)];
-        setStyle(style);
+        ArrayList<Style> styles = new ArrayList<>(Arrays.asList(Style.values()));
+        styles.removeIf(s -> !s.isEnabled());
+        setStyle(styles.get(new Random().nextInt(styles.size())));
     }
 
 
@@ -178,6 +194,13 @@ public class PlayerAbilityState {
     public boolean activateUltimate() {
 
         if (getSpeed() < plugin.configManager.ultimateLevelRequirement()) {
+            return false;
+        }
+
+        if (!flags.get(WorldGuardManager.Flag.ULTIMATE)) {
+            if (plugin.executor != null) {
+                plugin.executor.sendErrorMessage(player, "You cannot use your ultimate ability in this area!");
+            }
             return false;
         }
 
@@ -215,7 +238,7 @@ public class PlayerAbilityState {
 
 
     public boolean isPassiveUnlocked() {
-        return getSpeed() >= plugin.configManager.passiveLevelRequirement();
+        return getSpeed() >= plugin.configManager.passiveLevelRequirement() && flags.get(WorldGuardManager.Flag.PASSIVE);
     }
 
 
@@ -284,6 +307,36 @@ public class PlayerAbilityState {
     public void onAttemptsKnockbacked(EntityKnockbackByEntityEvent event) {
         if (!isPassiveUnlocked()) return;
         style.abilityHandler.onAttemptsKnockbacked(this, event);
+    }
+
+    /**
+     * calls when a flag is changed (WorldGuard plugin support)
+     *
+     */
+    public void changeFlag(WorldGuardManager.Flag flag, boolean value) {
+        if (flag == WorldGuardManager.Flag.PASSIVE) {
+            boolean wasPassiveUnlocked = isPassiveUnlocked();
+            flags.put(flag, value);
+            boolean isPassiveUnlocked = isPassiveUnlocked();
+
+            if (isPassiveUnlocked != wasPassiveUnlocked) {
+                style.abilityHandler.onStyleUnequip(this);
+                if (isPassiveUnlocked) {
+                    style.abilityHandler.onStyleEquip(this);
+                }
+            }
+        } else if (flag == WorldGuardManager.Flag.SPEED) {
+            flags.put(flag, value);
+            updateSpeed();
+
+
+        }else {
+            flags.put(flag, value);
+        }
+
+
+
+
     }
 
 }

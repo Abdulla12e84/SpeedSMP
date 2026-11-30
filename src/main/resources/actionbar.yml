@@ -40,7 +40,7 @@ styles:
     # the action bar that show when the player unlock the passive ability and the ability
     format: "<gradient:#616e90:#3c455c><bold>%speed% 🏃   |   %passive_num% %passive_icon%  |</bold></gradient> <white>%cooldown_icons% %ability_icon%</white>"
     # the action bar that show when the player didnt unlock the passive ability
-    inactive-passive-format: "<gradient:#616e90:#3c455c><bold>%speed% 🏃</bold>/<gradient>"
+    inactive-passive-format: "<gradient:#616e90:#3c455c><bold>%speed% 🏃</bold></gradient>"
     # the action bar that show when the player unlocked the passive ability and not the ability
     inactive-ability-format: "<gradient:#616e90:#3c455c><bold>%speed% 🏃   |   %passive_num% %passive_icon%</bold></gradient>"
 
@@ -127,9 +127,9 @@ styles:
       - "\ue811"
       - "\ue812"
       - "\ue813"
-    format: "<gradient:#4DB083:#278258><bold>%speed% 🏃   |   %passive_num% %passive_icon%  |</bold></gradient> <white>%cooldown_icons% %ability_icon%</white>"
+    format: "<gradient:#4DB083:#278258><bold>%speed% 🏃  |</bold></gradient> <white>%cooldown_icons% %ability_icon%</white>"
     inactive-passive-format: "<gradient:#4DB083:#278258><bold>%speed% 🏃</bold></gradient>"
-    inactive-ability-format: "<gradient:#4DB083:#278258><bold>%speed% 🏃   |   %passive_num% %passive_icon%</bold></gradient>"
+    inactive-ability-format: "<gradient:#4DB083:#278258><bold>%speed% 🏃</bold></gradient>"
   bulwark:
     icons:
       passive_icon: "⚡"
@@ -185,9 +185,9 @@ styles:
       - "\ue811"
       - "\ue812"
       - "\ue813"
-    format: "<gradient:#CC49CC:#E35DE3><bold>%speed% 🏃   |   %passive_num% %passive_icon%  |</bold></gradient> <white>%cooldown_icons% %ability_icon%</white>"
+    format: "<gradient:#CC49CC:#E35DE3><bold>%speed% 🏃 |</bold></gradient> <white>%cooldown_icons% %ability_icon%</white>"
     inactive-passive-format: "<gradient:#CC49CC:#E35DE3><bold>%speed% 🏃</bold></gradient>"
-    inactive-ability-format: "<gradient:#CC49CC:#E35DE3><bold>%speed% 🏃   |   %passive_num% %passive_icon%</bold></gradient>"
+    inactive-ability-format: "<gradient:#CC49CC:#E35DE3><bold>%speed% 🏃</bold></gradient>"
   slime:
     icons:
       passive_icon: "⚡"
@@ -272,7 +272,7 @@ styles:
       - "\ue811"
       - "\ue812"
       - "\ue813"
-    format: "<gradient:#FDE047:#FFF3B0><bold>%speed% 🏃   |   %passive_num% %passive_icon%  |</bold></gradient> <white>%cooldown_icons% %ability_icon%</white>"
+    format: "<gradient:#FDE047:#FFF3B0><bold>%speed% 🏃  |</bold></gradient> <white>%cooldown_icons% %ability_icon%</white>"
     inactive-passive-format: "<gradient:#FDE047:#FFF3B0><bold>%speed% 🏃</bold></gradient>"
-    inactive-ability-format: "<gradient:#FDE047:#FFF3B0><bold>%speed% 🏃   |   %passive_num% %passive_icon%</bold></gradient>"
+    inactive-ability-format: "<gradient:#FDE047:#FFF3B0><bold>%speed% 🏃</bold></gradient>"
 

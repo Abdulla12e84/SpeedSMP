@@ -10,6 +10,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
+import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
@@ -80,5 +81,17 @@ public class TricksterAbilityHandler extends AbstractAbilityHandler {
     public void onStyleUnequip(PlayerAbilityState playerAbilityState) {
         playerAbilityState.plugin.packetManager.refreshArmor(playerAbilityState);
         hiddenArmorPAS.remove(playerAbilityState.player.getEntityId());
+    }
+
+
+    /**
+     * produces the passive number that is displayed in actionbar
+     * @param playerAbilityState
+     * @return
+     */
+    @Override
+    public String getPassiveDisplay(PlayerAbilityState playerAbilityState) {
+
+        return Boolean.toString(!playerAbilityState.player.hasPotionEffect(PotionEffectType.INVISIBILITY));
     }
 }

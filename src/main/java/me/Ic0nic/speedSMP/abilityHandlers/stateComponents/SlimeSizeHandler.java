@@ -48,12 +48,27 @@ public class SlimeSizeHandler {
             attribute.addModifier(new AttributeModifier(key, configData.getScaleIncrease() * eatenSlimeballs.size(), AttributeModifier.Operation.ADD_NUMBER));
         }
 
-        if (playerAbilityState.plugin.isSuitableVersion) {
+        attribute  = playerAbilityState.player.getAttribute(Attribute.ENTITY_INTERACTION_RANGE);
+
+        if (attribute != null) {
+            attribute.addModifier(new AttributeModifier(key, getEatenSlimeballs() * configData.getReachPerSlimeball(), AttributeModifier.Operation.ADD_NUMBER));
+        }
+
+
+        attribute = playerAbilityState.player.getAttribute(Attribute.BLOCK_INTERACTION_RANGE);
+
+        if (attribute != null) {
+            attribute.addModifier(new AttributeModifier(key, getEatenSlimeballs() * configData.getReachPerSlimeball(), AttributeModifier.Operation.ADD_NUMBER));
+        }
+
+        if (playerAbilityState.plugin.versionManager.is26_2()) {
             attribute = playerAbilityState.player.getAttribute(Attribute.BOUNCINESS);
             if (attribute != null) {
                 attribute.addModifier(new AttributeModifier(key, (1-configData.getBouncinessBase())/configData.getSlimeballLimit() * eatenSlimeballs.size(), AttributeModifier.Operation.ADD_NUMBER));
             }
         }
+
+        playerAbilityState.plugin.actionBarListener.refreshActionBar(playerAbilityState);
 
     }
 
@@ -72,7 +87,20 @@ public class SlimeSizeHandler {
             attribute.removeModifier(key);
         }
 
-        if (playerAbilityState.plugin.isSuitableVersion) {
+        attribute  = playerAbilityState.player.getAttribute(Attribute.ENTITY_INTERACTION_RANGE);
+
+        if (attribute != null) {
+            attribute.removeModifier(key);
+        }
+
+
+        attribute = playerAbilityState.player.getAttribute(Attribute.BLOCK_INTERACTION_RANGE);
+
+        if (attribute != null) {
+            attribute.removeModifier(key);
+        }
+
+        if (playerAbilityState.plugin.versionManager.is26_2()) {
             attribute = playerAbilityState.player.getAttribute(Attribute.BOUNCINESS);
             if (attribute != null) {
                 attribute.removeModifier(key);
@@ -83,6 +111,10 @@ public class SlimeSizeHandler {
 
     public boolean canEatMore() {
         return  eatenSlimeballs.size() < ((SlimeConfigData) Style.SLIME.configData).getSlimeballLimit();
+    }
+
+    public int getEatenSlimeballs() {
+        return eatenSlimeballs.size();
     }
 
 }

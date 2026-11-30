@@ -64,4 +64,16 @@ public class BulwarkAbilityHandler extends AbstractAbilityHandler {
 
     }
 
+
+    /**
+     * produces the passive number that is displayed in actionbar
+     * @param playerAbilityState
+     * @return
+     */
+    @Override
+    public String getPassiveDisplay(PlayerAbilityState playerAbilityState) {
+
+        return String.format("%.1f", playerAbilityState.bulwarkTankSlownessHandler.getDuration());
+    }
+
 }
