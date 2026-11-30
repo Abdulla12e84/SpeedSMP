@@ -7,6 +7,7 @@ import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.BulwarkTankSlownessHan
 import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.EmberDataHandler;
 import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.SlownessStackCounter;
 import me.Ic0nic.speedSMP.enums.Style;
+import me.Ic0nic.speedSMP.enums.abilityHandlers.EmberAbilityHandler;
 import me.Ic0nic.speedSMP.enums.abilityHandlers.SlimeAbilityHandler;
 import org.bukkit.Bukkit;
 import org.bukkit.attribute.Attribute;
@@ -67,7 +68,7 @@ public class AbilityManager implements Listener {
 
         speedAttr.removeModifier(PlayerAbilityState.speedModifierKey);
         speedAttr.removeModifier(SlownessStackCounter.slownessModifierKey);
-        speedAttr.removeModifier(EmberDataHandler.key);
+        speedAttr.removeModifier(EmberAbilityHandler.key);
         speedAttr.removeModifier(BulwarkTankSlownessHandler.key);
     }
 

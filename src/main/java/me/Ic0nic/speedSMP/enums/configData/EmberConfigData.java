@@ -29,8 +29,8 @@ public class EmberConfigData extends AbstractConfigData{
      * @param config The configuration section to be used for loading
      */
     @Override
-    public void load(ConfigurationSection config, SpeedSMP plugin) {
-        super.load(config, plugin);
+    public void load(ConfigurationSection config) {
+        super.load(config);
 
         speedBuff = Math.clamp(config.getDouble("speed-buff", speedBuff), 0, 0.5);
         growthRate = Math.clamp(config.getDouble("growth-rate", growthRate), 0.3, 1);

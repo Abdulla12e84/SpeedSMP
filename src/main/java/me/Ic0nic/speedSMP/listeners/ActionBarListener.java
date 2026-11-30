@@ -98,10 +98,11 @@ public class ActionBarListener {
         Bukkit.getScheduler().runTaskTimer(plugin, () -> {
             if (!enabled) return;
 
-
+            PlayerAbilityState playerAbilityState;
             for (Player player : Bukkit.getOnlinePlayers()) {
+                playerAbilityState = plugin.abilityManager.getPlayerAbilityState(player);
                 if (!playerAbilityState.flags.get(WorldGuardManager.Flag.ACTIONBAR)) continue;
-                refreshActionBar(plugin.abilityManager.getPlayerAbilityState(player));
+                refreshActionBar(playerAbilityState);
             }
         }, 0L, plugin.configManager.actionBarUpdate());
 

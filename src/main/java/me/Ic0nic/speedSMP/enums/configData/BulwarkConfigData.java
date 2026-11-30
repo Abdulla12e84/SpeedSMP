@@ -29,8 +29,8 @@ public class BulwarkConfigData extends AbstractConfigData {
      * @param config The configuration section to be used for loading
      */
     @Override
-    public void load(ConfigurationSection config, SpeedSMP plugin) {
-        super.load(config, plugin);
+    public void load(ConfigurationSection config) {
+        super.load(config);
 
 
         sneakingResistance = Math.clamp(config.getDouble("sneaking-resistance", sneakingResistance),0.05,0.4);
