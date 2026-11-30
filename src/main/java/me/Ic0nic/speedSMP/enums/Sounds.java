@@ -21,5 +21,7 @@ public enum Sounds {
     HOTKEY_ENABLED,
     HOTKEY_DISABLED,
     STILL_COOLDOWN,
-    READY_ULTIMATE
+    READY_ULTIMATE,
+    CARD_OPEN,
+    CARD_PICK
 }

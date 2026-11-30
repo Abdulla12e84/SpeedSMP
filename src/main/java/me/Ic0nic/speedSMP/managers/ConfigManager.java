@@ -4,6 +4,7 @@ import me.Ic0nic.speedSMP.SpeedSMP;
 import me.Ic0nic.speedSMP.enums.Style;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
@@ -14,9 +15,14 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.components.CustomModelDataComponent;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 
 public class ConfigManager {
     private final SpeedSMP plugin;
@@ -28,6 +34,20 @@ public class ConfigManager {
     private boolean COUNT_ENTITIES_HIT=true;
     private Inventory recipeSpeedJarInv, recipeStyleRerollInv;
     private Inventory infoMenuInv;
+    private final Map<String, ItemStack> infoMenuItems = new HashMap<>();
+
+    private static final int[] DEFAULT_CARD_SLOTS = {11, 13, 15, 20, 22, 24, 29, 31, 33};
+    private Component cardsMenuTitle = Component.text("Pick a Card", NamedTextColor.AQUA);
+    private int[] cardsMenuSlots = DEFAULT_CARD_SLOTS;
+    private int cardsMenuRevealTicks = 40;
+    private ItemStack cardsMenuFiller, cardsMenuHiddenCard;
+    private Component cardsMenuChosenLore, cardsMenuNotPickedLore;
+    private final Map<String, ItemStack> cardsMenuItems = new HashMap<>();
+    private final Map<Integer, ItemStack> cardsMenuDecorations = new HashMap<>();
+    private int cardsMenuSize = 54;
+    private boolean cardsMenuFillEmpty = true, cardsMenuAllowDuplicates = true, cardsMenuCloseAfterReveal = true;
+    private boolean cardsMenuChosenGlowing = true, cardsMenuNotPickedGlowing = false;
+    private boolean cardsMenuOpenSound = true, cardsMenuPickSound = true;
 
     public ConfigManager(SpeedSMP plugin) {
         this.plugin = plugin;
@@ -63,6 +83,7 @@ public class ConfigManager {
         config.options().copyDefaults(true);
         loadConfig();
         loadInfoMenu();
+        loadCardsMenu();
 
     }
 
@@ -168,6 +189,49 @@ public class ConfigManager {
 
     public Inventory getInfoMenuInv() { return infoMenuInv; }
 
+    /**
+     * Retrieves a copy of an item of the info menu
+     *
+     * @param key The item key in config.yml under info_menu.items (e.g. "storm")
+     * @return A copy of the item, or null if the info menu has no such item
+     */
+    public ItemStack getInfoMenuItem(String key) {
+        ItemStack item = infoMenuItems.get(key.toLowerCase());
+        return item == null ? null : item.clone();
+    }
+
+    public int getCardsMenuSize() { return cardsMenuSize; }
+    public boolean cardsMenuFillEmpty() { return cardsMenuFillEmpty; }
+    public boolean cardsMenuAllowDuplicates() { return cardsMenuAllowDuplicates; }
+    public boolean cardsMenuCloseAfterReveal() { return cardsMenuCloseAfterReveal; }
+    public boolean cardsMenuChosenGlowing() { return cardsMenuChosenGlowing; }
+    public boolean cardsMenuNotPickedGlowing() { return cardsMenuNotPickedGlowing; }
+    public boolean cardsMenuOpenSound() { return cardsMenuOpenSound; }
+    public boolean cardsMenuPickSound() { return cardsMenuPickSound; }
+    public Map<Integer, ItemStack> getCardsMenuDecorations() {
+        Map<Integer, ItemStack> copy = new HashMap<>();
+        cardsMenuDecorations.forEach((slot, item) -> copy.put(slot, item.clone()));
+        return copy;
+    }
+    public Component getCardsMenuTitle() { return cardsMenuTitle; }
+    public int[] getCardsMenuSlots() { return cardsMenuSlots.clone(); }
+    public int getCardsMenuRevealTicks() { return cardsMenuRevealTicks; }
+    public ItemStack getCardsMenuFiller() { return cardsMenuFiller.clone(); }
+    public ItemStack getCardsMenuHiddenCard() { return cardsMenuHiddenCard.clone(); }
+    public Component getCardsMenuChosenLore() { return cardsMenuChosenLore; }
+    public Component getCardsMenuNotPickedLore() { return cardsMenuNotPickedLore; }
+
+    /**
+     * Retrieves a copy of the revealed card of a style
+     *
+     * @param key The style name (e.g. "storm"), the key under cards_menu.items in config.yml
+     * @return A copy of the item, or null if the cards menu has no item for that style
+     */
+    public ItemStack getCardsMenuItem(String key) {
+        ItemStack item = cardsMenuItems.get(key.toLowerCase());
+        return item == null ? null : item.clone();
+    }
+
     public void end() {
 
     }
@@ -176,6 +240,7 @@ public class ConfigManager {
         config = plugin.getConfig();
         loadConfig();
         loadInfoMenu();
+        loadCardsMenu();
     }
 
     private Component parseColoredText(String text) {
@@ -200,6 +265,8 @@ public class ConfigManager {
     }
 
     private void loadInfoMenu() {
+
+        infoMenuItems.clear();
 
         infoMenuInv = Bukkit.createInventory(null, 54,
                 Component.text("\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE000")
@@ -251,7 +318,7 @@ public class ConfigManager {
 
                 int customModelData = itemSection.getInt("custom-model-data", 0);
                 if (customModelData != 0) {
-                    org.bukkit.inventory.meta.components.CustomModelDataComponent cmd = meta.getCustomModelDataComponent();
+                    CustomModelDataComponent cmd = meta.getCustomModelDataComponent();
                     cmd.setFloats(List.of((float) customModelData));
                     meta.setCustomModelDataComponent(cmd);
                 }
@@ -261,11 +328,195 @@ public class ConfigManager {
 
                 itemStack.setItemMeta(meta);
                 infoMenuInv.setItem(slot, itemStack);
+                infoMenuItems.put(key.toLowerCase(), itemStack.clone());
 
             } catch (Exception e) {
                 plugin.getLogger().warning("[info_menu] Error loading item '" + key + "': " + e.getMessage());
             }
         }
+    }
+
+    /**
+     * Builds an item from a config section (material, amount, name, lore, custom-model-data and glowing)
+     *
+     * @param section The item's configuration section
+     * @param menu The menu name, used in warnings
+     * @param key The item key, used in warnings
+     * @param defaultMaterial The material to use when the section has none
+     * @return The item, or null if it is invalid
+     */
+    private ItemStack buildItem(ConfigurationSection section, String menu, String key, String defaultMaterial) {
+        String materialName = section.getString("material", defaultMaterial);
+        Material material = Material.matchMaterial(materialName.toUpperCase());
+        if (material == null) {
+            plugin.getLogger().warning("[" + menu + "] Invalid material '" + materialName + "' for item '" + key + "', skipping.");
+            return null;
+        }
+
+        int amount = Math.clamp(section.getInt("amount", 1), 1, 64);
+
+        ItemStack itemStack = new ItemStack(material, amount);
+        ItemMeta meta = itemStack.getItemMeta();
+        if (meta == null) return null;
+
+        String name = section.getString("name");
+        if (name != null && !name.isEmpty()) {
+            meta.displayName(parseColoredText(name));
+        }
+
+        List<String> loreLines = section.getStringList("lore");
+        if (!loreLines.isEmpty()) {
+            List<Component> loreComponents = new ArrayList<>();
+            for (String line : loreLines) {
+                loreComponents.add(parseColoredText(line));
+            }
+            meta.lore(loreComponents);
+        }
+
+        int customModelData = section.getInt("custom-model-data", 0);
+        if (customModelData != 0) {
+            CustomModelDataComponent cmd = meta.getCustomModelDataComponent();
+            cmd.setFloats(List.of((float) customModelData));
+            meta.setCustomModelDataComponent(cmd);
+        }
+
+        meta.setEnchantmentGlintOverride(section.getBoolean("glowing", false));
+
+        itemStack.setItemMeta(meta);
+        return itemStack;
+    }
+
+    /**
+     * Loads the cards_menu section of config.yml (the "Pick a Card" menu of the Style Reroll),
+     * invalid values are skipped with a warning and replaced by the defaults
+     */
+    private void loadCardsMenu() {
+
+        cardsMenuItems.clear();
+        cardsMenuDecorations.clear();
+
+        ConfigurationSection menu = config.getConfigurationSection("cards_menu");
+        if (menu == null) menu = config.createSection("cards_menu");
+        String title = menu.getString("title", "\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE002");
+        cardsMenuTitle = parseColoredText(title).decoration(TextDecoration.ITALIC, false);
+
+        cardsMenuRevealTicks = Math.clamp(menu.getInt("reveal-ticks", 40), 1, 600);
+
+        int size = menu.getInt("size", 54);
+        if (size < 9 || size > 54 || size % 9 != 0) {
+            plugin.getLogger().warning("[cards_menu] Invalid size " + size + " (must be 9, 18, 27, 36, 45 or 54), using 54.");
+            size = 54;
+        }
+        cardsMenuSize = size;
+
+        cardsMenuFillEmpty = menu.getBoolean("fill-empty-slots", true);
+        cardsMenuAllowDuplicates = menu.getBoolean("allow-duplicate-styles", true);
+        cardsMenuCloseAfterReveal = menu.getBoolean("close-after-reveal", true);
+        cardsMenuChosenGlowing = menu.getBoolean("chosen-glowing", true);
+        cardsMenuNotPickedGlowing = menu.getBoolean("not-picked-glowing", false);
+        cardsMenuOpenSound = menu.getBoolean("open-sound", true);
+        cardsMenuPickSound = menu.getBoolean("pick-sound", true);
+
+
+        int[] slots = DEFAULT_CARD_SLOTS;
+        List<Integer> slotList = menu.getIntegerList("card-slots");
+        if (!slotList.isEmpty()) {
+            LinkedHashSet<Integer> valid = new LinkedHashSet<>();
+            for (int slot : slotList) {
+                if (slot < 0 || slot >= cardsMenuSize) {
+                    plugin.getLogger().warning("[cards_menu] Invalid card slot " + slot + " for a menu of size " + cardsMenuSize + ", skipping.");
+                    continue;
+                }
+                valid.add(slot);
+            }
+            if (valid.isEmpty()) {
+                plugin.getLogger().warning("[cards_menu] No valid card-slots, using the defaults.");
+            } else {
+                slots = valid.stream().mapToInt(Integer::intValue).toArray();
+            }
+        }
+        if (slots == DEFAULT_CARD_SLOTS && cardsMenuSize < 54) {
+            slots = Arrays.stream(DEFAULT_CARD_SLOTS).filter(slot -> slot < cardsMenuSize).toArray();
+        }
+        cardsMenuSlots = slots;
+
+        cardsMenuFiller = loadMenuItem(menu, "filler", "cards_menu", "GRAY_STAINED_GLASS_PANE", " ", null);
+        cardsMenuHiddenCard = loadMenuItem(menu, "hidden-card", "cards_menu", "PAPER", "<aqua><i:false>Mystery Card",
+                List.of("<gray><i:false>Click to reveal your new style"));
+
+        cardsMenuChosenLore = parseColoredText(menu.getString("chosen-lore", "<aqua>◆ Your new style"))
+                .decoration(TextDecoration.ITALIC, false);
+        cardsMenuNotPickedLore = parseColoredText(menu.getString("not-picked-lore", "<gray>◆ Not picked"))
+                .decoration(TextDecoration.ITALIC, false);
+
+        ConfigurationSection decorations = menu.getConfigurationSection("decorations");
+        if (decorations != null) {
+            for (String key : decorations.getKeys(false)) {
+                ConfigurationSection decoSection = decorations.getConfigurationSection(key);
+                if (decoSection == null) continue;
+                try {
+                    int slot = decoSection.getInt("slot", 0);
+                    if (slot < 0 || slot >= cardsMenuSize) {
+                        plugin.getLogger().warning("[cards_menu] Invalid slot " + slot + " for decoration '" + key + "', skipping.");
+                        continue;
+                    }
+                    ItemStack item = buildItem(decoSection, "cards_menu", key, "STONE");
+                    if (item != null) cardsMenuDecorations.put(slot, item);
+                } catch (Exception e) {
+                    plugin.getLogger().warning("[cards_menu] Error loading decoration '" + key + "': " + e.getMessage());
+                }
+            }
+        }
+
+        ConfigurationSection itemsSection = config.getConfigurationSection("info_menu.items");
+        if (itemsSection == null) return;
+
+        for (String key : itemsSection.getKeys(false)) {
+            ConfigurationSection itemSection = itemsSection.getConfigurationSection(key);
+            if (itemSection == null) continue;
+
+            try {
+                ItemStack item = buildItem(itemSection, "cards_menu", key, "NETHER_STAR");
+                if (item != null) cardsMenuItems.put(key.toLowerCase(), item);
+            } catch (Exception e) {
+                plugin.getLogger().warning("[cards_menu] Error loading item '" + key + "': " + e.getMessage());
+            }
+        }
+    }
+
+    /**
+     * Loads a single item of a menu (filler, hidden card), it falls back to the defaults when it is missing or invalid
+     *
+     * @param menu The menu's configuration section
+     * @param key The item key inside the menu
+     * @param menuName The menu name, used in warnings
+     * @param defaultMaterial The material used for the default item
+     * @param defaultName The name used for the default item
+     * @param defaultLore The lore used for the default item, can be null
+     * @return The item, never null
+     */
+    private ItemStack loadMenuItem(ConfigurationSection menu, String key, String menuName, String defaultMaterial, String defaultName, List<String> defaultLore) {
+        ConfigurationSection section = menu.getConfigurationSection(key);
+        ItemStack item = null;
+        if (section != null) {
+            try {
+                item = buildItem(section, menuName, key, defaultMaterial);
+            } catch (Exception e) {
+                plugin.getLogger().warning("[" + menuName + "] Error loading item '" + key + "': " + e.getMessage());
+            }
+        }
+        if (item == null) {
+            item = new ItemStack(Material.matchMaterial(defaultMaterial));
+            ItemMeta meta = item.getItemMeta();
+            meta.displayName(parseColoredText(defaultName));
+            if (defaultLore != null) {
+                List<Component> lore = new ArrayList<>();
+                for (String line : defaultLore) lore.add(parseColoredText(line));
+                meta.lore(lore);
+            }
+            item.setItemMeta(meta);
+        }
+        return item;
     }
 
     private void setUpDefaultInventories() {

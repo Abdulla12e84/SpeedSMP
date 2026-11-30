@@ -9,6 +9,7 @@ import me.Ic0nic.speedSMP.enums.Style;
 import me.Ic0nic.speedSMP.listeners.ActionBarListener;
 import me.Ic0nic.speedSMP.listeners.DigestibleSlimeListener;
 import me.Ic0nic.speedSMP.listeners.EventListener;
+import me.Ic0nic.speedSMP.listeners.StyleCardListener;
 import me.Ic0nic.speedSMP.managers.*;
 import me.Ic0nic.speedSMP.managers.packet.PacketManager;
 import me.Ic0nic.speedSMP.managers.worldGuard.WorldGuardManager;
@@ -43,6 +44,7 @@ public final class SpeedSMP extends JavaPlugin {
     public MessagesManager messagesManager = new MessagesManager(this);
     public UpdateNotifier updateNotifier = new UpdateNotifier(this);
     public DigestibleSlimeListener digestibleSlimeListener;
+    public StyleCardListener styleCardListener;
     public PacketManager packetManager;
     public WorldGuardManager worldGuardManager = new WorldGuardManager(this);
     public VersionManager versionManager;
@@ -107,6 +109,7 @@ public final class SpeedSMP extends JavaPlugin {
         executor = new SpeedComExecuter(this);
 
         digestibleSlimeListener = new DigestibleSlimeListener(this);
+        styleCardListener = new StyleCardListener(this);
 
         updateNotifier.start();
     }
