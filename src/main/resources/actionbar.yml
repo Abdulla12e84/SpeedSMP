@@ -13,6 +13,7 @@ styles:
     icons:
       #the %passive_icon%
       passive_icon: "🛡"
+      passive_icon_false: "❌"
       # dont miss with this if you don't know what are you doing
       active_ability: "\ue615"
       inactive_ability: "\ue618"
@@ -47,6 +48,7 @@ styles:
   ember:
     icons:
       passive_icon: "☄"
+      passive_icon_false: "❌"
       active_ability: "\ue715"
       inactive_ability: "\ue718"
       inactive_cooldown: "\ue716"
@@ -75,6 +77,7 @@ styles:
   storm:
     icons:
       passive_icon: "⚡"
+      passive_icon_false: "❌"
       true_slowness_icon: "❄"
       false_slowness_icon: "❌"
       active_ability: "\ue815"
@@ -103,9 +106,8 @@ styles:
     inactive-ability-format: "<gradient:#2f729e:#24465c><bold>%speed% 🏃   |   %passive_num% %passive_icon%</bold></gradient>"
   chrono:
     icons:
-      passive_icon: "⚡"
-      true_slowness_icon: "❄"
-      false_slowness_icon: "❌"
+      passive_icon: "✔"
+      passive_icon_false: "❌"
       active_ability: "\uee15"
       inactive_ability: "\uee18"
       inactive_cooldown: "\uee16"
@@ -132,9 +134,8 @@ styles:
     inactive-ability-format: "<gradient:#4DB083:#278258><bold>%speed% 🏃   |   %passive_icon%</bold></gradient>"
   bulwark:
     icons:
-      passive_icon: "⚡"
-      true_slowness_icon: "❄"
-      false_slowness_icon: "❌"
+      passive_icon: "♭"
+      passive_icon_false: "❌"
       active_ability: "\ue915"
       inactive_ability: "\ue918"
       inactive_cooldown: "\ue916"
@@ -161,9 +162,8 @@ styles:
     inactive-ability-format: "<gradient:#AB6F26:#7D5525><bold>%speed% 🏃   |   %passive_num% %passive_icon%</bold></gradient>"
   confuser:
     icons:
-      passive_icon: "⚡"
-      true_slowness_icon: "❄"
-      false_slowness_icon: "❌"
+      passive_icon: "✔"
+      passive_icon_false: "❌"
       active_ability: "\ued15"
       inactive_ability: "\ued18"
       inactive_cooldown: "\ued16"
@@ -190,9 +190,8 @@ styles:
     inactive-ability-format: "<gradient:#CC49CC:#a319a3><bold>%speed% 🏃   |   %passive_icon%</bold></gradient>"
   slime:
     icons:
-      passive_icon: "⚡"
-      true_slowness_icon: "❄"
-      false_slowness_icon: "❌"
+      passive_icon: "☣"
+      passive_icon_false: "❌"
       active_ability: "\uea15"
       inactive_ability: "\uea18"
       inactive_cooldown: "\uea16"
@@ -219,9 +218,8 @@ styles:
     inactive-ability-format: "<gradient:#B6F500:#3DDC84><bold>%speed% 🏃   |   %passive_num% %passive_icon%</bold></gradient>"
   trickster:
     icons:
-      passive_icon: "⚡"
-      true_slowness_icon: "❄"
-      false_slowness_icon: "❌"
+      passive_icon: "✔"
+      passive_icon_false: "❌"
       active_ability: "\uec15"
       inactive_ability: "\uec18"
       inactive_cooldown: "\uec16"
@@ -243,14 +241,13 @@ styles:
       - "\uec11"
       - "\uec12"
       - "\uec13"
-    format: "<gradient:#7C3AED:#F472B6><bold>%speed% 🏃   |   %passive_num% %passive_icon%  |</bold></gradient> <white>%cooldown_icons% %ability_icon%</white>"
+    format: "<gradient:#7C3AED:#F472B6><bold>%speed% 🏃   |   %passive_icon%   |</bold></gradient> <white>%cooldown_icons% %ability_icon%</white>"
     inactive-passive-format: "<gradient:#7C3AED:#F472B6><bold>%speed% 🏃</bold></gradient>"
     inactive-ability-format: "<gradient:#7C3AED:#F472B6><bold>%speed% 🏃   |   %passive_num% %passive_icon%</bold></gradient>"
   leaper:
     icons:
-      passive_icon: "⚡"
-      true_slowness_icon: "❄"
-      false_slowness_icon: "❌"
+      passive_icon: "✔"
+      passive_icon_false: "❌"
       active_ability: "\ueb15"
       inactive_ability: "\ueb18"
       inactive_cooldown: "\ueb16"
