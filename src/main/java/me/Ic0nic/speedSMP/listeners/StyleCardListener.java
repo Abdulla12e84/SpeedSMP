@@ -86,10 +86,10 @@ public class StyleCardListener implements Listener {
      * @return One style per card
      */
     private Style[] pickStyles(int count, int chosenIndex) {
-        List<Style> allStyles = Arrays.asList(Style.values());
+        ArrayList<Style> allStyles = new ArrayList<>(Arrays.asList(Style.values()));
         Style[] cards = new Style[count];
 
-        List<Style> poolStyles = Arrays.asList(Style.values());
+        ArrayList<Style> poolStyles = new ArrayList<>(Arrays.asList(Style.values()));
         poolStyles.removeIf(s -> !s.isEnabled());
         cards[chosenIndex] = Style.values()[ThreadLocalRandom.current().nextInt(Style.values().length)];
 
