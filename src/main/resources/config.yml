@@ -472,7 +472,7 @@ cards_menu:
   title: "<white>"
   size: 54
   card-slots: [12, 13, 14, 21, 22, 23, 30, 31, 32]
-  reveal-ticks: 40
+  reveal-ticks: 400
   close-after-reveal: true
   fill-empty-slots: false
   allow-duplicate-styles: true
