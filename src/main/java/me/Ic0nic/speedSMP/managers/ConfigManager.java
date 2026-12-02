@@ -159,6 +159,22 @@ public class ConfigManager {
             style.configData.load(config.getConfigurationSection("abilities." + style.name().toLowerCase()));
         }
 
+        boolean atleast_one_style_enabled = false;
+        for (Style style : Style.values()) {
+            if (style.isEnabled()) {
+                atleast_one_style_enabled = true;
+                break;
+            }
+        }
+
+        if (!atleast_one_style_enabled) {
+            plugin.getLogger().severe("force enabling phantom because no other styles are allowed");
+            ConfigurationSection phantomSection = config.getConfigurationSection("abilities.phantom");
+            phantomSection.set("enabled", true);
+            Style.PHANTOM.configData.load(phantomSection);
+
+        }
+
     }
 
     public int maxLevel() {

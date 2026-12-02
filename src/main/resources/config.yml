@@ -38,7 +38,7 @@ count-entities-hit: true
 abilities:
   storm:
     cooldown: 1200
-    enable: true
+    enabled: true
     # ability range (in blocks) (Cap : 5-25)
     range: 15
     # ability damage (in percentage of max health) (Cap : 0.05-0.5)
@@ -54,7 +54,7 @@ abilities:
 
   phantom:
     cooldown: 1200
-    enable: true
+    enabled: true
 
     # duration of phantom ability (in ticks) (Cap: 40-400 )
     duration : 200
@@ -72,7 +72,7 @@ abilities:
     passive-hits-needed: 3
   ember:
     cooldown: 1200
-    enable: true
+    enabled: true
 
     # speed increase during ability activation (in percentage) (Cap: 0-0.5)
     speed-buff: 0.1
@@ -97,7 +97,7 @@ abilities:
 
   chrono:
     cooldown: 1200
-    enable: true
+    enabled: true
 
     # Ender Pearls cooldown when the player has the passive (in ticks) ( 10 ticks = 0.5 seconds ) (Cap : 1-20)
     ender-pearl-new-cooldown: 10
@@ -119,7 +119,7 @@ abilities:
 
   bulwark:
     cooldown: 1200
-    enable: true
+    enabled: true
     # reduces incoming damage when sneaking by a percentage (0.2 = 20%) (Cap : 0.05 - 0.4)
     sneaking-resistance: 0.2
     # when is the passive is used it increases slowness (in ticks) (Cap : 0-40)
@@ -143,7 +143,7 @@ abilities:
 
 
   confuser:
-    enable: true
+    enabled: true
     cooldown: 1200
     # range of the swap ability (in Blocks) (Cap : 1-100)
     range: 15
@@ -313,9 +313,9 @@ info_menu:
         - "<#D7AF36>◆</#D7AF36> <white>ᴡʜᴇɴ ᴄʜᴀʀɢᴇᴅ ʏᴏᴜ ʜɪᴛ ᴡɪʟʟ ᴅᴇᴀʟ ᴇхᴛʀᴀ ᴅᴀᴍᴀɢᴇ"
         - ""
         - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>ɢʀᴇᴀᴛʟʏ ɪɴᴄʀᴇᴀѕᴇѕ ʏᴏᴜʀ ѕᴘᴇᴇᴅ"
-        - "<#D7AF36>◆</#D7AF36> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴍᴀхᴇѕ ᴏᴜᴛ ʏᴏᴜʀ ᴄʜᴀʀɢᴇѕ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
+        - "<#D7AF36>◆</#D7AF36> <white>ɪɴᴄʀᴇᴀѕᴇѕ ʏᴏᴜʀ ѕᴘᴇᴇᴅ"
+        - "<#D7AF36>◆</#D7AF36> <white>GET AN EXPLOSIVE CHARGE"
+        - "<#D7AF36>◆</#D7AF36> <white>HIT SOMEONE TO TEAR THEM APART"
         - ""
       custom-model-data: 3
       glowing: false
@@ -327,14 +327,11 @@ info_menu:
       lore:
         - ""
         - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜ ᴡɪʟʟ ʜᴀᴠᴇ ᴄʜᴀʀɢᴇ ᴍᴇᴛᴏʀ ᴛʜᴀᴛ ʜᴏʟᴅ ᴜᴘ ᴛᴏ ₅ ᴄʜᴀʀɢᴇѕ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴄʜᴀʀɢᴇ ɪᴛ ʙʏ ѕᴘʀɪɴᴛɪɴɢ ꜰʟʏɪɴɢ ᴏʀ ѕᴡɪᴍɪɴɢ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴡʜᴇɴ ᴄʜᴀʀɢᴇᴅ ʏᴏᴜ ʜɪᴛ ᴡɪʟʟ ᴅᴇᴀʟ ᴇхᴛʀᴀ ᴅᴀᴍᴀɢᴇ"
+        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜR ATTACK AND MINING SPEED IS QUICKER"
+        - "<#D7AF36>◆</#D7AF36> <white>YOUR COOLDOWNS ARE SHORTER"
         - ""
         - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>ɢʀᴇᴀᴛʟʏ ɪɴᴄʀᴇᴀѕᴇѕ ʏᴏᴜʀ ѕᴘᴇᴇᴅ"
-        - "<#D7AF36>◆</#D7AF36> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴍᴀхᴇѕ ᴏᴜᴛ ʏᴏᴜʀ ᴄʜᴀʀɢᴇѕ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
+        - "<#D7AF36>◆</#D7AF36> <white>SLOW DOWN EVERYONE AROUND YOU"
         - ""
       custom-model-data: 9
       glowing: false
@@ -346,14 +343,10 @@ info_menu:
       lore:
         - ""
         - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜ ᴡɪʟʟ ʜᴀᴠᴇ ᴄʜᴀʀɢᴇ ᴍᴇᴛᴏʀ ᴛʜᴀᴛ ʜᴏʟᴅ ᴜᴘ ᴛᴏ ₅ ᴄʜᴀʀɢᴇѕ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴄʜᴀʀɢᴇ ɪᴛ ʙʏ ѕᴘʀɪɴᴛɪɴɢ ꜰʟʏɪɴɢ ᴏʀ ѕᴡɪᴍɪɴɢ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴡʜᴇɴ ᴄʜᴀʀɢᴇᴅ ʏᴏᴜ ʜɪᴛ ᴡɪʟʟ ᴅᴇᴀʟ ᴇхᴛʀᴀ ᴅᴀᴍᴀɢᴇ"
+        - "<#D7AF36>◆</#D7AF36> <white>SNEAKING SACRIFICES SPEED FOR RESISTANCE"
         - ""
         - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>ɢʀᴇᴀᴛʟʏ ɪɴᴄʀᴇᴀѕᴇѕ ʏᴏᴜʀ ѕᴘᴇᴇᴅ"
-        - "<#D7AF36>◆</#D7AF36> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴍᴀхᴇѕ ᴏᴜᴛ ʏᴏᴜʀ ᴄʜᴀʀɢᴇѕ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
+        - "<#D7AF36>◆</#D7AF36> <white>HOLD YOUR GROUND"
         - ""
       custom-model-data: 8
       glowing: false
@@ -365,14 +358,10 @@ info_menu:
       lore:
         - ""
         - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜ ᴡɪʟʟ ʜᴀᴠᴇ ᴄʜᴀʀɢᴇ ᴍᴇᴛᴏʀ ᴛʜᴀᴛ ʜᴏʟᴅ ᴜᴘ ᴛᴏ ₅ ᴄʜᴀʀɢᴇѕ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴄʜᴀʀɢᴇ ɪᴛ ʙʏ ѕᴘʀɪɴᴛɪɴɢ ꜰʟʏɪɴɢ ᴏʀ ѕᴡɪᴍɪɴɢ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴡʜᴇɴ ᴄʜᴀʀɢᴇᴅ ʏᴏᴜ ʜɪᴛ ᴡɪʟʟ ᴅᴇᴀʟ ᴇхᴛʀᴀ ᴅᴀᴍᴀɢᴇ"
+        - "<#D7AF36>◆</#D7AF36> <white>BECOME MORE AERODYNAMIC"
         - ""
         - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>ɢʀᴇᴀᴛʟʏ ɪɴᴄʀᴇᴀѕᴇѕ ʏᴏᴜʀ ѕᴘᴇᴇᴅ"
-        - "<#D7AF36>◆</#D7AF36> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴍᴀхᴇѕ ᴏᴜᴛ ʏᴏᴜʀ ᴄʜᴀʀɢᴇѕ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
+        - "<#D7AF36>◆</#D7AF36> <white>SWAP POSITIONS WITH A MARKED TARGET"
         - ""
       custom-model-data: 10
       glowing: false
@@ -384,14 +373,12 @@ info_menu:
       lore:
         - ""
         - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜ ᴡɪʟʟ ʜᴀᴠᴇ ᴄʜᴀʀɢᴇ ᴍᴇᴛᴏʀ ᴛʜᴀᴛ ʜᴏʟᴅ ᴜᴘ ᴛᴏ ₅ ᴄʜᴀʀɢᴇѕ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴄʜᴀʀɢᴇ ɪᴛ ʙʏ ѕᴘʀɪɴᴛɪɴɢ ꜰʟʏɪɴɢ ᴏʀ ѕᴡɪᴍɪɴɢ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴡʜᴇɴ ᴄʜᴀʀɢᴇᴅ ʏᴏᴜ ʜɪᴛ ᴡɪʟʟ ᴅᴇᴀʟ ᴇхᴛʀᴀ ᴅᴀᴍᴀɢᴇ"
+        - "<#D7AF36>◆</#D7AF36> <white>BOUNCCYYYY!!"
+        - "<#D7AF36>◆</#D7AF36> <white>YOU'RE SLIGHTLY MORE FULL"
+        - "<#D7AF36>◆</#D7AF36> <white>YOU CAN CRAFT DIGESTIBLE SLIMES AND CONSUME THEM"
         - ""
         - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>ɢʀᴇᴀᴛʟʏ ɪɴᴄʀᴇᴀѕᴇѕ ʏᴏᴜʀ ѕᴘᴇᴇᴅ"
-        - "<#D7AF36>◆</#D7AF36> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴍᴀхᴇѕ ᴏᴜᴛ ʏᴏᴜʀ ᴄʜᴀʀɢᴇѕ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
+        - "<#D7AF36>◆</#D7AF36> <white>YOU EXPLODE INTO MINI CLONES OF YOURSEL"
         - ""
       custom-model-data: 12
       glowing: false
@@ -403,14 +390,10 @@ info_menu:
       lore:
         - ""
         - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜ ᴡɪʟʟ ʜᴀᴠᴇ ᴄʜᴀʀɢᴇ ᴍᴇᴛᴏʀ ᴛʜᴀᴛ ʜᴏʟᴅ ᴜᴘ ᴛᴏ ₅ ᴄʜᴀʀɢᴇѕ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴄʜᴀʀɢᴇ ɪᴛ ʙʏ ѕᴘʀɪɴᴛɪɴɢ ꜰʟʏɪɴɢ ᴏʀ ѕᴡɪᴍɪɴɢ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴡʜᴇɴ ᴄʜᴀʀɢᴇᴅ ʏᴏᴜ ʜɪᴛ ᴡɪʟʟ ᴅᴇᴀʟ ᴇхᴛʀᴀ ᴅᴀᴍᴀɢᴇ"
+        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜR ARMOR IS TRANSPARENT"
         - ""
         - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>ɢʀᴇᴀᴛʟʏ ɪɴᴄʀᴇᴀѕᴇѕ ʏᴏᴜʀ ѕᴘᴇᴇᴅ"
-        - "<#D7AF36>◆</#D7AF36> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴍᴀхᴇѕ ᴏᴜᴛ ʏᴏᴜʀ ᴄʜᴀʀɢᴇѕ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
+        - "<#D7AF36>◆</#D7AF36> <white>SHUFFLE A TARGET'S HOTBAR"
         - ""
       custom-model-data: 13
       glowing: false
@@ -422,14 +405,11 @@ info_menu:
       lore:
         - ""
         - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜ ᴡɪʟʟ ʜᴀᴠᴇ ᴄʜᴀʀɢᴇ ᴍᴇᴛᴏʀ ᴛʜᴀᴛ ʜᴏʟᴅ ᴜᴘ ᴛᴏ ₅ ᴄʜᴀʀɢᴇѕ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴄʜᴀʀɢᴇ ɪᴛ ʙʏ ѕᴘʀɪɴᴛɪɴɢ ꜰʟʏɪɴɢ ᴏʀ ѕᴡɪᴍɪɴɢ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴡʜᴇɴ ᴄʜᴀʀɢᴇᴅ ʏᴏᴜ ʜɪᴛ ᴡɪʟʟ ᴅᴇᴀʟ ᴇхᴛʀᴀ ᴅᴀᴍᴀɢᴇ"
+        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜ CAN WALK UP BLOCKS"
+        - "<#D7AF36>◆</#D7AF36> <white>YOU CAN LAND BETTER"
         - ""
         - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>ɢʀᴇᴀᴛʟʏ ɪɴᴄʀᴇᴀѕᴇѕ ʏᴏᴜʀ ѕᴘᴇᴇᴅ"
-        - "<#D7AF36>◆</#D7AF36> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴍᴀхᴇѕ ᴏᴜᴛ ʏᴏᴜʀ ᴄʜᴀʀɢᴇѕ"
-        - "<#D7AF36>◆</#D7AF36> <white>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ɪɴᴄʀᴇᴀѕɪɴɢ ᴛʜᴇ ᴍᴀхɪᴍᴜᴍ ᴄʜᴀʀɢᴇ ʟɪᴍɪᴛ"
+        - "<#D7AF36>◆</#D7AF36> <white>YOU CAN JUMP SO FAR"
         - ""
       custom-model-data: 11
       glowing: false
@@ -472,7 +452,7 @@ cards_menu:
   title: "<white>"
   size: 54
   card-slots: [12, 13, 14, 21, 22, 23, 30, 31, 32]
-  reveal-ticks: 400
+  reveal-ticks: 60
   close-after-reveal: true
   fill-empty-slots: false
   allow-duplicate-styles: true

@@ -14,7 +14,7 @@ import java.util.Queue;
 
 public class SlimeSizeHandler {
     private final PlayerAbilityState playerAbilityState;
-    private final NamespacedKey key;
+    public final NamespacedKey key;
     private final Queue<Integer> eatenSlimeballs = new LinkedList<>();
 
     public SlimeSizeHandler(PlayerAbilityState playerAbilityState) {

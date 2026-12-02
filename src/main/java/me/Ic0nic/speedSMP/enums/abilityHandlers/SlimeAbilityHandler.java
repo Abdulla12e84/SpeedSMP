@@ -125,6 +125,7 @@ public class SlimeAbilityHandler extends AbstractAbilityHandler {
 
         if (attribute != null) {
             attribute.removeModifier(key);
+            attribute.removeModifier(playerAbilityState.slimeSizeHandler.key);
         }
 
         attribute = playerAbilityState.player.getAttribute(Attribute.SNEAKING_SPEED);
@@ -138,6 +139,7 @@ public class SlimeAbilityHandler extends AbstractAbilityHandler {
 
             if (attribute != null) {
                 attribute.removeModifier(key);
+                attribute.removeModifier(playerAbilityState.slimeSizeHandler.key);
             }
 
         }
