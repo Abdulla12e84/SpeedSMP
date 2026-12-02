@@ -42,7 +42,7 @@ public class SlownessStackCounter {
             return 0;
         }
 
-        return -((StormConfigData) Style.STORM.configData).getSlowAmplifier() * slowedStack.slowLevel();
+        return ((StormConfigData) Style.STORM.configData).getSlowAmplifier() * slowedStack.slowLevel();
     }
 
     /**

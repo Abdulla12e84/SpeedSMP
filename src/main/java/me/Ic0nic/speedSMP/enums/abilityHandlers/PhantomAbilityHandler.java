@@ -65,7 +65,7 @@ public class PhantomAbilityHandler extends AbstractAbilityHandler {
             ResolvableProfile profile = ResolvableProfile.resolvableProfile().addProperties(player.getPlayerProfile().getProperties()).build();
 
             Bukkit.getScheduler().runTaskTimer(plugin, task -> {
-                timer[0] -= 60;
+                timer[0] -= configData.getPingInterval();
                 if (timer[0] <= 0) {
                     task.cancel();
 

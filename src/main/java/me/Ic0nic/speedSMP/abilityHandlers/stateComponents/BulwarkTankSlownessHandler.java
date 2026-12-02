@@ -64,6 +64,6 @@ public class BulwarkTankSlownessHandler {
             }
         }
 
-        return longestTime/20d;
+        return (longestTime-Bukkit.getCurrentTick())/20d;
     }
 }

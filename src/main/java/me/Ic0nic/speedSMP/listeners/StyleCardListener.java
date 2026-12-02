@@ -91,7 +91,7 @@ public class StyleCardListener implements Listener {
 
         ArrayList<Style> poolStyles = new ArrayList<>(Arrays.asList(Style.values()));
         poolStyles.removeIf(s -> !s.isEnabled());
-        cards[chosenIndex] = Style.values()[ThreadLocalRandom.current().nextInt(Style.values().length)];
+        cards[chosenIndex] = poolStyles.get(ThreadLocalRandom.current().nextInt(poolStyles.size()));
 
         if (plugin.configManager.cardsMenuAllowDuplicates()) {
             for (int i = 0; i < count; i++) {
@@ -99,6 +99,7 @@ public class StyleCardListener implements Listener {
                 cards[i] = allStyles.get(ThreadLocalRandom.current().nextInt(allStyles.size()));
             }
         } else {
+            allStyles.remove(cards[chosenIndex]);
             Collections.shuffle(allStyles);
             for (int i = 0; i < count; i++) {
                 if (i == chosenIndex) continue;

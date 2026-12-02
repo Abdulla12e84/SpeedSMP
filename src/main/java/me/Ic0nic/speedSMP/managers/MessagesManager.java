@@ -110,7 +110,7 @@ public class MessagesManager {
 
                     if (target == null) break;
 
-                    replacement = Integer.toString(plugin.abilityManager.getPlayerAbilityState(player).getSpeed()); break;
+                    replacement = Integer.toString(plugin.abilityManager.getPlayerAbilityState(target).getSpeed()); break;
 
                 case "{targetStyle}" :
 

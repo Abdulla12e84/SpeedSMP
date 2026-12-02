@@ -23,7 +23,7 @@ public abstract class AbstractConfigData {
      * @param config The configuration section to be used for loading
      */
     public void load(ConfigurationSection config) {
-        cooldown = Math.clamp(config.getInt("cooldown", 1200), 100, 1000);
+        cooldown = Math.clamp(config.getInt("cooldown", 1200), 100, 6000);
 
         String enable = config.getString("enabled", "true");
 
@@ -38,6 +38,9 @@ public abstract class AbstractConfigData {
                 break;
             case "force":
                 enabled = true;
+                break;
+            default:
+                enabled = isAvailable(SpeedSMP.getInstance());
                 break;
 
         }

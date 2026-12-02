@@ -43,7 +43,7 @@ public class BulwarkAbilityHandler extends AbstractAbilityHandler {
         duration += configData.getSneakingSlownessIncrementTime() * ((int)Math.round(finalDamage));
         slownessPercentage += configData.getSneakingSlownessIncrementPercentage() * (finalDamage/20);
 
-        playerAbilityState.player.sendMessage("slowing you by " + slownessPercentage + " for " + duration);
+        //playerAbilityState.player.sendMessage("slowing you by " + slownessPercentage + " for " + duration);
         playerAbilityState.bulwarkTankSlownessHandler.addSlowness(-slownessPercentage, duration);
 
 
