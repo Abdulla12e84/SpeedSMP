@@ -323,15 +323,17 @@ info_menu:
     chrono:
       material: "NETHER_STAR"
       slot: 20
-      name: "<gradient:#d7af36:#93751d>CHRONO</gradient>"
+      name: "<gradient:#4db083:#278258>ᴄʜʀᴏɴᴏ</gradient>"
       lore:
         - ""
-        - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜR ATTACK AND MINING SPEED IS QUICKER"
-        - "<#D7AF36>◆</#D7AF36> <white>YOUR COOLDOWNS ARE SHORTER"
+        - "<gradient:#4db083:#278258>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#4DB083>◆</#4DB083> <white>ʏᴏᴜʀ ᴀᴛᴛᴀᴄᴋ ѕᴘᴇᴇᴅ ɪѕ ₁₀% ꜰᴀѕᴛᴇʀ ᴀɴᴅ ʏᴏᴜʀ ᴍɪɴɪɴɢ ѕᴘᴇᴇᴅ ɪѕ ₂₀% ꜰᴀѕᴛᴇʀ"
+        - "<#4DB083>◆</#4DB083> <white>ᴇɴᴅᴇʀ ᴘᴇᴀʀʟѕ ᴀɴᴅ ᴡɪɴᴅ ᴄʜᴀʀɢᴇѕ ʜᴀᴠᴇ ᴀ ᴍᴜᴄʜ ѕʜᴏʀᴛᴇʀ ᴄᴏᴏʟᴅᴏᴡɴ"
         - ""
-        - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>SLOW DOWN EVERYONE AROUND YOU"
+        - "<gradient:#4db083:#278258>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#4DB083>◆</#4DB083> <white>ᴄʀᴇᴀᴛᴇ ᴀ ᴛɪᴍᴇ ꜰɪᴇʟᴅ ᴀʀᴏᴜɴᴅ ʏᴏᴜ ꜰᴏʀ ₁₁ ѕᴇᴄᴏɴᴅѕ"
+        - "<#4DB083>◆</#4DB083> <white>ᴀɴʏ ᴇɴᴇᴍʏ ɪɴѕɪᴅᴇ ᴛʜᴇ ꜰɪᴇʟᴅ ɪѕ ѕʟᴏᴡᴇᴅ ᴅᴏᴡɴ ɪɴ ᴛɪᴍᴇ"
+        - "<#4DB083>◆</#4DB083> <white>ʏᴏᴜ ʀᴇᴍᴀɪɴ ᴜɴᴀꜰꜰᴇᴄᴛᴇᴅ"
         - ""
       custom-model-data: 9
       glowing: false
@@ -339,14 +341,16 @@ info_menu:
     bulwark:
       material: "NETHER_STAR"
       slot: 22
-      name: "<gradient:#d7af36:#93751d>BULWARK</gradient>"
+      name: "<gradient:#ab6f26:#7d5525>ʙᴜʟᴡᴀʀᴋ</gradient>"
       lore:
         - ""
-        - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>SNEAKING SACRIFICES SPEED FOR RESISTANCE"
+        - "<gradient:#ab6f26:#7d5525>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#AB6F26>◆</#AB6F26> <white>ʀᴇᴄᴇɪᴠᴇ ₂₀% ʟᴇѕѕ ᴅᴀᴍᴀɢᴇ ᴡʜɪʟᴇ ѕɴᴇᴀᴋɪɴɢ"
+        - "<#AB6F26>◆</#AB6F26> <white>ᴇᴀᴄʜ ʜɪᴛ ʏᴏᴜ ᴛᴀᴋᴇ ᴡʜɪʟᴇ ѕɴᴇᴀᴋɪɴɢ ѕʟᴏᴡѕ ʏᴏᴜ ᴅᴏᴡɴ, ᴍᴏʀᴇ ᴅᴀᴍᴀɢᴇ ᴍᴇᴀɴѕ ᴍᴏʀᴇ ѕʟᴏᴡɴᴇѕѕ"
         - ""
-        - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>HOLD YOUR GROUND"
+        - "<gradient:#ab6f26:#7d5525>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#AB6F26>◆</#AB6F26> <white>ѕʟᴀᴍ ᴅᴏᴡɴ ᴛᴏ ᴛʜᴇ ɢʀᴏᴜɴᴅ ᴀɴᴅ ɢᴀɪɴ ₁₀ ʙᴏɴᴜѕ ʜᴇᴀʀᴛѕ"
+        - "<#AB6F26>◆</#AB6F26> <white>ʏᴏᴜ ᴛᴀᴋᴇ ɴᴏ ᴋɴᴏᴄᴋʙᴀᴄᴋ ꜰᴏʀ ₁₅ ѕᴇᴄᴏɴᴅѕ"
         - ""
       custom-model-data: 8
       glowing: false
@@ -354,14 +358,17 @@ info_menu:
     confuser:
       material: "NETHER_STAR"
       slot: 24
-      name: "<gradient:#d7af36:#93751d>CONFUSER</gradient>"
+      name: "<gradient:#cc49cc:#8a2f8a>ᴄᴏɴꜰᴜѕᴇʀ</gradient>"
       lore:
         - ""
-        - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>BECOME MORE AERODYNAMIC"
+        - "<gradient:#cc49cc:#8a2f8a>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#CC49CC>◆</#CC49CC> <white>ʏᴏᴜʀ ᴀɪʀ ᴅʀᴀɢ ɪѕ ʀᴇᴅᴜᴄᴇᴅ, ʏᴏᴜ ᴍᴏᴠᴇ ꜰᴀѕᴛᴇʀ ɪɴ ᴛʜᴇ ᴀɪʀ"
+        - "<#CC49CC>◆</#CC49CC> <white>ʜɪᴛѕ ʏᴏᴜ ᴛᴀᴋᴇ ʟᴀᴜɴᴄʜ ʏᴏᴜ ₃₀% ʜɪɢʜᴇʀ"
         - ""
-        - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>SWAP POSITIONS WITH A MARKED TARGET"
+        - "<gradient:#cc49cc:#8a2f8a>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#CC49CC>◆</#CC49CC> <white>ʜɪᴛᴛɪɴɢ ᴀ ᴘʟᴀʏᴇʀ ᴍᴀʀᴋѕ ᴛʜᴇᴍ"
+        - "<#CC49CC>◆</#CC49CC> <white>ѕᴡᴀᴘ ᴘᴏѕɪᴛɪᴏɴѕ ᴡɪᴛʜ ʏᴏᴜʀ ᴍᴀʀᴋᴇᴅ ᴛᴀʀɢᴇᴛ"
+        - "<#CC49CC>◆</#CC49CC> <white>ᴛᴀʀɢᴇᴛ ᴍᴜѕᴛ ʙᴇ ᴡɪᴛʜɪɴ ₁₅ ʙʟᴏᴄᴋѕ ᴀɴᴅ ɪɴ ʏᴏᴜʀ ʟɪɴᴇ ᴏꜰ ѕɪɢʜᴛ"
         - ""
       custom-model-data: 10
       glowing: false
@@ -369,16 +376,18 @@ info_menu:
     slime:
       material: "NETHER_STAR"
       slot: 38
-      name: "<gradient:#d7af36:#93751d>ѕʟɪᴍᴇ</gradient>"
+      name: "<gradient:#b6f500:#3ddc84>ѕʟɪᴍᴇ</gradient>"
       lore:
         - ""
-        - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>BOUNCCYYYY!!"
-        - "<#D7AF36>◆</#D7AF36> <white>YOU'RE SLIGHTLY MORE FULL"
-        - "<#D7AF36>◆</#D7AF36> <white>YOU CAN CRAFT DIGESTIBLE SLIMES AND CONSUME THEM"
+        - "<gradient:#b6f500:#3ddc84>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#B6F500>◆</#B6F500> <white>ʏᴏᴜ ᴀʀᴇ ʙɪɢɢᴇʀ, ʙᴏᴜɴᴄɪᴇʀ ᴀɴᴅ ʏᴏᴜ ѕɴᴇᴀᴋ ꜰᴀѕᴛᴇʀ"
+        - "<#B6F500>◆</#B6F500> <white>ᴄʀᴀꜰᴛ ᴅɪɢᴇѕᴛɪʙʟᴇ ѕʟɪᴍᴇѕ ᴡɪᴛʜ ₃ ѕʟɪᴍᴇʙᴀʟʟѕ ᴀɴᴅ ᴄᴏɴѕᴜᴍᴇ ᴛʜᴇᴍ"
+        - "<#B6F500>◆</#B6F500> <white>ᴇᴀᴄʜ ᴅɪɢᴇѕᴛɪʙʟᴇ ѕʟɪᴍᴇ ɢɪᴠᴇѕ ʏᴏᴜ ᴍᴏʀᴇ ʀᴇᴀᴄʜ, ѕɪᴢᴇ ᴀɴᴅ ₅% ᴅᴀᴍᴀɢᴇ ʀᴇѕɪѕᴛᴀɴᴄᴇ (ᴍᴀх ₄)"
         - ""
-        - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>YOU EXPLODE INTO MINI CLONES OF YOURSEL"
+        - "<gradient:#b6f500:#3ddc84>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#B6F500>◆</#B6F500> <white>ᴇхᴘʟᴏᴅᴇ ɪɴᴛᴏ ᴍɪɴɪ ᴄʟᴏɴᴇѕ ᴏꜰ ʏᴏᴜʀѕᴇʟꜰ ꜰᴏʀ ₂₀ ѕᴇᴄᴏɴᴅѕ"
+        - "<#B6F500>◆</#B6F500> <white>ᴄʟᴏɴᴇѕ ᴡᴇᴀʀ ʏᴏᴜʀ ɢᴇᴀʀ ᴀɴᴅ ᴀᴛᴛᴀᴄᴋ ʏᴏᴜʀ ʟᴀѕᴛ ᴛᴀʀɢᴇᴛ"
+        - "<#B6F500>◆</#B6F500> <white>ᴇᴀᴄʜ ѕʟɪᴍᴇ ʏᴏᴜ ᴇᴀᴛ ᴀᴅᴅѕ ᴀɴᴏᴛʜᴇʀ ᴄʟᴏɴᴇ"
         - ""
       custom-model-data: 12
       glowing: false
@@ -386,14 +395,16 @@ info_menu:
     trickster:
       material: "NETHER_STAR"
       slot: 40
-      name: "<gradient:#d7af36:#93751d>TRICKSTER</gradient>"
+      name: "<gradient:#7c3aed:#f472b6>ᴛʀɪᴄᴋѕᴛᴇʀ</gradient>"
       lore:
         - ""
-        - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜR ARMOR IS TRANSPARENT"
+        - "<gradient:#7c3aed:#f472b6>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#7C3AED>◆</#7C3AED> <white>ʏᴏᴜʀ ᴀʀᴍᴏʀ ɪѕ ɪɴᴠɪѕɪʙʟᴇ ᴛᴏ ᴇᴠᴇʀʏᴏɴᴇ ᴇʟѕᴇ"
+        - "<#7C3AED>◆</#7C3AED> <white>ᴡᴏɴᴛ ᴡᴏʀᴋ ɪꜰ ʏᴏᴜ ᴀʀᴇ ᴜɴᴅᴇʀ ɪɴᴠɪѕɪʙɪʟɪᴛʏ ᴇꜰꜰᴇᴄᴛ"
         - ""
-        - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>SHUFFLE A TARGET'S HOTBAR"
+        - "<gradient:#7c3aed:#f472b6>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#7C3AED>◆</#7C3AED> <white>ѕʜᴜꜰꜰʟᴇ ᴛʜᴇ ʜᴏᴛʙᴀʀ ᴏꜰ ᴛʜᴇ ᴘʟᴀʏᴇʀ ʏᴏᴜ ᴀʀᴇ ʟᴏᴏᴋɪɴɢ ᴀᴛ"
+        - "<#7C3AED>◆</#7C3AED> <white>ᴍᴜѕᴛ ʙᴇ ᴡɪᴛʜɪɴ ₁₅ ʙʟᴏᴄᴋѕ"
         - ""
       custom-model-data: 13
       glowing: false
@@ -401,15 +412,15 @@ info_menu:
     leaper:
       material: "NETHER_STAR"
       slot: 42
-      name: "<gradient:#d7af36:#93751d>LEAPER</gradient>"
+      name: "<gradient:#fde047:#ada26d>ʟᴇᴀᴘᴇʀ</gradient>"
       lore:
         - ""
-        - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜ CAN WALK UP BLOCKS"
-        - "<#D7AF36>◆</#D7AF36> <white>YOU CAN LAND BETTER"
+        - "<gradient:#fde047:#ada26d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#FDE047>◆</#FDE047> <white>ʏᴏᴜ ᴄᴀɴ ᴡᴀʟᴋ ᴜᴘ ʜɪɢʜᴇʀ ʙʟᴏᴄᴋѕ ᴡɪᴛʜᴏᴜᴛ ᴊᴜᴍᴘɪɴɢ"
+        - "<#FDE047>◆</#FDE047> <white>ʏᴏᴜ ᴄᴀɴ ꜰᴀʟʟ ᴀ ʟᴏᴛ ꜰᴀʀᴛʜᴇʀ ʙᴇꜰᴏʀᴇ ᴛᴀᴋɪɴɢ ꜰᴀʟʟ ᴅᴀᴍᴀɢᴇ"
         - ""
-        - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>YOU CAN JUMP SO FAR"
+        - "<gradient:#fde047:#ada26d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
+        - "<#FDE047>◆</#FDE047> <white>ʟᴀᴜɴᴄʜ ʏᴏᴜʀѕᴇʟꜰ ꜰᴀʀ ɪɴ ᴛʜᴇ ᴅɪʀᴇᴄᴛɪᴏɴ ʏᴏᴜ ᴀʀᴇ ʟᴏᴏᴋɪɴɢ"
         - ""
       custom-model-data: 11
       glowing: false
@@ -502,5 +513,3 @@ cards_menu:
   #    custom-model-data: 0
   #    glowing: false
   #    amount: 1
-
-
