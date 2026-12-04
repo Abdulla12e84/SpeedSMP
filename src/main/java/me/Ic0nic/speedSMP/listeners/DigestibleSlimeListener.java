@@ -2,6 +2,7 @@ package me.Ic0nic.speedSMP.listeners;
 
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.Consumable;
+import io.papermc.paper.datacomponent.item.FoodProperties;
 import io.papermc.paper.datacomponent.item.consumable.ItemUseAnimation;
 import me.Ic0nic.speedSMP.SpeedSMP;
 import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
@@ -68,6 +69,8 @@ public class DigestibleSlimeListener implements Listener {
         itemMeta.getPersistentDataContainer().set(((SlimeAbilityHandler)Style.SLIME.abilityHandler).key, PersistentDataType.BOOLEAN, true);
         itemStack.setItemMeta(itemMeta);
 
+        itemStack.setData(DataComponentTypes.FOOD, FoodProperties.food().nutrition(3).saturation(5).canAlwaysEat(true).build());
+
         itemStack.setData(DataComponentTypes.CONSUMABLE, Consumable.consumable().consumeSeconds((float)configData.getConsumeSeconds()).animation(ItemUseAnimation.EAT).hasConsumeParticles(true).build());
 
         return itemStack;
@@ -118,6 +121,7 @@ public class DigestibleSlimeListener implements Listener {
         if (!playerAbilityState.isPassiveUnlocked()) return;
 
         playerAbilityState.slimeSizeHandler.feed();
+        playerAbilityState.player.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 40, 0));
     }
 
 

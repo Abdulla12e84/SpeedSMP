@@ -300,7 +300,6 @@ public class PlayerAbilityState {
      * Calls when the player leaves. It properly closes the playerAbilityState
      */
     public void onPlayerLeave() {
-        if (!isPassiveUnlocked()) return;
         style.abilityHandler.onStyleUnequip(this);
     }
 

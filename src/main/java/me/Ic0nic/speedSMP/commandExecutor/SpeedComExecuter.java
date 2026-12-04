@@ -106,6 +106,7 @@ public class SpeedComExecuter implements CommandExecutor , TabCompleter {
         String currentSubCommand = args[0].toLowerCase();
 
         AbstractCommand command = commands.get(currentSubCommand);
+        if (command == null) return List.of();
         if (!command.hasPermission(sender)) return List.of();
         return org.bukkit.util.StringUtil.copyPartialMatches(args[args.length-1], command.tabComplete(sender, args), new ArrayList<>());
     }

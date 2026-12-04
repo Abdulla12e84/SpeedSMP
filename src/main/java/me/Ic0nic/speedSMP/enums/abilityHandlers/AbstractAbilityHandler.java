@@ -96,7 +96,7 @@ public abstract class AbstractAbilityHandler {
     /**
      * This method is called when
      *
-     *  - this style's user logs off with passive unlocked
+     *  - this style's user logs off (even if passive is locked)
      *
      *  - a player's style is set to a different style with passive unlocked
      *

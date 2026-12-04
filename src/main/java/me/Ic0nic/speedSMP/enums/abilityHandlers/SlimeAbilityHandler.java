@@ -125,7 +125,6 @@ public class SlimeAbilityHandler extends AbstractAbilityHandler {
 
         if (attribute != null) {
             attribute.removeModifier(key);
-            attribute.removeModifier(playerAbilityState.slimeSizeHandler.key);
         }
 
         attribute = playerAbilityState.player.getAttribute(Attribute.SNEAKING_SPEED);
@@ -139,10 +138,11 @@ public class SlimeAbilityHandler extends AbstractAbilityHandler {
 
             if (attribute != null) {
                 attribute.removeModifier(key);
-                attribute.removeModifier(playerAbilityState.slimeSizeHandler.key);
             }
 
         }
+
+        playerAbilityState.slimeSizeHandler.clean();
     }
 
 
@@ -156,6 +156,11 @@ public class SlimeAbilityHandler extends AbstractAbilityHandler {
     public void onAttack(PlayerAbilityState playerAbilityState, EntityDamageByEntityEvent event) {
         if (playerAbilityState.summonedZombies.isEmpty()) return;
         if (!(event.getEntity() instanceof LivingEntity)) return;
+
+        for (Zombie zombie : playerAbilityState.summonedZombies) {
+            if (event.getEntity().getEntityId() == zombie.getEntityId())
+                return;
+        }
 
         for (Zombie zombie : playerAbilityState.summonedZombies) {
             zombie.setTarget((LivingEntity) event.getEntity());
