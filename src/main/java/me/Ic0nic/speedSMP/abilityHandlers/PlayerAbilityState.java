@@ -52,6 +52,7 @@ public class PlayerAbilityState {
     public final EmberDataHandler emberDataHandler = new EmberDataHandler(this);
     public final BulwarkTankSlownessHandler bulwarkTankSlownessHandler = new BulwarkTankSlownessHandler(this);
     public final SlimeSizeHandler slimeSizeHandler;
+    public final TricksterDataHandler tricksterDataHandler;
     public final Cooldown cooldown = new Cooldown(this);
     public boolean stormDamageBypass = false;
     public final ArrayList<Zombie> summonedZombies = new ArrayList<>();
@@ -66,6 +67,7 @@ public class PlayerAbilityState {
         style = Style.EMBER;
 
         slimeSizeHandler = new SlimeSizeHandler(this);
+        tricksterDataHandler = new TricksterDataHandler(this);
         if (isPassiveUnlocked()) {
             style.abilityHandler.onStyleEquip(this);
         }
@@ -208,6 +210,9 @@ public class PlayerAbilityState {
             if (canChainAttack()) {
 
                 Style.STORM.abilityHandler.ultimateAbility(this);
+                return true;
+            } else if (tricksterDataHandler.isActive()) {
+                Style.TRICKSTER.abilityHandler.ultimateAbility(this);
                 return true;
             }
             plugin.sendMessage(player, Messages.ULTIMATE_COOLDOWN, null);

@@ -50,7 +50,7 @@ sounds:
     pitch: 1.0
     isPrivate: false
   TRICKSTER_ULTIMATE:
-    id: "entity.arrow.hit_player"
+    id: "block.amethyst_block.resonate"
     volume: 1.0
     pitch: 1.0
     isPrivate: false

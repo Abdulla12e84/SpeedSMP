@@ -193,13 +193,20 @@ abilities:
 
     # range (in blocks) (Cap : 5-30)
     range: 15
+    # radius for a full shuffle (in blocks) (Cap : 1-7)
+    full-shuffle-radius: 3
+    # duration (in ticks) (Cap: 20-600)
+    duration : 200
+    # duration for the target has to be within full shuffle range to be full shuffled (in ticks) (cap: 20-300)
+    full-shuffle-duration-required: 80
+
 
   leaper:
     enable: true
     cooldown: 1200
 
     # how much to increase step height (in blocks) (Cap : 0.5-1.5)
-    step-height-increase: 0.5
+    step-height-increase: 0.4
     # how much to increase safe fall distance (in blocks) (Cap : 1-100)
     safe-fall-increase: 15
     # launch power (Cap : 0.2-20)
