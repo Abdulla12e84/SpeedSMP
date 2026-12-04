@@ -15,7 +15,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class SprintTrackerHandler {
     private final PlayerAbilityState playerAbilityState;
 
-    public  SprintTrackerHandler(PlayerAbilityState playerAbilityState) {
+    public SprintTrackerHandler(PlayerAbilityState playerAbilityState) {
         this.playerAbilityState = playerAbilityState;
     }
 

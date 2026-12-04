@@ -70,8 +70,11 @@ messages:
 
   SLIME_ULTIMATE: "<#555555>◆ <gradient:#B6F500:#3DDC84><bold>You have exploded into many clones.</bold></gradient>"
 
-  TRICKSTER_ULTIMATE: "<#555555>◆ <gradient:#7C3AED:#F472B6><bold>You have shuffled {target}'s hotbar.</bold></gradient>"
+  TRICKSTER_ULTIMATE: "<#555555>◆ <gradient:#7C3AED:#F472B6><bold>You are tracking {target}.</bold></gradient>"
   TRICKSTER_ULTIMATE_FAIL: "<#555555>◆ <gradient:#7C3AED:#F472B6><bold>There's no player nearby.</bold></gradient>"
+  TRICKSTER_ULTIMATE_FAIL_OUT_OF_RANGE: "<#555555>◆ <gradient:#7C3AED:#F472B6><bold>{target} is out of reach.</bold></gradient>"
+  TRICKSTER_ULTIMATE_SUCCESS: "<#555555>◆ <gradient:#7C3AED:#F472B6><bold>You have shuffled {target}'s hotbar.</bold></gradient>"
+  TRICKSTER_ULTIMATE_SUCCESS_INVENTORY: "<#555555>◆ <gradient:#7C3AED:#F472B6><bold>You have shuffled {target}'s inventory.</bold></gradient>"
 
   LEAPER_ULTIMATE: "<#555555>◆ <gradient:#FDE047:#FFF3B0><bold>WOOSH!!</bold></gradient>"
 
