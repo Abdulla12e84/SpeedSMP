@@ -13,7 +13,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 
 public class UpdateNotifier implements Listener {
-    private static final String URL = "https://raw.githubusercontent.com/MC7DZ/ZeroLauncher-Updates/refs/heads/main/update.json";
+    private static final String URL = "https://raw.githubusercontent.com/Abdulla12e84/SpeedSMP/refs/heads/main/update.json";
 
     private final SpeedSMP plugin;
     private String latest, link, notes;
