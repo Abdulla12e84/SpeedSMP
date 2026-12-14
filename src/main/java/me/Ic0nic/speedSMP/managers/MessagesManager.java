@@ -77,6 +77,7 @@ public class MessagesManager {
     }
 
     public String parseReplacements(String text, Player player, @Nullable Player target) {
+        text = text.replace("{ultimate_shourtcut}", "<key:key.sneak> + <key:key.swapOffhand>");
 
         if (text == null) return "";
 
