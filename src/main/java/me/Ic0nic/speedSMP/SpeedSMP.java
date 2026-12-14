@@ -121,6 +121,9 @@ public final class SpeedSMP extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (packetManager != null) {
+            packetManager.shutdown();
+        }
         dataManager.end();
         instance = null;
     }
@@ -140,7 +143,6 @@ public final class SpeedSMP extends JavaPlugin {
             item.setData(DataComponentTypes.CONSUMABLE, Consumable.consumable()
                     .consumeSeconds(1.6f)
                     .animation(ItemUseAnimation.DRINK)
-                    .sound(NamespacedKey.minecraft("entity.generic.drink"))
                     .hasConsumeParticles(false)
                     .build());
         }

@@ -52,6 +52,7 @@ public class DataManager {
     }
 
     public void saveData() {
+        if (this.data == null || this.dataFile == null) return;
 
 
         for (Map.Entry<Player, PlayerAbilityState> entry : plugin.abilityManager.getPlayerAbilityStates()) {

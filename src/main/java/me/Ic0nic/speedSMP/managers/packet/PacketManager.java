@@ -58,6 +58,12 @@ public class PacketManager {
         return packetHandler != null;
     }
 
+    public void shutdown() {
+        if (packetHandler != null) {
+            packetHandler.unregister();
+        }
+    }
+
     private final Component missingMessage = MiniMessage.miniMessage().deserialize("<gradient:#12D1E2:#268CE0>SpeedSMP</gradient> <#555555>≫</#555555> This plugin requires PacketEvents plugin for some features to work");
     public void sendPacketMessage(Player player) {
         if (isAvailable()) return;

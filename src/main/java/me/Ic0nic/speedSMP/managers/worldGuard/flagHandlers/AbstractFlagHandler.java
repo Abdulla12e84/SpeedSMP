@@ -36,8 +36,10 @@ public abstract class AbstractFlagHandler extends FlagValueChangeHandler<StateFl
 
 
     private void onChange(LocalPlayer LocalPlayer, boolean value) {
+        SpeedSMP plugin = SpeedSMP.getInstance();
+        if (plugin == null || !plugin.isEnabled()) return;
         Player player = Bukkit.getPlayer(LocalPlayer.getUniqueId());
-        onChange(SpeedSMP.getInstance().abilityManager.getPlayerAbilityState(player), value);
+        onChange(plugin.abilityManager.getPlayerAbilityState(player), value);
     }
 
     /**

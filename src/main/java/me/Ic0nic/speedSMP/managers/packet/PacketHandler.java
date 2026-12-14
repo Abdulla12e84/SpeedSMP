@@ -38,8 +38,13 @@ public class PacketHandler extends PacketListenerAbstract {
 
     }
 
+    public void unregister() {
+        api.getEventManager().unregisterListener(this);
+    }
+
     @Override
     public void onPacketSend(PacketSendEvent event) {
+        if (!plugin.isEnabled()) return;
         if (event.getPacketType() != PacketType.Play.Server.ENTITY_EQUIPMENT) return;
         WrapperPlayServerEntityEquipment wrapper = new WrapperPlayServerEntityEquipment(event);
         PlayerAbilityState playerAbilityState = ((TricksterAbilityHandler)Style.TRICKSTER.abilityHandler).hiddenArmorPAS.get(wrapper.getEntityId());
