@@ -49,6 +49,8 @@ public class ConfigManager {
     private boolean cardsMenuChosenGlowing = true, cardsMenuNotPickedGlowing = false;
     private boolean cardsMenuOpenSound = true, cardsMenuPickSound = true;
 
+    private boolean speedJarConsumable = true;
+
     public ConfigManager(SpeedSMP plugin) {
         this.plugin = plugin;
     }
@@ -81,6 +83,7 @@ public class ConfigManager {
 
         config = plugin.getConfig();
         config.options().copyDefaults(true);
+        plugin.saveConfig();
         loadConfig();
         loadInfoMenu();
         loadCardsMenu();
@@ -98,6 +101,7 @@ public class ConfigManager {
         STORM_ULTIMATE_ANGLE_TOLERANCE = config.getInt("storm-ultimate-angle-tolerance",30);
         STORM_ULTIMATE_CHAINED_ANGLE_TOLERANCE = config.getInt("storm-ultimate-chained-angle-tolerance",15);
         ACTION_BAR_UPDATE = Math.clamp(config.getInt("action-bar-update",2),1,20);
+        speedJarConsumable = config.getBoolean("speed-jar-consumable",true);
 
         Bukkit.removeRecipe(plugin.speedPointKey);
         Bukkit.removeRecipe(plugin.styleRerollKey);
@@ -555,5 +559,9 @@ public class ConfigManager {
         recipeStyleRerollInv.setItem(20,new ItemStack(Material.DIAMOND_BLOCK));
         recipeStyleRerollInv.setItem(21,new ItemStack(Material.DIAMOND_BLOCK));
         recipeStyleRerollInv.setItem(22,new ItemStack(Material.DIAMOND_BLOCK));
+    }
+
+    public boolean getSpeedJarConsumable() {
+        return speedJarConsumable;
     }
 }

@@ -1,5 +1,6 @@
 package me.Ic0nic.speedSMP.listeners;
 
+import com.github.retrooper.packetevents.protocol.packettype.PacketType;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.Consumable;
 import io.papermc.paper.datacomponent.item.FoodProperties;
@@ -43,7 +44,12 @@ public class DigestibleSlimeListener implements Listener {
         SlimeConfigData configData = (SlimeConfigData) Style.SLIME.configData;
 
         ShapelessRecipe recipe = new ShapelessRecipe(((SlimeAbilityHandler)Style.SLIME.abilityHandler).key, getDigestableSlimeball());
-        RecipeChoice choice = RecipeChoice.exactChoice(new ItemStack(Material.SLIME_BALL));
+        RecipeChoice choice;
+        if (plugin.versionManager.is26_2()) {
+            choice = RecipeChoice.exactChoice(new ItemStack(Material.SLIME_BALL));
+        } else {
+            choice = new RecipeChoice.ExactChoice(new ItemStack(Material.SLIME_BALL));
+        }
         for (int i = 0 ; i < configData.getSlimeballCount(); i++) {
             recipe.addIngredient(choice);
         }
@@ -84,8 +90,9 @@ public class DigestibleSlimeListener implements Listener {
     @EventHandler
     public void onCraftCustomSlimeball(CraftItemEvent event) {
         if (!event.getRecipe().getResult().getItemMeta().getPersistentDataContainer().has(((SlimeAbilityHandler)Style.SLIME.abilityHandler).key)) return;
+        PlayerAbilityState playerAbilityState = plugin.abilityManager.getPlayerAbilityState((Player) event.getWhoClicked());
+        if (playerAbilityState.getStyle() == Style.SLIME && playerAbilityState.isPassiveUnlocked()) return;
 
-        if (plugin.abilityManager.getPlayerAbilityState((Player) event.getWhoClicked()).getStyle() == Style.SLIME) return;
         event.setCancelled(true);
     }
 
@@ -111,9 +118,9 @@ public class DigestibleSlimeListener implements Listener {
         PlayerAbilityState playerAbilityState = plugin.abilityManager.getPlayerAbilityState(event.getPlayer());
 
         if (playerAbilityState.getStyle() != Style.SLIME) {
-            playerAbilityState.player.addPotionEffect(new PotionEffect(PotionEffectType.POISON, 1200, 1));
-            playerAbilityState.player.addPotionEffect(new PotionEffect(PotionEffectType.HUNGER, 300, 2));
-            playerAbilityState.player.addPotionEffect(new PotionEffect(PotionEffectType.NAUSEA, 300, 1));
+            playerAbilityState.player.addPotionEffect(new PotionEffect(PotionEffectType.POISON, 1200, 1,false));
+            playerAbilityState.player.addPotionEffect(new PotionEffect(PotionEffectType.HUNGER, 300, 2,false));
+            playerAbilityState.player.addPotionEffect(new PotionEffect(PotionEffectType.NAUSEA, 300, 1,false));
 
             return;
         }
@@ -121,7 +128,7 @@ public class DigestibleSlimeListener implements Listener {
         if (!playerAbilityState.isPassiveUnlocked()) return;
 
         playerAbilityState.slimeSizeHandler.feed();
-        playerAbilityState.player.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 40, 0));
+        playerAbilityState.player.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 40, 0, false));
     }
 
 

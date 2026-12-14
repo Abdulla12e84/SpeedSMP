@@ -73,7 +73,7 @@ public class BulwarkAbilityHandler extends AbstractAbilityHandler {
     @Override
     public String getPassiveDisplay(PlayerAbilityState playerAbilityState) {
 
-        return String.format("%.1f", playerAbilityState.bulwarkTankSlownessHandler.getDuration());
+        return String.format("%.1f", Math.max(playerAbilityState.bulwarkTankSlownessHandler.getDuration(),0));
     }
 
 }

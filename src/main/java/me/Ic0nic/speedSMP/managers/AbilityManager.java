@@ -98,11 +98,10 @@ public class AbilityManager implements Listener {
     @EventHandler
     public void onAbilityActivate(PlayerSwapHandItemsEvent event) {
         Player player = event.getPlayer();
-        if (!player.isSneaking()) return;
         if (!plugin.dataManager.isUltimateHotkeyEnabled(player)) return;
-
-        if (activateUltimate(player))
-            event.setCancelled(true);
+        if (!player.isSneaking()) return;
+        event.setCancelled(true);
+        activateUltimate(player);
     }
 
     /**
@@ -210,7 +209,7 @@ public class AbilityManager implements Listener {
      */
     @EventHandler
     public void onPlayerAttemptsKnockBackPlayer(EntityKnockbackByEntityEvent event) {
-        if (!(event.getEntity() instanceof Player victim) || !(event.getHitBy() instanceof Player attacker)) return;
+        if (!(event.getEntity() instanceof Player victim)) return;
 
 
         getPlayerAbilityState(victim).onAttemptsKnockbacked(event);
@@ -225,7 +224,7 @@ public class AbilityManager implements Listener {
         PotionEffectType type = event.getNewEffect() != null ? event.getNewEffect().getType() : event.getOldEffect().getType();
         if (type != PotionEffectType.INVISIBILITY) return;
 
-        if (!(event.getEntity() instanceof Player player)) return;
+        if (!(((EntityEvent)event).getEntity() instanceof Player player)) return;
         PlayerAbilityState victimAbilityState = plugin.abilityManager.getPlayerAbilityState(player);
         if (victimAbilityState.getStyle() != Style.TRICKSTER) return;
         if (!victimAbilityState.isPassiveUnlocked()) return;

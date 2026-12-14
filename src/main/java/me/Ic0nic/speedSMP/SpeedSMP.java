@@ -1,5 +1,8 @@
 package me.Ic0nic.speedSMP;
 
+import io.papermc.paper.datacomponent.DataComponentTypes;
+import io.papermc.paper.datacomponent.item.Consumable;
+import io.papermc.paper.datacomponent.item.consumable.ItemUseAnimation;
 import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
 import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.SlownessStackCounter;
 import me.Ic0nic.speedSMP.commandExecutor.SpeedComExecuter;
@@ -19,6 +22,8 @@ import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
+import org.bukkit.Registry;
+import org.bukkit.Sound;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -131,6 +136,14 @@ public final class SpeedSMP extends JavaPlugin {
         meta.getPersistentDataContainer().set(speedPointKey, PersistentDataType.BOOLEAN, true);
         item.setItemMeta(meta);
 
+        if (configManager.getSpeedJarConsumable()) {
+            item.setData(DataComponentTypes.CONSUMABLE, Consumable.consumable()
+                    .consumeSeconds(1.6f)
+                    .animation(ItemUseAnimation.DRINK)
+                    .sound(NamespacedKey.minecraft("entity.generic.drink"))
+                    .hasConsumeParticles(false)
+                    .build());
+        }
         return item;
     }
 

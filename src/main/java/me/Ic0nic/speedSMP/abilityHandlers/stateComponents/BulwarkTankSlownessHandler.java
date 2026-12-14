@@ -6,6 +6,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.attribute.AttributeModifier;
+import org.bukkit.scheduler.BukkitTask;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -20,6 +21,7 @@ public class BulwarkTankSlownessHandler {
     }
 
     private final ArrayList<SlownessEffect> list = new ArrayList<>();
+    public BukkitTask actionBarRefresher;
 
 
 
@@ -36,19 +38,29 @@ public class BulwarkTankSlownessHandler {
     public void refresh() {
         AttributeInstance speedAttr = playerAbilityState.player.getAttribute(Attribute.MOVEMENT_SPEED);
         if (speedAttr == null) return;
-        list.sort(Comparator.comparingDouble(SlownessEffect::slowness).reversed());
-
         speedAttr.removeModifier(key);
+        list.sort(Comparator.comparingDouble(SlownessEffect::slowness).reversed());
 
         while (!list.isEmpty() && list.getFirst().expiryTime < Bukkit.getCurrentTick()) {
             list.removeFirst();
         }
 
-        SlownessEffect lastEffect = list.getFirst();
         if (!list.isEmpty()) {
+            SlownessEffect lastEffect = list.getFirst();
             speedAttr.addModifier(new AttributeModifier(key, lastEffect.slowness, AttributeModifier.Operation.ADD_SCALAR));
+
+            if (actionBarRefresher == null) {
+                actionBarRefresher = Bukkit.getScheduler().runTaskTimer(playerAbilityState.plugin, () -> {
+                    playerAbilityState.plugin.actionBarListener.refreshActionBar(playerAbilityState);
+                }, 0L, 1L);
+            }
+
+        } else {
+            if (actionBarRefresher != null) {
+                actionBarRefresher.cancel();
+                actionBarRefresher= null;
+            }
         }
-        playerAbilityState.plugin.actionBarListener.refreshActionBar(playerAbilityState);
 
 
     }

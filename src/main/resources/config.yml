@@ -60,8 +60,6 @@ abilities:
     duration : 200
     # duration of glow after phantom ability ends (in ticks) (Cap: 12-120)
     glow-duration: 60
-    # duration of glow after phantom ability ends (when version is below 1.21.9) (in ticks) (Cap : 40-400)
-    legacy-glow-duration: 200
     # damage nerf phantom has while being invisible (percentage) (Cap: 0.1-0.9)
     damage-nerf-during-phantom: 0.5
     # the interval between each afterimage phantom ability spawns (in ticks) (Cap : 20-100)
@@ -150,7 +148,7 @@ abilities:
     # if the swap ability requires a line of sight between user and target
     requires-sight: true
     # the percentage of air drag reduced by passive (in percentage) (Cap: -1 - 0)
-    air-drag-reduction: -0.3
+    air-drag-reduction: -0.2
     # the percentage of vertical boost done by passive (in percentage)
     vertical-knockback-boost: 0.3
 
@@ -166,7 +164,7 @@ abilities:
     bounciness-base: 0.5
 
     # how much it takes to eat digestible slime (in seconds) (Cap: 0.1-3f)
-    consume-seconds: 0.5
+    consume-seconds: 1
     # how many slimeballs does it take to craft a digestible slime (Cap : 1-8)
     slimeball-count: 3
     # duration of the slimeball effect when eaten (in ticks) (Cap : 200-1200)
@@ -256,6 +254,8 @@ recipes:
       - "DIAMOND_BLOCK"
       - "DIAMOND_BLOCK"
       - "DIAMOND_BLOCK"
+
+speed-jar-consumable: true
 
 # ─── Info Menu ───────────────────────────────────────────
 # Configure the items shown in the /speedsmp info menu.
@@ -473,7 +473,7 @@ cards_menu:
   reveal-ticks: 60
   close-after-reveal: true
   fill-empty-slots: false
-  allow-duplicate-styles: true
+  allow-duplicate-styles: false
   chosen-lore: "<aqua>◆ Your new style"
   not-picked-lore: "<gray>◆ Not picked"
   chosen-glowing: true
@@ -520,3 +520,5 @@ cards_menu:
   #    custom-model-data: 0
   #    glowing: false
   #    amount: 1
+
+

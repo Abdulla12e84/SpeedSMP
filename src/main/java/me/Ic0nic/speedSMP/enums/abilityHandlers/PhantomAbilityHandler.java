@@ -38,6 +38,7 @@ public class PhantomAbilityHandler extends AbstractAbilityHandler {
         for (Player p : Bukkit.getOnlinePlayers()) {
             p.hideEntity(plugin, player);
         }
+        boolean hadInvis = player.hasPotionEffect(PotionEffectType.INVISIBILITY);
         player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, configData.getDuration(), 1, false, false));
 
         final double[] radius = {0.5};
@@ -94,6 +95,7 @@ public class PhantomAbilityHandler extends AbstractAbilityHandler {
                     manne.setAI(false);
                     manne.setGravity(false);
                     manne.setSilent(true);
+                    manne.setInvisible(hadInvis);
 
                     EntityEquipment equip = manne.getEquipment(), playerEquip = player.getEquipment();
                     equip.setHelmet(playerEquip.getHelmet());

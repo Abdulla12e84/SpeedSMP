@@ -10,12 +10,15 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 
 import java.io.File;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.util.EnumMap;
 import java.util.Map;
 
 public class SoundsManager {
     private final SpeedSMP plugin;
     private FileConfiguration soundsConfig;
+    private YamlConfiguration defaultSoundsConfig;
     private File soundsFile;
     private final Map<Sounds, BukkitSoundWrapper> soundsMap = new EnumMap<>(Sounds.class);
 
@@ -28,6 +31,15 @@ public class SoundsManager {
         soundsFile = new File(plugin.getDataFolder(), "sounds.yml");
         if (!soundsFile.exists()) plugin.saveResource("sounds.yml", false);
         soundsConfig = YamlConfiguration.loadConfiguration(soundsFile);
+        defaultSoundsConfig = YamlConfiguration.loadConfiguration(new InputStreamReader(plugin.getResource("sounds.yml")));
+
+        soundsConfig.setDefaults(defaultSoundsConfig);
+        soundsConfig.options().copyDefaults(true);
+        try {
+            soundsConfig.save(soundsFile);
+        } catch (IOException exception) {
+            plugin.getLogger().warning("failed to save default keys for sounds.yml");
+        }
     }
 
     private void loadSounds() {

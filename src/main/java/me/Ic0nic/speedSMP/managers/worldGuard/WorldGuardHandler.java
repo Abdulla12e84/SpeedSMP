@@ -51,38 +51,6 @@ public class WorldGuardHandler {
         sessionManager.registerHandler(new ActionBarFlagHandler.Factory(actionBarFlag),null);
     }
 
-    /*public boolean isUltimateAllowed(Location location) {
-        return isFlagAllowed(location, ultimateFlag);
-    }
-
-    public boolean isPassiveAllowed(Location location) {
-        return isFlagAllowed(location, passiveFlag);
-    }
-
-    public boolean isModifiedSpeedAllowed(Location location) {
-        return isFlagAllowed(location, modifiedSpeedFlag);
-    }
-
-    public boolean isActionBarAllowed(Location location) {
-        return isFlagAllowed(location, actionBarFlag);
-    }
-
-    private boolean isFlagAllowed(Location location, StateFlag flag) {
-        if (flag == null || location == null) return true;
-
-        try {
-            RegionContainer container = WorldGuard.getInstance().getPlatform().getRegionContainer();
-            RegionQuery query = container.createQuery();
-            ApplicableRegionSet set = query.getApplicableRegions(BukkitAdapter.adapt(location));
-
-            StateFlag.State state = set.queryState(null, flag);
-            if (state == StateFlag.State.DENY) return false;
-
-            return set.testState(null, flag);
-        } catch (Throwable t) {
-            return true;
-        }
-    }*/
 
 
 
