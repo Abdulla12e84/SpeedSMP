@@ -125,7 +125,7 @@ public class ActionBarListener {
         String romanSpeed = convertToRoman(speedLevel);
 
         boolean hasCooldown = playerAbilityState.cooldown.isUltimateCooldownActive();
-        boolean isPassiveReady = playerAbilityState.isPassiveUnlocked();
+        boolean isPassiveReady = (speedLevel >= plugin.configManager.passiveLevelRequirement());
         boolean hasRequiredLevelForAbility = (speedLevel >= plugin.configManager.ultimateLevelRequirement());
         boolean isAbilityReady = hasRequiredLevelForAbility && !hasCooldown;
 
