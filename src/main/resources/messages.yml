@@ -33,6 +33,8 @@ messages:
   # Triggered when a player consumes a Speed Jar.
   # {level}: The player's new total speed level.
   USE_SPEED_JAR: "<#555555>◆ <white>Speed Jar consumed.</white> <white>Current Level:</white> <gradient:#12D1E2:#AEC4CA>{level}</gradient>"
+  PASSIVE_UNLOCKED: "<#555555>◆ <green>Passive unlocked!</green> <white>Style:</white> <gradient:#12D1E2:#AEC4CA>{style}</gradient>"
+  ULTIMATE_UNLOCKED: "<#555555>◆ <green>Ultimate unlocked!</green> <white>Style:</white> <gradient:#12D1E2:#AEC4CA>{style}</gradient>"
 
   # Triggered when a player consumes a Style Reroll.
   # {style}: The player's new style.

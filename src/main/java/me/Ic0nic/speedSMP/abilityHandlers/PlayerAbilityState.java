@@ -85,17 +85,24 @@ public class PlayerAbilityState {
     public boolean setSpeed(int speed) {
         if (speed < plugin.configManager.minLevel() || speed > plugin.configManager.maxLevel()) return false;
         boolean wasPassiveUnlocked = isPassiveUnlocked();
+        boolean wasUltimateUnlocked = this.speed >= plugin.configManager.ultimateLevelRequirement();
         this.speed = speed;
         updateSpeed();
         boolean isPassiveUnlocked = isPassiveUnlocked();
+        boolean isUltimateUnlocked = this.speed >= plugin.configManager.ultimateLevelRequirement();
 
         if (wasPassiveUnlocked != isPassiveUnlocked) {
             if (isPassiveUnlocked) {
                 style.abilityHandler.onStyleUnequip(this);
                 style.abilityHandler.onStyleEquip(this);
+                plugin.sendMessage(player, Messages.PASSIVE_UNLOCKED, null);
             } else {
                 style.abilityHandler.onStyleUnequip(this);
             }
+        }
+
+        if (!wasUltimateUnlocked && isUltimateUnlocked) {
+            plugin.sendMessage(player, Messages.ULTIMATE_UNLOCKED, null);
         }
 
         return true;
