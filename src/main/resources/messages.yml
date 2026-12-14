@@ -33,8 +33,24 @@ messages:
   # Triggered when a player consumes a Speed Jar.
   # {level}: The player's new total speed level.
   USE_SPEED_JAR: "<#555555>◆ <white>Speed Jar consumed.</white> <white>Current Level:</white> <gradient:#12D1E2:#AEC4CA>{level}</gradient>"
-  PASSIVE_UNLOCKED: "<#555555>◆ <green>Passive unlocked!</green> <white>Style:</white> <gradient:#12D1E2:#AEC4CA>{style}</gradient>"
-  ULTIMATE_UNLOCKED: "<#555555>◆ <green>Ultimate unlocked!</green> <white>Style:</white> <gradient:#12D1E2:#AEC4CA>{style}</gradient>"
+  STORM_PASSIVE_UNLOCKED: "<#555555>◆ <green>Storm Passive unlocked!</green>"
+  STORM_ULTIMATE_UNLOCKED: "<#555555>◆ <green>Storm Ultimate unlocked!</green>"
+  PHANTOM_PASSIVE_UNLOCKED: "<#555555>◆ <green>Phantom Passive unlocked!</green>"
+  PHANTOM_ULTIMATE_UNLOCKED: "<#555555>◆ <green>Phantom Ultimate unlocked!</green>"
+  EMBER_PASSIVE_UNLOCKED: "<#555555>◆ <green>Ember Passive unlocked!</green>"
+  EMBER_ULTIMATE_UNLOCKED: "<#555555>◆ <green>Ember Ultimate unlocked!</green>"
+  CHRONO_PASSIVE_UNLOCKED: "<#555555>◆ <green>Chrono Passive unlocked!</green>"
+  CHRONO_ULTIMATE_UNLOCKED: "<#555555>◆ <green>Chrono Ultimate unlocked!</green>"
+  BULWARK_PASSIVE_UNLOCKED: "<#555555>◆ <green>Bulwark Passive unlocked!</green>"
+  BULWARK_ULTIMATE_UNLOCKED: "<#555555>◆ <green>Bulwark Ultimate unlocked!</green>"
+  CONFUSER_PASSIVE_UNLOCKED: "<#555555>◆ <green>Confuser Passive unlocked!</green>"
+  CONFUSER_ULTIMATE_UNLOCKED: "<#555555>◆ <green>Confuser Ultimate unlocked!</green>"
+  SLIME_PASSIVE_UNLOCKED: "<#555555>◆ <green>Slime Passive unlocked!</green>"
+  SLIME_ULTIMATE_UNLOCKED: "<#555555>◆ <green>Slime Ultimate unlocked!</green>"
+  TRICKSTER_PASSIVE_UNLOCKED: "<#555555>◆ <green>Trickster Passive unlocked!</green>"
+  TRICKSTER_ULTIMATE_UNLOCKED: "<#555555>◆ <green>Trickster Ultimate unlocked!</green>"
+  LEAPER_PASSIVE_UNLOCKED: "<#555555>◆ <green>Leaper Passive unlocked!</green>"
+  LEAPER_ULTIMATE_UNLOCKED: "<#555555>◆ <green>Leaper Ultimate unlocked!</green>"
 
   # Triggered when a player consumes a Style Reroll.
   # {style}: The player's new style.

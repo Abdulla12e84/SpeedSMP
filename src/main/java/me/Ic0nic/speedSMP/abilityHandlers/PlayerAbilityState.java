@@ -95,14 +95,14 @@ public class PlayerAbilityState {
             if (isPassiveUnlocked) {
                 style.abilityHandler.onStyleUnequip(this);
                 style.abilityHandler.onStyleEquip(this);
-                plugin.sendMessage(player, Messages.PASSIVE_UNLOCKED, null);
+                plugin.sendMessage(player, Messages.valueOf(style.name() + "_PASSIVE_UNLOCKED"), null);
             } else {
                 style.abilityHandler.onStyleUnequip(this);
             }
         }
 
         if (!wasUltimateUnlocked && isUltimateUnlocked) {
-            plugin.sendMessage(player, Messages.ULTIMATE_UNLOCKED, null);
+            plugin.sendMessage(player, Messages.valueOf(style.name() + "_ULTIMATE_UNLOCKED"), null);
         }
 
         return true;
