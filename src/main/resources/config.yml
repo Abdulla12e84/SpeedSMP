@@ -449,7 +449,7 @@ info_menu:
 #                            e.g. [STORM, PHANTOM, EMBER]
 #   allow-duplicate-styles:  true/false - if false, every card shows a different style
 #                            (once all enabled styles are used it starts over)
-#   allow-current-style:     true/false - if false, the player's current style cannot appear
+#   allow-current-style:     true/false - if false, the player's current style can appear on other cards but cannot be picked
 #   chosen-lore:             Lore line added to the card the player picked
 #   not-picked-lore:         Lore line added to the other cards
 #   chosen-glowing:          true/false - adds enchant glow to the picked card
