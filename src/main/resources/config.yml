@@ -474,6 +474,7 @@ cards_menu:
   close-after-reveal: true
   fill-empty-slots: false
   allow-duplicate-styles: false
+  allow-current-style: true
   chosen-lore: "<aqua>◆ Your new style"
   not-picked-lore: "<gray>◆ Not picked"
   chosen-glowing: true

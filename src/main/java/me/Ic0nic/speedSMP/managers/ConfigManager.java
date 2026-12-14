@@ -45,7 +45,7 @@ public class ConfigManager {
     private final Map<String, ItemStack> cardsMenuItems = new HashMap<>();
     private final Map<Integer, ItemStack> cardsMenuDecorations = new HashMap<>();
     private int cardsMenuSize = 54;
-    private boolean cardsMenuFillEmpty = true, cardsMenuAllowDuplicates = true, cardsMenuCloseAfterReveal = true;
+    private boolean cardsMenuFillEmpty = true, cardsMenuAllowDuplicates = true, cardsMenuAllowCurrentStyle = true, cardsMenuCloseAfterReveal = true;
     private boolean cardsMenuChosenGlowing = true, cardsMenuNotPickedGlowing = false;
     private boolean cardsMenuOpenSound = true, cardsMenuPickSound = true;
 
@@ -223,6 +223,7 @@ public class ConfigManager {
     public int getCardsMenuSize() { return cardsMenuSize; }
     public boolean cardsMenuFillEmpty() { return cardsMenuFillEmpty; }
     public boolean cardsMenuAllowDuplicates() { return cardsMenuAllowDuplicates; }
+    public boolean cardsMenuAllowCurrentStyle() { return cardsMenuAllowCurrentStyle; }
     public boolean cardsMenuCloseAfterReveal() { return cardsMenuCloseAfterReveal; }
     public boolean cardsMenuChosenGlowing() { return cardsMenuChosenGlowing; }
     public boolean cardsMenuNotPickedGlowing() { return cardsMenuNotPickedGlowing; }
@@ -431,6 +432,7 @@ public class ConfigManager {
 
         cardsMenuFillEmpty = menu.getBoolean("fill-empty-slots", true);
         cardsMenuAllowDuplicates = menu.getBoolean("allow-duplicate-styles", true);
+        cardsMenuAllowCurrentStyle = menu.getBoolean("allow-current-style", true);
         cardsMenuCloseAfterReveal = menu.getBoolean("close-after-reveal", true);
         cardsMenuChosenGlowing = menu.getBoolean("chosen-glowing", true);
         cardsMenuNotPickedGlowing = menu.getBoolean("not-picked-glowing", false);

@@ -85,12 +85,15 @@ public class StyleCardListener implements Listener {
      * @param count How many cards the menu has
      * @return One style per card
      */
-    private Style[] pickStyles(int count, int chosenIndex) {
+    private Style[] pickStyles(int count, int chosenIndex, Style currentStyle) {
         ArrayList<Style> allStyles = new ArrayList<>(Arrays.asList(Style.values()));
         Style[] cards = new Style[count];
 
         ArrayList<Style> poolStyles = new ArrayList<>(Arrays.asList(Style.values()));
         poolStyles.removeIf(s -> !s.isEnabled());
+        if (!plugin.configManager.cardsMenuAllowCurrentStyle() && currentStyle != null && poolStyles.size() > 1) {
+            poolStyles.remove(currentStyle);
+        }
         cards[chosenIndex] = poolStyles.get(ThreadLocalRandom.current().nextInt(poolStyles.size()));
 
         if (plugin.configManager.cardsMenuAllowDuplicates()) {
@@ -181,9 +184,8 @@ public class StyleCardListener implements Listener {
             player.getInventory().setItem(holder.hand, null);
         }
 
-        Style[] cards = pickStyles(cardSlots.length, cardIndex);
-
         PlayerAbilityState playerAbilityState = plugin.abilityManager.getPlayerAbilityState(player);
+        Style[] cards = pickStyles(cardSlots.length, cardIndex, playerAbilityState.getStyle());
         playerAbilityState.setStyle(cards[cardIndex]);
 
         for (int i = 0; i < cardSlots.length && i < cards.length; i++) {
