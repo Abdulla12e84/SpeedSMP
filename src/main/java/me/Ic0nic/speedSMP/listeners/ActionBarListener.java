@@ -154,10 +154,12 @@ public class ActionBarListener {
         String passiveIcon;
         if (!isPassiveAllowed) {
             passiveIcon = styleData.PASSIVE_ICON_FALSE;
+        } else if (playerStyle == Style.TRICKSTER) {
+            passiveIcon = Boolean.parseBoolean(passiveNum) ? styleData.PASSIVE_ICON_TRUE : styleData.PASSIVE_ICON_FALSE;
+        } else if (playerStyle == Style.CONFUSER || playerStyle == Style.CHRONO) {
+            passiveIcon = isPassiveReady ? styleData.PASSIVE_ICON_TRUE : styleData.PASSIVE_ICON_FALSE;
         } else {
-            passiveIcon = (playerStyle == Style.TRICKSTER || playerStyle == Style.CONFUSER || playerStyle == Style.CHRONO)
-                    ? (Boolean.parseBoolean(passiveNum) ? styleData.PASSIVE_ICON_TRUE : styleData.PASSIVE_ICON_FALSE)
-                    : styleData.PASSIVE_ICON;
+            passiveIcon = styleData.PASSIVE_ICON;
         }
         String activeAbilityIcon = styleData.ACTIVE_ABILITY;
         String inactiveAbilityIcon = styleData.INACTIVE_ABILITY;
