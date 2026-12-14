@@ -85,10 +85,10 @@ public class DataManager {
         PlayerAbilityState playerAbilityState = plugin.abilityManager.getPlayerAbilityState(player);
         if (!data.contains(player.getUniqueId() + ".speed")) {
 
-            playerAbilityState.setSpeed(plugin.configManager.defaultLevel());
+            playerAbilityState.setSpeed(plugin.configManager.defaultLevel(), false);
 
         } else {
-            playerAbilityState.setSpeed(data.getInt(player.getUniqueId() +".speed"));
+            playerAbilityState.setSpeed(data.getInt(player.getUniqueId() +".speed"), false);
         }
 
         if (!data.contains(player.getUniqueId() + ".style")) {

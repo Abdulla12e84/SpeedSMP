@@ -83,6 +83,18 @@ public class PlayerAbilityState {
      * @return if the speed level has successfully been changed
      */
     public boolean setSpeed(int speed) {
+        return setSpeed(speed, true);
+    }
+
+    /**
+     * sets the speed level of player
+     *
+     * @param speed  speed level to be set to
+     * @param notify whether the passive/ultimate "unlocked" messages may be sent
+     *               (false when loading saved data on join)
+     * @return if the speed level has successfully been changed
+     */
+    public boolean setSpeed(int speed, boolean notify) {
         if (speed < plugin.configManager.minLevel() || speed > plugin.configManager.maxLevel()) return false;
         boolean wasPassiveUnlocked = isPassiveUnlocked();
         boolean wasUltimateUnlocked = this.speed >= plugin.configManager.ultimateLevelRequirement();
@@ -95,13 +107,14 @@ public class PlayerAbilityState {
             if (isPassiveUnlocked) {
                 style.abilityHandler.onStyleUnequip(this);
                 style.abilityHandler.onStyleEquip(this);
-                plugin.sendMessage(player, Messages.valueOf(style.name() + "_PASSIVE_UNLOCKED"), null);
+                if (notify)
+                    plugin.sendMessage(player, Messages.valueOf(style.name() + "_PASSIVE_UNLOCKED"), null);
             } else {
                 style.abilityHandler.onStyleUnequip(this);
             }
         }
 
-        if (!wasUltimateUnlocked && isUltimateUnlocked) {
+        if (notify && !wasUltimateUnlocked && isUltimateUnlocked) {
             plugin.sendMessage(player, Messages.valueOf(style.name() + "_ULTIMATE_UNLOCKED"), null);
         }
 
