@@ -55,9 +55,14 @@ public class DataManager {
 
 
         for (Map.Entry<Player, PlayerAbilityState> entry : plugin.abilityManager.getPlayerAbilityStates()) {
-            this.data.set(entry.getKey().getUniqueId() + ".speed", entry.getValue().getSpeed());
+            try {
+                this.data.set(entry.getKey().getUniqueId() + ".speed", entry.getValue().getSpeed());
 
-            this.data.set(entry.getKey().getUniqueId() + ".style", entry.getValue().getStyle().toString());
+                this.data.set(entry.getKey().getUniqueId() + ".style", entry.getValue().getStyle().toString());
+            } catch (Exception e) {
+                plugin.getLogger().warning(e.getMessage());
+                plugin.getLogger().warning("key for an entry doesn't exist");
+            }
 
         }
 

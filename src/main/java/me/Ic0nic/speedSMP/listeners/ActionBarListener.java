@@ -51,7 +51,6 @@ public class ActionBarListener {
         slimeStyleData = new StyleData(Style.SLIME, this);
         tricksterStyleData = new StyleData(Style.TRICKSTER, this);
         leaperStyleData = new StyleData(Style.LEAPER, this);
-        defaultActionBarConfig = YamlConfiguration.loadConfiguration(new InputStreamReader(plugin.getResource("actionbar.yml")));
         reloadActionBarConfig();
     }
 
@@ -65,6 +64,12 @@ public class ActionBarListener {
         }
 
         actionBarConfig = YamlConfiguration.loadConfiguration(actionBarFile);
+        defaultActionBarConfig = YamlConfiguration.loadConfiguration(new InputStreamReader(plugin.getResource("actionbar.yml")));
+
+        actionBarConfig.setDefaults(defaultActionBarConfig);
+        actionBarConfig.options().copyDefaults(true);
+        saveActionBarConfig();
+
     }
 
     public void saveActionBarConfig() {
@@ -101,7 +106,6 @@ public class ActionBarListener {
             PlayerAbilityState playerAbilityState;
             for (Player player : Bukkit.getOnlinePlayers()) {
                 playerAbilityState = plugin.abilityManager.getPlayerAbilityState(player);
-                if (!playerAbilityState.flags.get(WorldGuardManager.Flag.ACTIONBAR)) continue;
                 refreshActionBar(playerAbilityState);
             }
         }, 0L, plugin.configManager.actionBarUpdate());
@@ -111,6 +115,9 @@ public class ActionBarListener {
 
     public void refreshActionBar(PlayerAbilityState playerAbilityState) {
         if (!enabled) return;
+        if (!playerAbilityState.flags.get(WorldGuardManager.Flag.ACTIONBAR)) {
+            return;
+        }
         Player player = playerAbilityState.player;
         Style playerStyle = playerAbilityState.getStyle();
 

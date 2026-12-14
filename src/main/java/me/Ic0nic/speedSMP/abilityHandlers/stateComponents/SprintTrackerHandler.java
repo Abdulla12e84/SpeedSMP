@@ -20,8 +20,8 @@ public class SprintTrackerHandler {
     }
 
     private AtomicInteger lastSprinted ;
-    private BukkitTask chargeTask ;
-    private BukkitTask gracePeriodTask;
+    public BukkitTask chargeTask ;
+    public BukkitTask gracePeriodTask;
 
     int lastDetectedCharge = 0;
 

@@ -129,7 +129,8 @@ public class ConfuserAbilityHandler extends AbstractAbilityHandler {
      * @param event The damage event
      */
     public void onAttack(PlayerAbilityState playerAbilityState, EntityDamageByEntityEvent event) {
-        playerAbilityState.lastAttackedPlayer = (Player) event.getEntity();
+        if (!(event.getEntity() instanceof Player victim)) return;
+        playerAbilityState.lastAttackedPlayer = victim;
     }
 
 }

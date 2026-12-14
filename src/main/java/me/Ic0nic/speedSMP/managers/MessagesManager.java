@@ -12,6 +12,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
 
+import java.io.IOException;
 import java.io.InputStreamReader;
 
 import java.util.HashMap;
@@ -42,7 +43,16 @@ public class MessagesManager {
 
         messagesConfig = YamlConfiguration.loadConfiguration(messagesFile);
 
+
         defaultMessagesConfig = YamlConfiguration.loadConfiguration(new InputStreamReader(plugin.getResource("messages.yml")));
+        messagesConfig.setDefaults(defaultMessagesConfig);
+        messagesConfig.options().copyDefaults(true);
+        try {
+            messagesConfig.save(messagesFile);
+        } catch (IOException exception) {
+            plugin.getLogger().warning("failed to save default keys for messages.yml");
+        }
+
 
     }
 

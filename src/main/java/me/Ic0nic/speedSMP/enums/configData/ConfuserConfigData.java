@@ -54,6 +54,10 @@ public class ConfuserConfigData extends AbstractConfigData {
      */
     @Override
     protected boolean isAvailable(SpeedSMP plugin) {
-        return plugin.versionManager.is26_2();
+        boolean avail = plugin.versionManager.is26_2();
+        if (!avail) {
+            plugin.getLogger().warning("Confuser Style is unavailable because version is below 26.2");
+        }
+        return avail;
     }
 }

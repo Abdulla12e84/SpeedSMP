@@ -28,11 +28,6 @@ public abstract class AbstractConfigData {
         String enable = config.getString("enabled", "true");
 
         switch(enable.trim().toLowerCase()) {
-            case "true":
-                enabled = isAvailable(SpeedSMP.getInstance());
-
-
-                break;
             case "false":
                 enabled = false;
                 break;

@@ -111,6 +111,7 @@ public class AutoDodgeHandler {
     }
 
     public double getRemainingTime() {
+        if (!autoDodgeActive) return 0;
         if (Bukkit.getCurrentTick() > autoDodgeEnd) return 0;
 
         return (autoDodgeEnd - Bukkit.getCurrentTick()) /20d;

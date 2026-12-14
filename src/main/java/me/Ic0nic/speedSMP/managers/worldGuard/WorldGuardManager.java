@@ -10,6 +10,7 @@ public class WorldGuardManager {
 
     private WorldGuardHandler worldGuardHandler;
     private final SpeedSMP plugin;
+    private Plugin worldGuard;
     //private boolean worldGuardEnabled = false;
 
     public WorldGuardManager(SpeedSMP plugin) {
@@ -17,8 +18,8 @@ public class WorldGuardManager {
     }
 
     public void registerFlags() {
-        Plugin worldGuard = plugin.getServer().getPluginManager().getPlugin("WorldGuard");
-        if (worldGuard == null || !worldGuard.isEnabled()) {
+        worldGuard = plugin.getServer().getPluginManager().getPlugin("WorldGuard");
+        if (worldGuard == null) {
             plugin.getLogger().info("WorldGuard was not found, region flags are disabled");
             return;
         }
@@ -33,41 +34,11 @@ public class WorldGuardManager {
     }
 
     public void onEnable() {
-        /*worldGuardEnabled = worldGuardHandler != null
-                && worldGuardHandler.areFlagsRegistered()
-                && Bukkit.getPluginManager().isPluginEnabled("WorldGuard");*/
-
-        if (worldGuardHandler != null) {
+        if (worldGuardHandler != null && worldGuard.isEnabled()) {
             worldGuardHandler.onEnable();
         }
     }
 
-    /*public boolean isWorldGuardEnabled() {
-        return worldGuardEnabled;
-    }
-
-    public boolean isUltimateAllowed(Player player) {
-        if (!worldGuardEnabled) return true;
-        return worldGuardHandler.isUltimateAllowed(player.getLocation());
-    }
-
-    public boolean isPassiveAllowed(Player player) {
-        return isPassiveAllowed(player.getLocation());
-    }
-
-    public boolean isPassiveAllowed(Location location) {
-        if (!worldGuardEnabled) return true;
-        return worldGuardHandler.isPassiveAllowed(location);
-    }
-
-    public boolean isModifiedSpeedAllowed(Player player) {
-        return isModifiedSpeedAllowed(player.getLocation());
-    }
-
-    public boolean isModifiedSpeedAllowed( Location location) {
-        if (!worldGuardEnabled) return true;
-        return worldGuardHandler.isModifiedSpeedAllowed(location);
-    }*/
 
 
     public enum Flag {

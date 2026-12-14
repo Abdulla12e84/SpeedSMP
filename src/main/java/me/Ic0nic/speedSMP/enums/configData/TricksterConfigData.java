@@ -48,6 +48,10 @@ public class TricksterConfigData extends AbstractConfigData {
      */
     @Override
     protected boolean isAvailable(SpeedSMP plugin) {
-        return plugin.packetManager.isAvailable();
+        boolean avail = plugin.packetManager.isAvailable();
+        if (!avail) {
+            plugin.getLogger().warning("Trickster Style is unavailable because packetevents is missing");
+        }
+        return avail;
     }
 }

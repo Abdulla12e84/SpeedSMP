@@ -37,7 +37,7 @@ public class ChronoAbilityHandler extends AbstractAbilityHandler {
         HashSet<Player> currentlySlowedPlayers = new HashSet<>();
 
         int[] duration = {configData.getDuration()};
-        double range = configData.getRange();
+        double range = configData.getRange(), squaredRange = range*range;
         double slowedTicks = configData.getSlowedTicks();
         Location abilityLoc = playerAbilityState.player.getLocation();
         Bukkit.getScheduler().runTaskTimer(playerAbilityState.plugin,task -> {
@@ -45,8 +45,9 @@ public class ChronoAbilityHandler extends AbstractAbilityHandler {
             previousSlowedPlayers.addAll(slowedPlayers);
             slowedPlayers.clear();
 
-            for (Player target  : abilityLoc.getNearbyPlayers(range)) {
-
+            for (Player target : abilityLoc.getNearbyPlayers(range)) {
+                if (target == playerAbilityState.player) continue;
+                if (target.getLocation().distanceSquared(abilityLoc) > squaredRange ) continue;
                 slowedPlayers.add(target);
                 previousSlowedPlayers.remove(target);
             }

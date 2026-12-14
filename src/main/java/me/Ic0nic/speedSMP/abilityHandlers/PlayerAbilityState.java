@@ -34,12 +34,7 @@ public class PlayerAbilityState {
     public final Player player;
     public final SpeedSMP plugin;
 
-    public final HashMap<WorldGuardManager.Flag, Boolean> flags = new HashMap<>(Map.of(
-            WorldGuardManager.Flag.ACTIONBAR, true,
-            WorldGuardManager.Flag.PASSIVE, true,
-            WorldGuardManager.Flag.ULTIMATE, true,
-            WorldGuardManager.Flag.SPEED, true
-    ) );
+    public final HashMap<WorldGuardManager.Flag, Boolean> flags = new HashMap<>();
 
     private int speed;
     private Style style;
@@ -65,6 +60,11 @@ public class PlayerAbilityState {
         this.plugin = plugin;
         speed = 0;
         style = Style.EMBER;
+
+        flags.put(WorldGuardManager.Flag.ACTIONBAR, true);
+        flags.put(WorldGuardManager.Flag.PASSIVE, true);
+        flags.put(WorldGuardManager.Flag.ULTIMATE, true);
+        flags.put(WorldGuardManager.Flag.SPEED, true);
 
         slimeSizeHandler = new SlimeSizeHandler(this);
         tricksterDataHandler = new TricksterDataHandler(this);
@@ -300,8 +300,15 @@ public class PlayerAbilityState {
      * Calls when the player leaves. It properly closes the playerAbilityState
      */
     public void onPlayerLeave() {
-        if (!isPassiveUnlocked()) return;
         style.abilityHandler.onStyleUnequip(this);
+        if (bulwarkTankSlownessHandler.actionBarRefresher != null)
+            bulwarkTankSlownessHandler.actionBarRefresher.cancel();
+
+        if (sprintTrackerHandler.gracePeriodTask != null)
+            sprintTrackerHandler.gracePeriodTask.cancel();
+
+        if (sprintTrackerHandler.chargeTask != null)
+            sprintTrackerHandler.chargeTask.cancel();
     }
 
 

@@ -1,13 +1,12 @@
 package me.Ic0nic.speedSMP.listeners;
 
+import io.papermc.paper.datacomponent.DataComponentTypes;
 import me.Ic0nic.speedSMP.SpeedSMP;
 import me.Ic0nic.speedSMP.enums.Messages;
 import me.Ic0nic.speedSMP.enums.Sounds;
 import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -18,7 +17,7 @@ import org.bukkit.event.player.*;
 import org.bukkit.inventory.ItemStack;
 
 public class EventListener implements Listener {
-    private SpeedSMP plugin;
+    private final SpeedSMP plugin;
     public EventListener(SpeedSMP plugin) {
         this.plugin = plugin;
     }
@@ -27,6 +26,10 @@ public class EventListener implements Listener {
     public void onPlayerJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
 
+        if (player.isOp()) {
+            plugin.versionManager.sendVersionMessage(player);
+            plugin.packetManager.sendPacketMessage(player);
+        }
         plugin.abilityManager.register(player);
         plugin.dataManager.registerPlayer(player);
 
@@ -78,17 +81,8 @@ public class EventListener implements Listener {
         PlayerAbilityState playerAbilityState =  plugin.abilityManager.getPlayerAbilityState(player);
 
         if (item.getItemMeta().getPersistentDataContainer().has(plugin.speedPointKey)) {
-
-
-
-            if (playerAbilityState.getSpeed() >= plugin.configManager.maxLevel()) return;
-
-            item.setAmount(item.getAmount() - 1);
-            plugin.playSound(player, Sounds.JAR_USE);
-            player.getWorld().spawnParticle(org.bukkit.Particle.HAPPY_VILLAGER, player.getLocation().add(0, 1, 0), 20, 0.5, 0.5, 0.5, 0.1);
-            playerAbilityState.setSpeed(playerAbilityState.getSpeed()+1);
-
-            plugin.sendMessage(player, Messages.USE_SPEED_JAR, null);
+            if (item.hasData(DataComponentTypes.CONSUMABLE)) return;
+            onPlayerUseSpeedJar(playerAbilityState,item,player);
 
         } else if (item.getItemMeta().getPersistentDataContainer().has(plugin.styleRerollKey)) {
 
@@ -97,32 +91,26 @@ public class EventListener implements Listener {
         }
     }
 
-    /*@EventHandler
-    public void onPlayerHit(EntityDamageByEntityEvent event) {
+    @EventHandler
+    public void onSpeedJarConsume(PlayerItemConsumeEvent event) {
+        ItemStack item = event.getItem();
+        if (!item.getItemMeta().getPersistentDataContainer().has(plugin.speedPointKey)) return;
+        if (!onPlayerUseSpeedJar(plugin.abilityManager.getPlayerAbilityState(event.getPlayer()), item, event.getPlayer()))
+            event.setCancelled(true);
+    }
 
+    private boolean onPlayerUseSpeedJar(PlayerAbilityState playerAbilityState, ItemStack item, Player player) {
+        if (playerAbilityState.getSpeed() >= plugin.configManager.maxLevel()) return false;
 
-        if (event.getEntity() instanceof Player player) {
+        item.setAmount(item.getAmount() - 1);
+        plugin.playSound(player, Sounds.JAR_USE);
+        player.getWorld().spawnParticle(org.bukkit.Particle.HAPPY_VILLAGER, player.getLocation().add(0, 1, 0), 20, 0.5, 0.5, 0.5, 0.1);
+        playerAbilityState.setSpeed(playerAbilityState.getSpeed()+1);
 
-            PlayerAbilityState victimAbilityState = plugin.abilityManager.getPlayerAbilityState(player);
+        plugin.sendMessage(player, Messages.USE_SPEED_JAR, null);
+        return true;
+    }
 
-            if (victimAbilityState.getSpeed() >= plugin.configManager.passiveLevelRequirement()) {
-                if (plugin.configManager.countEntitiesHit() || event.getDamager() instanceof Player)
-                    victimAbilityState.getStyle().abilityHandler.applyPassive(player, event, plugin);
-            }
-        }
-        if (event.getDamager() instanceof Player player) {
-
-            PlayerAbilityState damagerAbilityState = plugin.abilityManager.getPlayerAbilityState(player);
-
-            if (damagerAbilityState.getSpeed() >= plugin.configManager.passiveLevelRequirement()) {
-
-                if (plugin.configManager.countEntitiesHit() || event.getEntity() instanceof Player) {
-                    damagerAbilityState.getStyle().abilityHandler.applyPassive(player, event, plugin);
-                }
-            }
-        }
-
-    }*/
 
 
     @EventHandler

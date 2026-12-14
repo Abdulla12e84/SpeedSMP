@@ -3,6 +3,8 @@ package me.Ic0nic.speedSMP.managers.packet;
 
 import me.Ic0nic.speedSMP.SpeedSMP;
 import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
@@ -54,5 +56,13 @@ public class PacketManager {
 
     public boolean isAvailable() {
         return packetHandler != null;
+    }
+
+    private final Component missingMessage = MiniMessage.miniMessage().deserialize("<gradient:#12D1E2:#268CE0>SpeedSMP</gradient> <#555555>≫</#555555> This plugin requires PacketEvents plugin for some features to work");
+    public void sendPacketMessage(Player player) {
+        if (isAvailable()) return;
+        player.sendMessage(missingMessage);
+
+
     }
 }

@@ -10,7 +10,7 @@
 max-level: 5
 min-level: 0
 default-level: 1
-speed-per-level: 0.1
+speed-per-level: 0.075
 action-bar-update: 10
 
 # ─── Abilities ───────────────────────────────────────────
@@ -60,8 +60,6 @@ abilities:
     duration : 200
     # duration of glow after phantom ability ends (in ticks) (Cap: 12-120)
     glow-duration: 60
-    # duration of glow after phantom ability ends (when version is below 1.21.9) (in ticks) (Cap : 40-400)
-    legacy-glow-duration: 200
     # damage nerf phantom has while being invisible (percentage) (Cap: 0.1-0.9)
     damage-nerf-during-phantom: 0.5
     # the interval between each afterimage phantom ability spawns (in ticks) (Cap : 20-100)
@@ -150,7 +148,7 @@ abilities:
     # if the swap ability requires a line of sight between user and target
     requires-sight: true
     # the percentage of air drag reduced by passive (in percentage) (Cap: -1 - 0)
-    air-drag-reduction: -0.3
+    air-drag-reduction: -0.2
     # the percentage of vertical boost done by passive (in percentage)
     vertical-knockback-boost: 0.3
 
@@ -165,12 +163,12 @@ abilities:
     # how much the bounciness player is increased when they get the passive in percentage (Cap : 0-1)
     bounciness-base: 0.5
 
-    # how much it takes to eat digestible slime (Cap: 0.1-3f)
-    consume-seconds: 3
+    # how much it takes to eat digestible slime (in seconds) (Cap: 0.1-3f)
+    consume-seconds: 1
     # how many slimeballs does it take to craft a digestible slime (Cap : 1-8)
     slimeball-count: 3
     # duration of the slimeball effect when eaten (in ticks) (Cap : 200-1200)
-    slimeball-duration: 600
+    slimeball-duration: 900
 
     # scale increase per slimeball eaten (flat amount) (Cap : 0.1-1)
     scale-increase: 0.15
@@ -257,6 +255,8 @@ recipes:
       - "DIAMOND_BLOCK"
       - "DIAMOND_BLOCK"
 
+speed-jar-consumable: true
+
 # ─── Info Menu ───────────────────────────────────────────
 # Configure the items shown in the /speedsmp info menu.
 # Each item key (e.g. "storm") is just a label, you can name it anything.
@@ -280,13 +280,13 @@ info_menu:
       lore:
         - ""
         - "<gradient:#2f729e:#24465c>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#1065C4>◆</#1065C4> <white>ʜɪᴛᴛɪɴɢ ᴛʜᴇ ᴇɴᴇᴍʏ ᴀᴘᴘʟɪᴇѕ ѕʟᴏᴡɴᴇѕѕ ꜰᴏʀ ₂ ѕᴇᴄᴏɴᴅѕ"
+        - "<#1065C4>◆</#1065C4> <white>ʜɪᴛᴛɪɴɢ ᴛʜᴇ ᴇɴᴇᴍʏ ᴀᴘᴘʟɪᴇѕ ѕʟᴏᴡɴᴇѕѕ ꜰᴏʀ ᴀ sʜᴏʀᴛ ᴛɪᴍᴇ"
         - "<#1065C4>◆</#1065C4> <white>ᴇᴠᴇʀʏ ᴀᴅᴅɪᴛɪᴏɴᴀʟ ʜɪᴛ ᴏɴ ᴛʜᴇ ѕᴀᴍᴇ ᴛᴀʀɢᴇᴛ ɪɴᴄʀᴇᴀѕᴇѕ ᴛʜᴇ ѕʟᴏᴡɴᴇѕѕ ʟᴠʟ"
         - ""
         - "<gradient:#2f729e:#24465c>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
         - "<#1065C4>◆</#1065C4> <white>ᴛᴇʟᴇᴘᴏʀᴛ ᴅɪʀᴇᴄᴛʟʏ ᴛᴏ ᴛʜᴇ ᴛᴀʀɢᴇᴛ ʏᴏᴜ ᴀʀᴇ ᴀɪᴍɪɴɢ ᴀᴛ"
         - "<#1065C4>◆</#1065C4> <white>ѕᴛʀɪᴋɪɴɢ ᴛʜᴇᴍ ᴡɪᴛʜ ʟɪɢʜᴛɴɪɴɢ ʙʟᴀѕᴛɪɴɢ ᴛʜᴇ ᴇɴᴇᴍʏ ᴀᴡᴀʏ"
-        - "<#1065C4>◆</#1065C4> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴅᴇᴀʟѕ ᴅᴀᴍᴀɢᴇ ᴇǫᴜᴀʟ ᴛᴏ ₂₅% ᴏꜰ ᴍᴀх ʜᴇᴀʟᴛʜ"
+        - "<#1065C4>◆</#1065C4> <white>ɪɴѕᴛᴀɴᴛʟʏ ᴅᴇᴀʟѕ ᴅᴀᴍᴀɢᴇ ᴇǫᴜᴀʟ ᴛᴏ ᴀ ᴘᴏʀᴛɪᴏɴ ᴏꜰ ᴍᴀх ʜᴇᴀʟᴛʜ"
         - ""
       custom-model-data: 5
       glowing: false
@@ -298,7 +298,7 @@ info_menu:
       lore:
         - ""
         - "<gradient:#616e90:#3c455c>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#616E90>◆</#616E90> <white>ʟᴀɴᴅ ᴀ ₃-ʜɪᴛ ᴄᴏᴍʙᴏ ᴏɴ ᴀɴʏ ᴛᴀʀɢᴇᴛ ᴛᴏ ɢᴇᴛ ᴛᴇᴍᴘᴏʀᴀʀʏ ᴅᴏᴅɢᴇ ᴘᴏɪɴᴛ"
+        - "<#616E90>◆</#616E90> <white>ʟᴀɴᴅ ᴀ ᴍᴜʟᴛɪᴘʟᴇ-ʜɪᴛ ᴄᴏᴍʙᴏ ᴏɴ ᴀɴʏ ᴛᴀʀɢᴇᴛ ᴛᴏ ɢᴇᴛ ᴛᴇᴍᴘᴏʀᴀʀʏ ᴅᴏᴅɢᴇ ᴘᴏɪɴᴛ"
         - ""
         - "<gradient:#616e90:#3c455c>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
         - "<#616E90>◆</#616E90> <white>ʙᴇᴄᴀᴍᴇ ꜰᴜʟʟʏ ɪɴᴠɪѕɪʙʟᴇ ᴀɴᴅ ɪᴍᴍᴜɴᴇ ᴛᴏ ᴅᴀᴍᴀɢᴇ"
@@ -315,14 +315,14 @@ info_menu:
       lore:
         - ""
         - "<gradient:#d7af36:#93751d>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜ ᴡɪʟʟ ʜᴀᴠᴇ ᴄʜᴀʀɢᴇ ᴍᴇᴛᴏʀ ᴛʜᴀᴛ ʜᴏʟᴅ ᴜᴘ ᴛᴏ ₅ ᴄʜᴀʀɢᴇѕ"
+        - "<#D7AF36>◆</#D7AF36> <white>ʏᴏᴜ ᴡɪʟʟ ʜᴀᴠᴇ ᴄʜᴀʀɢᴇ ᴍᴇᴛᴇʀ ᴛʜᴀᴛ ʜᴏʟᴅ ᴜᴘ ᴛᴏ ʟɪᴍɪᴛ"
         - "<#D7AF36>◆</#D7AF36> <white>ᴄʜᴀʀɢᴇ ɪᴛ ʙʏ ѕᴘʀɪɴᴛɪɴɢ ꜰʟʏɪɴɢ ᴏʀ ѕᴡɪᴍɪɴɢ"
         - "<#D7AF36>◆</#D7AF36> <white>ᴡʜᴇɴ ᴄʜᴀʀɢᴇᴅ ʏᴏᴜ ʜɪᴛ ᴡɪʟʟ ᴅᴇᴀʟ ᴇхᴛʀᴀ ᴅᴀᴍᴀɢᴇ"
         - ""
         - "<gradient:#d7af36:#93751d>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
         - "<#D7AF36>◆</#D7AF36> <white>ɪɴᴄʀᴇᴀѕᴇѕ ʏᴏᴜʀ ѕᴘᴇᴇᴅ"
-        - "<#D7AF36>◆</#D7AF36> <white>GET AN EXPLOSIVE CHARGE"
-        - "<#D7AF36>◆</#D7AF36> <white>HIT SOMEONE TO TEAR THEM APART"
+        - "<#D7AF36>◆</#D7AF36> <white>ɢᴇᴛ ᴀɴ ᴇxᴘʟᴏsɪᴠᴇ ᴄʜᴀʀɢᴇ"
+        - "<#D7AF36>◆</#D7AF36> <white>ʜɪᴛ sᴏᴍᴇᴏɴᴇ ᴛᴏ ᴛᴇᴀʀ ᴛʜᴇᴍ ᴀᴘᴀʀᴛ"
         - ""
       custom-model-data: 3
       glowing: false
@@ -334,11 +334,11 @@ info_menu:
       lore:
         - ""
         - "<gradient:#4db083:#278258>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#4DB083>◆</#4DB083> <white>ʏᴏᴜʀ ᴀᴛᴛᴀᴄᴋ ѕᴘᴇᴇᴅ ɪѕ ₁₀% ꜰᴀѕᴛᴇʀ ᴀɴᴅ ʏᴏᴜʀ ᴍɪɴɪɴɢ ѕᴘᴇᴇᴅ ɪѕ ₂₀% ꜰᴀѕᴛᴇʀ"
+        - "<#4DB083>◆</#4DB083> <white>ʏᴏᴜʀ ᴀᴛᴛᴀᴄᴋ ѕᴘᴇᴇᴅ ᴀɴᴅ ʏᴏᴜʀ ᴍɪɴɪɴɢ ѕᴘᴇᴇᴅ ᴀʀᴇ ꜰᴀѕᴛᴇʀ"
         - "<#4DB083>◆</#4DB083> <white>ᴇɴᴅᴇʀ ᴘᴇᴀʀʟѕ ᴀɴᴅ ᴡɪɴᴅ ᴄʜᴀʀɢᴇѕ ʜᴀᴠᴇ ᴀ ᴍᴜᴄʜ ѕʜᴏʀᴛᴇʀ ᴄᴏᴏʟᴅᴏᴡɴ"
         - ""
         - "<gradient:#4db083:#278258>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#4DB083>◆</#4DB083> <white>ᴄʀᴇᴀᴛᴇ ᴀ ᴛɪᴍᴇ ꜰɪᴇʟᴅ ᴀʀᴏᴜɴᴅ ʏᴏᴜ ꜰᴏʀ ₁₁ ѕᴇᴄᴏɴᴅѕ"
+        - "<#4DB083>◆</#4DB083> <white>ᴄʀᴇᴀᴛᴇ ᴀ ᴛɪᴍᴇ ꜰɪᴇʟᴅ ᴀʀᴏᴜɴᴅ ʏᴏᴜ ꜰᴏʀ ᴀ sʜᴏʀᴛ ᴛɪᴍᴇ"
         - "<#4DB083>◆</#4DB083> <white>ᴀɴʏ ᴇɴᴇᴍʏ ɪɴѕɪᴅᴇ ᴛʜᴇ ꜰɪᴇʟᴅ ɪѕ ѕʟᴏᴡᴇᴅ ᴅᴏᴡɴ ɪɴ ᴛɪᴍᴇ"
         - "<#4DB083>◆</#4DB083> <white>ʏᴏᴜ ʀᴇᴍᴀɪɴ ᴜɴᴀꜰꜰᴇᴄᴛᴇᴅ"
         - ""
@@ -352,12 +352,12 @@ info_menu:
       lore:
         - ""
         - "<gradient:#ab6f26:#7d5525>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#AB6F26>◆</#AB6F26> <white>ʀᴇᴄᴇɪᴠᴇ ₂₀% ʟᴇѕѕ ᴅᴀᴍᴀɢᴇ ᴡʜɪʟᴇ ѕɴᴇᴀᴋɪɴɢ"
+        - "<#AB6F26>◆</#AB6F26> <white>ʀᴇᴄᴇɪᴠᴇ ʟᴇѕѕ ᴅᴀᴍᴀɢᴇ ᴡʜɪʟᴇ ѕɴᴇᴀᴋɪɴɢ"
         - "<#AB6F26>◆</#AB6F26> <white>ᴇᴀᴄʜ ʜɪᴛ ʏᴏᴜ ᴛᴀᴋᴇ ᴡʜɪʟᴇ ѕɴᴇᴀᴋɪɴɢ ѕʟᴏᴡѕ ʏᴏᴜ ᴅᴏᴡɴ, ᴍᴏʀᴇ ᴅᴀᴍᴀɢᴇ ᴍᴇᴀɴѕ ᴍᴏʀᴇ ѕʟᴏᴡɴᴇѕѕ"
         - ""
         - "<gradient:#ab6f26:#7d5525>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#AB6F26>◆</#AB6F26> <white>ѕʟᴀᴍ ᴅᴏᴡɴ ᴛᴏ ᴛʜᴇ ɢʀᴏᴜɴᴅ ᴀɴᴅ ɢᴀɪɴ ₁₀ ʙᴏɴᴜѕ ʜᴇᴀʀᴛѕ"
-        - "<#AB6F26>◆</#AB6F26> <white>ʏᴏᴜ ᴛᴀᴋᴇ ɴᴏ ᴋɴᴏᴄᴋʙᴀᴄᴋ ꜰᴏʀ ₁₅ ѕᴇᴄᴏɴᴅѕ"
+        - "<#AB6F26>◆</#AB6F26> <white>ѕʟᴀᴍ ᴅᴏᴡɴ ᴛᴏ ᴛʜᴇ ɢʀᴏᴜɴᴅ ᴀɴᴅ ɢᴀɪɴ ʙᴏɴᴜѕ ʜᴇᴀʀᴛѕ"
+        - "<#AB6F26>◆</#AB6F26> <white>ʏᴏᴜ ᴛᴀᴋᴇ ɴᴏ ᴋɴᴏᴄᴋʙᴀᴄᴋ ꜰᴏʀ ᴀ sʜᴏʀᴛ ᴛɪᴍᴇ"
         - ""
       custom-model-data: 8
       glowing: false
@@ -370,12 +370,12 @@ info_menu:
         - ""
         - "<gradient:#cc49cc:#8a2f8a>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
         - "<#CC49CC>◆</#CC49CC> <white>ʏᴏᴜʀ ᴀɪʀ ᴅʀᴀɢ ɪѕ ʀᴇᴅᴜᴄᴇᴅ, ʏᴏᴜ ᴍᴏᴠᴇ ꜰᴀѕᴛᴇʀ ɪɴ ᴛʜᴇ ᴀɪʀ"
-        - "<#CC49CC>◆</#CC49CC> <white>ʜɪᴛѕ ʏᴏᴜ ᴛᴀᴋᴇ ʟᴀᴜɴᴄʜ ʏᴏᴜ ₃₀% ʜɪɢʜᴇʀ"
+        - "<#CC49CC>◆</#CC49CC> <white>ʜɪᴛѕ ʏᴏᴜ ᴛᴀᴋᴇ ʟᴀᴜɴᴄʜ ʏᴏᴜ ʜɪɢʜᴇʀ"
         - ""
         - "<gradient:#cc49cc:#8a2f8a>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
         - "<#CC49CC>◆</#CC49CC> <white>ʜɪᴛᴛɪɴɢ ᴀ ᴘʟᴀʏᴇʀ ᴍᴀʀᴋѕ ᴛʜᴇᴍ"
         - "<#CC49CC>◆</#CC49CC> <white>ѕᴡᴀᴘ ᴘᴏѕɪᴛɪᴏɴѕ ᴡɪᴛʜ ʏᴏᴜʀ ᴍᴀʀᴋᴇᴅ ᴛᴀʀɢᴇᴛ"
-        - "<#CC49CC>◆</#CC49CC> <white>ᴛᴀʀɢᴇᴛ ᴍᴜѕᴛ ʙᴇ ᴡɪᴛʜɪɴ ₁₅ ʙʟᴏᴄᴋѕ ᴀɴᴅ ɪɴ ʏᴏᴜʀ ʟɪɴᴇ ᴏꜰ ѕɪɢʜᴛ"
+        - "<#CC49CC>◆</#CC49CC> <white>ᴛᴀʀɢᴇᴛ ᴍᴜѕᴛ ʙᴇ ᴡɪᴛʜɪɴ ʀᴀɴɢᴇ ᴀɴᴅ ɪɴ ʏᴏᴜʀ ʟɪɴᴇ ᴏꜰ ѕɪɢʜᴛ"
         - ""
       custom-model-data: 10
       glowing: false
@@ -388,11 +388,11 @@ info_menu:
         - ""
         - "<gradient:#b6f500:#3ddc84>ᴘᴀѕѕɪᴠᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
         - "<#B6F500>◆</#B6F500> <white>ʏᴏᴜ ᴀʀᴇ ʙɪɢɢᴇʀ, ʙᴏᴜɴᴄɪᴇʀ ᴀɴᴅ ʏᴏᴜ ѕɴᴇᴀᴋ ꜰᴀѕᴛᴇʀ"
-        - "<#B6F500>◆</#B6F500> <white>ᴄʀᴀꜰᴛ ᴅɪɢᴇѕᴛɪʙʟᴇ ѕʟɪᴍᴇѕ ᴡɪᴛʜ ₃ ѕʟɪᴍᴇʙᴀʟʟѕ ᴀɴᴅ ᴄᴏɴѕᴜᴍᴇ ᴛʜᴇᴍ"
-        - "<#B6F500>◆</#B6F500> <white>ᴇᴀᴄʜ ᴅɪɢᴇѕᴛɪʙʟᴇ ѕʟɪᴍᴇ ɢɪᴠᴇѕ ʏᴏᴜ ᴍᴏʀᴇ ʀᴇᴀᴄʜ, ѕɪᴢᴇ ᴀɴᴅ ₅% ᴅᴀᴍᴀɢᴇ ʀᴇѕɪѕᴛᴀɴᴄᴇ (ᴍᴀх ₄)"
+        - "<#B6F500>◆</#B6F500> <white>ᴄʀᴀꜰᴛ ᴅɪɢᴇѕᴛɪʙʟᴇ ѕʟɪᴍᴇѕ ᴡɪᴛʜ ѕʟɪᴍᴇʙᴀʟʟѕ ᴀɴᴅ ᴄᴏɴѕᴜᴍᴇ ᴛʜᴇᴍ"
+        - "<#B6F500>◆</#B6F500> <white>ᴇᴀᴄʜ ᴅɪɢᴇѕᴛɪʙʟᴇ ѕʟɪᴍᴇ ɢɪᴠᴇѕ ʏᴏᴜ ᴍᴏʀᴇ ʀᴇᴀᴄʜ, ѕɪᴢᴇ ᴀɴᴅ ᴅᴀᴍᴀɢᴇ ʀᴇѕɪѕᴛᴀɴᴄᴇ"
         - ""
         - "<gradient:#b6f500:#3ddc84>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
-        - "<#B6F500>◆</#B6F500> <white>ᴇхᴘʟᴏᴅᴇ ɪɴᴛᴏ ᴍɪɴɪ ᴄʟᴏɴᴇѕ ᴏꜰ ʏᴏᴜʀѕᴇʟꜰ ꜰᴏʀ ₂₀ ѕᴇᴄᴏɴᴅѕ"
+        - "<#B6F500>◆</#B6F500> <white>ᴇхᴘʟᴏᴅᴇ ɪɴᴛᴏ ᴍɪɴɪ ᴄʟᴏɴᴇѕ ᴏꜰ ʏᴏᴜʀѕᴇʟꜰ ꜰᴏʀ ᴀ sʜᴏʀᴛ ᴛɪᴍᴇ"
         - "<#B6F500>◆</#B6F500> <white>ᴄʟᴏɴᴇѕ ᴡᴇᴀʀ ʏᴏᴜʀ ɢᴇᴀʀ ᴀɴᴅ ᴀᴛᴛᴀᴄᴋ ʏᴏᴜʀ ʟᴀѕᴛ ᴛᴀʀɢᴇᴛ"
         - "<#B6F500>◆</#B6F500> <white>ᴇᴀᴄʜ ѕʟɪᴍᴇ ʏᴏᴜ ᴇᴀᴛ ᴀᴅᴅѕ ᴀɴᴏᴛʜᴇʀ ᴄʟᴏɴᴇ"
         - ""
@@ -411,7 +411,7 @@ info_menu:
         - ""
         - "<gradient:#7c3aed:#f472b6>ᴜʟᴛɪᴍᴀᴛᴇ ᴀʙɪʟɪᴛʏ:</gradient>"
         - "<#7C3AED>◆</#7C3AED> <white>ѕʜᴜꜰꜰʟᴇ ᴛʜᴇ ʜᴏᴛʙᴀʀ ᴏꜰ ᴛʜᴇ ᴘʟᴀʏᴇʀ ʏᴏᴜ ᴀʀᴇ ʟᴏᴏᴋɪɴɢ ᴀᴛ"
-        - "<#7C3AED>◆</#7C3AED> <white>ᴍᴜѕᴛ ʙᴇ ᴡɪᴛʜɪɴ ₁₅ ʙʟᴏᴄᴋѕ"
+        - "<#7C3AED>◆</#7C3AED> <white>ᴍᴜѕᴛ ʙᴇ ᴡɪᴛʜɪɴ ʀᴀɴɢᴇ"
         - ""
       custom-model-data: 13
       glowing: false
@@ -473,7 +473,7 @@ cards_menu:
   reveal-ticks: 60
   close-after-reveal: true
   fill-empty-slots: false
-  allow-duplicate-styles: true
+  allow-duplicate-styles: false
   chosen-lore: "<aqua>◆ Your new style"
   not-picked-lore: "<gray>◆ Not picked"
   chosen-glowing: true
@@ -520,3 +520,5 @@ cards_menu:
   #    custom-model-data: 0
   #    glowing: false
   #    amount: 1
+
+
