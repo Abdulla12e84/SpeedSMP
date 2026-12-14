@@ -148,7 +148,7 @@ public class ActionBarListener {
 
         String passiveNum= playerStyle.abilityHandler.getPassiveDisplay(playerAbilityState);
 
-        String passiveIcon = playerStyle == Style.TRICKSTER
+        String passiveIcon = (playerStyle == Style.TRICKSTER || playerStyle == Style.CONFUSER || playerStyle == Style.CHRONO)
                 ? (Boolean.parseBoolean(passiveNum) ? styleData.PASSIVE_ICON_TRUE : styleData.PASSIVE_ICON_FALSE)
                 : styleData.PASSIVE_ICON;
         String activeAbilityIcon = styleData.ACTIVE_ABILITY;
