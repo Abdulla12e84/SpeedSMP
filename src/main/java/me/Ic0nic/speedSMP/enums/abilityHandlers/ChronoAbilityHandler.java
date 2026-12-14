@@ -69,6 +69,7 @@ public class ChronoAbilityHandler extends AbstractAbilityHandler {
             duration[0] -= 5;
             if (duration[0] <= 0) {
                 task.cancel();
+                playerAbilityState.plugin.playSound(playerAbilityState.player, Sounds.CHRONO_SKILL_END);
                 Bukkit.getScheduler().runTask(playerAbilityState.plugin, () -> {
                     for (Player target : currentlySlowedPlayers) {
                         playerAbilityState.plugin.packetManager.updateTicks(target, Bukkit.getServerTickManager().getTickRate(),  Bukkit.getServerTickManager().isFrozen());

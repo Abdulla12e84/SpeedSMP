@@ -25,9 +25,14 @@ sounds:
     pitch: 1.0
     isPrivate: false
   CHRONO_ULTIMATE:
-    id: "ENTITY.PLAYER.LEVELUP"
-    volume: 1.0
-    pitch: 1.0
+    id: "block.bell.use"
+    volume: 1.5
+    pitch: 0.8
+    isPrivate: false
+  CHRONO_SKILL_END:
+    id: "BLOCK.RESPAWN_ANCHOR.DEPLETE"
+    volume: 1.5
+    pitch: 0.6
     isPrivate: false
   CHRONO_ULTIMATE_SUCCESS:
     id: "block.bell.use"
