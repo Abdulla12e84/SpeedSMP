@@ -106,7 +106,7 @@ styles:
     inactive-ability-format: "<gradient:#2f729e:#24465c><bold>%speed% 🏃   |   %passive_num% %passive_icon%</bold></gradient>"
   chrono:
     icons:
-      passive_icon: "✔"
+      passive_icon_true: "✔"
       passive_icon_false: "❌"
       active_ability: "\uee15"
       inactive_ability: "\uee18"
@@ -162,7 +162,7 @@ styles:
     inactive-ability-format: "<gradient:#AB6F26:#7D5525><bold>%speed% 🏃   |   %passive_num% %passive_icon%</bold></gradient>"
   confuser:
     icons:
-      passive_icon: "✔"
+      passive_icon_true: "✔"
       passive_icon_false: "❌"
       active_ability: "\ued15"
       inactive_ability: "\ued18"
