@@ -10,10 +10,9 @@ import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
 import me.Ic0nic.speedSMP.enums.Style;
 import me.Ic0nic.speedSMP.enums.abilityHandlers.SlimeAbilityHandler;
 import me.Ic0nic.speedSMP.enums.configData.SlimeConfigData;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -27,7 +26,6 @@ import org.bukkit.inventory.ShapelessRecipe;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
 
 public class DigestibleSlimeListener implements Listener {
     private final SpeedSMP plugin;
@@ -41,9 +39,19 @@ public class DigestibleSlimeListener implements Listener {
 
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
 
-        SlimeConfigData configData = (SlimeConfigData) Style.SLIME.configData;
+        registerRecipe();
+    }
 
-        ShapelessRecipe recipe = new ShapelessRecipe(((SlimeAbilityHandler)Style.SLIME.abilityHandler).key, getDigestableSlimeball());
+    /**
+     * (re)registers the digestible slime recipe from config, called on startup and on config reload
+     */
+    public void registerRecipe() {
+        SlimeConfigData configData = (SlimeConfigData) Style.SLIME.configData;
+        NamespacedKey key = ((SlimeAbilityHandler)Style.SLIME.abilityHandler).key;
+
+        Bukkit.removeRecipe(key);
+
+        ShapelessRecipe recipe = new ShapelessRecipe(key, getDigestableSlimeball());
         RecipeChoice choice;
         if (plugin.versionManager.is26_2()) {
             choice = RecipeChoice.exactChoice(new ItemStack(Material.SLIME_BALL));
@@ -54,10 +62,7 @@ public class DigestibleSlimeListener implements Listener {
             recipe.addIngredient(choice);
         }
 
-
         Bukkit.addRecipe(recipe);
-
-
     }
 
     /**
@@ -67,17 +72,27 @@ public class DigestibleSlimeListener implements Listener {
     public ItemStack getDigestableSlimeball() {
         SlimeConfigData configData = (SlimeConfigData) Style.SLIME.configData;
 
-        ItemStack itemStack = new ItemStack(Material.SLIME_BALL);
+        ItemStack itemStack = new ItemStack(configData.getMaterial(), configData.getResultAmount());
         ItemMeta itemMeta = itemStack.getItemMeta();
 
-        itemMeta.displayName(Component.text("Digestible Slimeball").decoration(TextDecoration.ITALIC, false));
-        itemMeta.setCustomModelData(1);
+        itemMeta.displayName(configData.getDisplayName());
+        if (!configData.getLore().isEmpty()) itemMeta.lore(configData.getLore());
+        if (configData.getCustomModelData() >= 0) itemMeta.setCustomModelData(configData.getCustomModelData());
+        if (configData.hasGlint()) itemMeta.setEnchantmentGlintOverride(true);
         itemMeta.getPersistentDataContainer().set(((SlimeAbilityHandler)Style.SLIME.abilityHandler).key, PersistentDataType.BOOLEAN, true);
         itemStack.setItemMeta(itemMeta);
 
-        itemStack.setData(DataComponentTypes.FOOD, FoodProperties.food().nutrition(3).saturation(5).canAlwaysEat(true).build());
+        itemStack.setData(DataComponentTypes.FOOD, FoodProperties.food()
+                .nutrition(configData.getNutrition())
+                .saturation((float) configData.getSaturation())
+                .canAlwaysEat(configData.canAlwaysEat())
+                .build());
 
-        itemStack.setData(DataComponentTypes.CONSUMABLE, Consumable.consumable().consumeSeconds((float)configData.getConsumeSeconds()).animation(ItemUseAnimation.EAT).hasConsumeParticles(true).build());
+        itemStack.setData(DataComponentTypes.CONSUMABLE, Consumable.consumable()
+                .consumeSeconds((float) configData.getConsumeSeconds())
+                .animation(configData.getAnimation())
+                .hasConsumeParticles(configData.hasConsumeParticles())
+                .build());
 
         return itemStack;
     }
@@ -91,6 +106,7 @@ public class DigestibleSlimeListener implements Listener {
     public void onCraftCustomSlimeball(CraftItemEvent event) {
         if (!event.getRecipe().getResult().getItemMeta().getPersistentDataContainer().has(((SlimeAbilityHandler)Style.SLIME.abilityHandler).key)) return;
         PlayerAbilityState playerAbilityState = plugin.abilityManager.getPlayerAbilityState((Player) event.getWhoClicked());
+        if (!((SlimeConfigData) Style.SLIME.configData).isOnlySlimeCanCraft()) return;
         if (playerAbilityState.getStyle() == Style.SLIME && playerAbilityState.isPassiveUnlocked()) return;
 
         event.setCancelled(true);
@@ -118,9 +134,9 @@ public class DigestibleSlimeListener implements Listener {
         PlayerAbilityState playerAbilityState = plugin.abilityManager.getPlayerAbilityState(event.getPlayer());
 
         if (playerAbilityState.getStyle() != Style.SLIME) {
-            playerAbilityState.player.addPotionEffect(new PotionEffect(PotionEffectType.POISON, 1200, 1,false));
-            playerAbilityState.player.addPotionEffect(new PotionEffect(PotionEffectType.HUNGER, 300, 2,false));
-            playerAbilityState.player.addPotionEffect(new PotionEffect(PotionEffectType.NAUSEA, 300, 1,false));
+            for (PotionEffect effect : ((SlimeConfigData) Style.SLIME.configData).getNonSlimeEffects()) {
+                playerAbilityState.player.addPotionEffect(effect);
+            }
 
             return;
         }
@@ -128,7 +144,9 @@ public class DigestibleSlimeListener implements Listener {
         if (!playerAbilityState.isPassiveUnlocked()) return;
 
         playerAbilityState.slimeSizeHandler.feed();
-        playerAbilityState.player.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 40, 0, false));
+        for (PotionEffect effect : ((SlimeConfigData) Style.SLIME.configData).getEatEffects()) {
+            playerAbilityState.player.addPotionEffect(effect);
+        }
     }
 
 

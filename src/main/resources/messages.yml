@@ -33,7 +33,7 @@ messages:
   # Triggered when a player consumes a Speed Jar.
   # {level}: The player's new total speed level.
   USE_SPEED_JAR: "<#555555>◆ <white>Speed Jar consumed.</white> <white>Current Level:</white> <gradient:#12D1E2:#AEC4CA>{level}</gradient>"
-  STORM_PASSIVE_UNLOCKED: "<#555555>◆ <gradient:#1065C4:#25A0B1>Storm Passive unlocked!</gradient> <gray>Every hit appl ies and stacks Slowness on the enemy.</gray>"
+  STORM_PASSIVE_UNLOCKED: "<#555555>◆ <gradient:#1065C4:#25A0B1>Storm Passive unlocked!</gradient> <gray>Every hit applies and stacks Slowness on the enemy.</gray>"
   STORM_ULTIMATE_UNLOCKED: "<#555555>◆ <gradient:#1065C4:#25A0B1>Storm Ultimate unlocked!</gradient> <gray>Press <white>{ultimate_shourtcut}</white> to use it.</gray>"
   PHANTOM_PASSIVE_UNLOCKED: "<#555555>◆ <gradient:#616e90:#3c455c>Phantom Passive unlocked!</gradient> <gray>Landing hits charges up an auto-dodge that blocks the next incoming hit.</gray>"
   PHANTOM_ULTIMATE_UNLOCKED: "<#555555>◆ <gradient:#616e90:#3c455c>Phantom Ultimate unlocked!</gradient> <gray>Press <white>{ultimate_shourtcut}</white> to use it.</gray>"
@@ -60,9 +60,6 @@ messages:
   # {style}: The player's style.
   STARTER_STYLE: "<#555555>◆ <white>Your starter style is</white> <gradient:#12D1E2:#AEC4CA>{style}</gradient><white>.</white>"
 
-  # Triggered when a player tries to exceed the maximum speed level.
-  MAX_SPEED_REACHED: "<#555555>◆ <red>You have reached the maximum speed level.</red>"
-
   # for the ultimate abilitys
   ERROR_MESSAGE: "&c◆ Error &8» &f%message%"
   SUCCESS_MESSAGE: "&a◆ Success &8» &f%message%"
@@ -72,12 +69,9 @@ messages:
   PHANTOM_ULTIMATE: "<#555555>◆ <gradient:#616e90:#3c455c><bold>You step into the shadows.</bold></gradient>"
   EMBER_ULTIMATE: "<#555555>◆ <gradient:#d7af36:#93751d><bold>The flames awaken within you.</bold></gradient>"
   PHANTOM_ULTIMATE_END: "<#555555>◆ <gradient:#616e90:#3c455c><bold>Your location has been revealed.</bold></gradient>"
-  EMBER_ULTIMATE_END: "<#555555>◆ <gradient:#d7af36:#93751d><bold>The flames have died out.</bold></gradient>"
   ULTIMATE_COOLDOWN_ENDED: "<#555555>◆ <white>Your ultimate is </white><gradient:#28A061:#84EC87>ready</gradient>"
 
   CHRONO_ULTIMATE: "<#555555>◆ <gradient:#4DB083:#278258><bold>Spacetime fractures around you.</bold></gradient>"
-  CHRONO_ULTIMATE_SUCCESS: "<#555555>◆ <gradient:#4DB083:#278258><bold>You have been teleported back.</bold></gradient>"
-  CHRONO_ULTIMATE_FAIL: "<#555555>◆ <gradient:#4DB083:#278258><bold>You can't teleport between your dimensions.</bold></gradient>"
 
   BULWARK_ULTIMATE: "<#555555>◆ <gradient:#AB6F26:#7D5525><bold>You plant your feet into the ground.</bold></gradient>"
 

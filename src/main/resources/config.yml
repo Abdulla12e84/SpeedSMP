@@ -44,7 +44,7 @@ abilities:
     # ability damage (in percentage of max health) (Cap : 0.05-0.5)
     damage: 0.25
     # chained ability damage (in percentage of max health) (Cap : 0.05-0.5)
-    chain-damage: 0.15
+    chained-damage: 0.15
 
 
     # slow duration (in ticks) ( 20 ticks = 1 second ) (Cap : 20-200)
@@ -153,7 +153,7 @@ abilities:
     vertical-knockback-boost: 0.3
 
   slime:
-    enable: true
+    enabled: true
     cooldown: 1200
 
     # how much the player scale player is increased when they get the passive (in percentage) (Cap : 0.001-1)
@@ -163,29 +163,77 @@ abilities:
     # how much the bounciness player is increased when they get the passive in percentage (Cap : 0-1)
     bounciness-base: 0.5
 
-    # how much it takes to eat digestible slime (in seconds) (Cap: 0.1-3f)
-    consume-seconds: 1
-    # how many slimeballs does it take to craft a digestible slime (Cap : 1-8)
-    slimeball-count: 3
-    # duration of the slimeball effect when eaten (in ticks) (Cap : 200-1200)
-    slimeball-duration: 900
+    digestible_slime:
+      # item material (any valid item, default SLIME_BALL)
+      material: SLIME_BALL
+      # supports MiniMessage (<gradient:#B6F500:#3DDC84>Digestible Slimeball</gradient>) and is non-italic by default
+      display-name: "Digestible Slimeball"
+      # lore lines (MiniMessage), leave as [] for no lore
+      lore: []
+      # custom model data for resource packs (-1 = don't set)
+      custom-model-data: 1
+      # makes the item shine like an enchanted item
+      glint: false
 
-    # scale increase per slimeball eaten (flat amount) (Cap : 0.1-1)
-    scale-increase: 0.15
-    # resistance per slimeball eaten (percentage) (Cap : 0.01-0.1)
-    resistance-per-slimeball: 0.05
-    # reach per slimeball eaten (flat amount) (Cap:0.05-0.5)
-    reach-per-slimeball : 0.1
-    # limit for slimeballs eaten (Cap : 1-10)
-    slimeball-limit: 4
+      # how much it takes to eat (in seconds) (Cap: 0.1-5)
+      consume-seconds: 1
+      # eating animation: EAT, DRINK, BLOCK, BOW, SPEAR, CROSSBOW, SPYGLASS, TOOT_HORN, BRUSH
+      animation: EAT
+      # show particles while eating
+      consume-particles: true
+      # hunger points restored (Cap: 0-20)
+      nutrition: 4
+      # saturation restored (Cap: 0-20)
+      saturation: 4
+      # can be eaten while the hunger bar is full
+      can-always-eat: true
 
+      # Crafting
+      # how many slimeballs does it take to craft (Cap : 1-8)
+      slimeball-count: 3
+      # how many digestible slimeballs one craft gives (Cap: 1-64)
+      result-amount: 1
+      # if true only slime users with the passive unlocked can craft it
+      only-slime-can-craft: true
+
+      # Effects on slime users ──
+      # duration of each slimeball's bonus (in ticks) (Cap : 20-72000)
+      slimeball-duration: 900
+      # limit for slimeballs eaten at once (Cap : 1-20)
+      slimeball-limit: 4
+      # scale increase per slimeball eaten (flat amount) (Cap : 0.01-1)
+      scale-increase: 0.15
+      # damage resistance per slimeball eaten (percentage) (Cap : 0-0.1)
+      resistance-per-slimeball: 0.05
+      # interaction reach per slimeball eaten (flat amount) (Cap: 0-0.5)
+      reach-per-slimeball: 0.1
+      # potion effects given to a slime user every time they eat one (use [] for none)
+      # type = any potion effect name, duration in ticks, amplifier 0 = level I
+      eat-effects:
+        - type: regeneration
+          duration: 40
+          amplifier: 0
+          particles: true
+
+      # if false, non slime users eat it with no penalty
+      non-slime-penalty: true
+      non-slime-effects:
+        - type: poison
+          duration: 1200
+          amplifier: 1
+        - type: hunger
+          duration: 300
+          amplifier: 2
+        - type: nausea
+          duration: 300
+          amplifier: 1
 
     # clones duration (in ticks) (Cap: 100-1200)
     duration: 400
 
 
   trickster:
-    enable: true
+    enabled: true
     cooldown: 1200
 
 
@@ -200,7 +248,7 @@ abilities:
 
 
   leaper:
-    enable: true
+    enabled: true
     cooldown: 1200
 
     # how much to increase step height (in blocks) (Cap : 0.5-1.5)

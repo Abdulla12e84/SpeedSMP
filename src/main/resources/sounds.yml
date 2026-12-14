@@ -34,11 +34,6 @@ sounds:
     volume: 1.5
     pitch: 0.6
     isPrivate: false
-  CHRONO_ULTIMATE_SUCCESS:
-    id: "block.bell.use"
-    volume: 1.0
-    pitch: 1.0
-    isPrivate: false
   BULWARK_ULTIMATE:
     id: "block.anvil.place"
     volume: 1.0
@@ -93,11 +88,6 @@ sounds:
     id: "ENTITY.ALLAY.AMBIENT_WITHOUT_ITEM"
     volume: 2
     pitch: 0.6
-    isPrivate: false
-  EMBER_ULTIMATE_END:
-    id: "ENTITY.BLAZE.DEATH"
-    volume: 1.4
-    pitch: 1.2
     isPrivate: false
   HOTKEY_ENABLED:
     id: "BLOCK.LEVER.CLICK"

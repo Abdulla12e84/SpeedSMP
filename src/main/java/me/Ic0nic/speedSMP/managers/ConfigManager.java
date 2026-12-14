@@ -262,6 +262,7 @@ public class ConfigManager {
         loadConfig();
         loadInfoMenu();
         loadCardsMenu();
+        if (plugin.digestibleSlimeListener != null) plugin.digestibleSlimeListener.registerRecipe();
     }
 
     private Component parseColoredText(String text) {
