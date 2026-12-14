@@ -146,19 +146,28 @@ public class ActionBarListener {
             selectedFormat = "%speed% | %passive_num% %passive_icon% | %cooldown_icons% %ability_icon%";
         }
 
+        boolean isPassiveAllowed = playerAbilityState.flags.getOrDefault(WorldGuardManager.Flag.PASSIVE, true);
+        boolean isUltimateAllowed = playerAbilityState.flags.getOrDefault(WorldGuardManager.Flag.ULTIMATE, true);
+
         String passiveNum= playerStyle.abilityHandler.getPassiveDisplay(playerAbilityState);
 
-        String passiveIcon = (playerStyle == Style.TRICKSTER || playerStyle == Style.CONFUSER || playerStyle == Style.CHRONO)
-                ? (Boolean.parseBoolean(passiveNum) ? styleData.PASSIVE_ICON_TRUE : styleData.PASSIVE_ICON_FALSE)
-                : styleData.PASSIVE_ICON;
+        String passiveIcon;
+        if (!isPassiveAllowed) {
+            passiveIcon = styleData.PASSIVE_ICON_FALSE;
+        } else {
+            passiveIcon = (playerStyle == Style.TRICKSTER || playerStyle == Style.CONFUSER || playerStyle == Style.CHRONO)
+                    ? (Boolean.parseBoolean(passiveNum) ? styleData.PASSIVE_ICON_TRUE : styleData.PASSIVE_ICON_FALSE)
+                    : styleData.PASSIVE_ICON;
+        }
         String activeAbilityIcon = styleData.ACTIVE_ABILITY;
         String inactiveAbilityIcon = styleData.INACTIVE_ABILITY;
         String inactiveCooldownIcon = styleData.INACTIVE_COOLDOWN;
         String chargedCooldownIcon = styleData.CHARGED_COOLDOWN;
 
-        String cooldownIcon = hasCooldown ? getStyleCooldownSymbol(playerStyle,playerAbilityState, styleData.COOLDOWN_ANIMATIONS)
-                : (hasRequiredLevelForAbility ? chargedCooldownIcon : inactiveCooldownIcon);
-        String abilityIcon = isAbilityReady ? activeAbilityIcon : inactiveAbilityIcon;
+        String cooldownIcon = !isUltimateAllowed ? inactiveCooldownIcon
+                : (hasCooldown ? getStyleCooldownSymbol(playerStyle,playerAbilityState, styleData.COOLDOWN_ANIMATIONS)
+                : (hasRequiredLevelForAbility ? chargedCooldownIcon : inactiveCooldownIcon));
+        String abilityIcon = (!isUltimateAllowed || !isAbilityReady) ? inactiveAbilityIcon : activeAbilityIcon;
 
         String finalBarText = selectedFormat
                 .replace("%speed%", romanSpeed)
