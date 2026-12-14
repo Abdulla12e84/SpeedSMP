@@ -26,7 +26,7 @@ sounds:
     isPrivate: false
   CHRONO_ULTIMATE:
     id: "ENTITY.PLAYER.LEVELUP"
-    volume: 0
+    volume: 1.0
     pitch: 1.0
     isPrivate: false
   CHRONO_ULTIMATE_SUCCESS:

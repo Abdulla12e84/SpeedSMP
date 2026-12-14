@@ -2,6 +2,7 @@ package me.Ic0nic.speedSMP.enums.abilityHandlers;
 
 
 import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
+import me.Ic0nic.speedSMP.enums.Sounds;
 import me.Ic0nic.speedSMP.enums.Style;
 import me.Ic0nic.speedSMP.enums.configData.ChronoConfigData;
 import org.bukkit.*;
@@ -40,6 +41,7 @@ public class ChronoAbilityHandler extends AbstractAbilityHandler {
         double range = configData.getRange(), squaredRange = range*range;
         double slowedTicks = configData.getSlowedTicks();
         Location abilityLoc = playerAbilityState.player.getLocation();
+        playerAbilityState.plugin.playSound(playerAbilityState.player, Sounds.CHRONO_ULTIMATE);
         Bukkit.getScheduler().runTaskTimer(playerAbilityState.plugin,task -> {
             previousSlowedPlayers.clear();
             previousSlowedPlayers.addAll(slowedPlayers);
