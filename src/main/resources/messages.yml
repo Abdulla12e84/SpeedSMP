@@ -33,7 +33,7 @@ messages:
   # Triggered when a player consumes a Speed Jar.
   # {level}: The player's new total speed level.
   USE_SPEED_JAR: "<#555555>◆ <white>Speed Jar consumed.</white> <white>Current Level:</white> <gradient:#12D1E2:#AEC4CA>{level}</gradient>"
-  STORM_PASSIVE_UNLOCKED: "<#555555>◆ <gradient:#1065C4:#25A0B1>Storm Passive unlocked!</gradient> <gray>Every hit applies and stacks Slowness on the enemy.</gray>"
+  STORM_PASSIVE_UNLOCKED: "<#555555>◆ <gradient:#1065C4:#25A0B1>Storm Passive unlocked!</gradient> <gray>Every hit appl ies and stacks Slowness on the enemy.</gray>"
   STORM_ULTIMATE_UNLOCKED: "<#555555>◆ <gradient:#1065C4:#25A0B1>Storm Ultimate unlocked!</gradient> <gray>Press <white>{ultimate_shourtcut}</white> to use it.</gray>"
   PHANTOM_PASSIVE_UNLOCKED: "<#555555>◆ <gradient:#616e90:#3c455c>Phantom Passive unlocked!</gradient> <gray>Landing hits charges up an auto-dodge that blocks the next incoming hit.</gray>"
   PHANTOM_ULTIMATE_UNLOCKED: "<#555555>◆ <gradient:#616e90:#3c455c>Phantom Ultimate unlocked!</gradient> <gray>Press <white>{ultimate_shourtcut}</white> to use it.</gray>"
@@ -45,7 +45,7 @@ messages:
   BULWARK_ULTIMATE_UNLOCKED: "<#555555>◆ <gradient:#AB6F26:#7D5525>Bulwark Ultimate unlocked!</gradient> <gray>Press <white>{ultimate_shourtcut}</white> to use it.</gray>"
   CONFUSER_PASSIVE_UNLOCKED: "<#555555>◆ <gradient:#CC49CC:#E35DE3>Confuser Passive unlocked!</gradient> <gray>Reduces air drag and increases the vertical knockback you take from hits.</gray>"
   CONFUSER_ULTIMATE_UNLOCKED: "<#555555>◆ <gradient:#CC49CC:#E35DE3>Confuser Ultimate unlocked!</gradient> <gray>Press <white>{ultimate_shourtcut}</white> to use it.</gray>"
-  SLIME_PASSIVE_UNLOCKED: "<#555555>◆ <gradient:#B6F500:#3DDC84>Slime Passive unlocked!</gradient> <gray>Makes you smaller, faster while sneaking, and bouncy when landing.</gray>"
+  SLIME_PASSIVE_UNLOCKED: "<#555555>◆ <gradient:#B6F500:#3DDC84>Slime Passive unlocked!</gradient> <gray>Makes you a bit bigger, faster while sneaking, and bouncy when landing.</gray>"
   SLIME_ULTIMATE_UNLOCKED: "<#555555>◆ <gradient:#B6F500:#3DDC84>Slime Ultimate unlocked!</gradient> <gray>Press <white>{ultimate_shourtcut}</white> to use it.</gray>"
   TRICKSTER_PASSIVE_UNLOCKED: "<#555555>◆ <gradient:#7C3AED:#F472B6>Trickster Passive unlocked!</gradient> <gray>Hides your worn armor from other players (unless you have Invisibility).</gray>"
   TRICKSTER_ULTIMATE_UNLOCKED: "<#555555>◆ <gradient:#7C3AED:#F472B6>Trickster Ultimate unlocked!</gradient> <gray>Press <white>{ultimate_shourtcut}</white> to use it.</gray>"
