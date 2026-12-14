@@ -92,10 +92,7 @@ public class DataManager {
         }
 
         if (!data.contains(player.getUniqueId() + ".style")) {
-            Style style = Style.values()[(new Random()).nextInt(Style.values().length)];
-
-            playerAbilityState.setStyle(style);
-
+            playerAbilityState.rerollStyle();
             plugin.sendMessage(player, Messages.STARTER_STYLE,null);
         } else {
             playerAbilityState.setStyle(Style.valueOf(data.getString(player.getUniqueId()+".style")));
