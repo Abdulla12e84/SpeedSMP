@@ -149,7 +149,7 @@ public class ActionBarListener {
         boolean isPassiveAllowed = playerAbilityState.flags.getOrDefault(WorldGuardManager.Flag.PASSIVE, true);
         boolean isUltimateAllowed = playerAbilityState.flags.getOrDefault(WorldGuardManager.Flag.ULTIMATE, true);
 
-        String passiveNum= playerStyle.abilityHandler.getPassiveDisplay(playerAbilityState);
+        String passiveNum = isPassiveAllowed ? playerStyle.abilityHandler.getPassiveDisplay(playerAbilityState) : "";
 
         String passiveIcon;
         if (!isPassiveAllowed) {
