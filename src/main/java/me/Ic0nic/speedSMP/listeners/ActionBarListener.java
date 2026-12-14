@@ -148,7 +148,9 @@ public class ActionBarListener {
 
         String passiveNum= playerStyle.abilityHandler.getPassiveDisplay(playerAbilityState);
 
-        String passiveIcon = styleData.PASSIVE_ICON;
+        String passiveIcon = playerStyle == Style.TRICKSTER
+                ? (Boolean.parseBoolean(passiveNum) ? styleData.PASSIVE_ICON_TRUE : styleData.PASSIVE_ICON_FALSE)
+                : styleData.PASSIVE_ICON;
         String activeAbilityIcon = styleData.ACTIVE_ABILITY;
         String inactiveAbilityIcon = styleData.INACTIVE_ABILITY;
         String inactiveCooldownIcon = styleData.INACTIVE_COOLDOWN;
@@ -222,7 +224,7 @@ public class ActionBarListener {
 
 class StyleData {
 
-    public String PASSIVE_ICON,ACTIVE_ABILITY,INACTIVE_ABILITY,INACTIVE_COOLDOWN,CHARGED_COOLDOWN, FORMAT, INACTIVE_PASSIVE_FORMAT,INACTIVE_ABILITY_FORMAT;
+    public String PASSIVE_ICON,PASSIVE_ICON_TRUE,PASSIVE_ICON_FALSE,ACTIVE_ABILITY,INACTIVE_ABILITY,INACTIVE_COOLDOWN,CHARGED_COOLDOWN, FORMAT, INACTIVE_PASSIVE_FORMAT,INACTIVE_ABILITY_FORMAT;
     public List<String> COOLDOWN_ANIMATIONS;
     private final Style style;
     private final ActionBarListener actionBarListener;
@@ -235,6 +237,12 @@ class StyleData {
         String prefix = "styles."+style.toString().toLowerCase();
         PASSIVE_ICON = actionBarListener.actionBarConfig.getString(prefix + ".icons.passive_icon", actionBarListener.defaultActionBarConfig.getString(prefix + ".icons.passive_icon", ""));
         if (PASSIVE_ICON == null) PASSIVE_ICON = "";
+
+        PASSIVE_ICON_TRUE = actionBarListener.actionBarConfig.getString(prefix + ".icons.passive_icon_true", actionBarListener.defaultActionBarConfig.getString(prefix + ".icons.passive_icon_true", ""));
+        if (PASSIVE_ICON_TRUE == null) PASSIVE_ICON_TRUE = "";
+
+        PASSIVE_ICON_FALSE = actionBarListener.actionBarConfig.getString(prefix + ".icons.passive_icon_false", actionBarListener.defaultActionBarConfig.getString(prefix + ".icons.passive_icon_false", ""));
+        if (PASSIVE_ICON_FALSE == null) PASSIVE_ICON_FALSE = "";
 
         ACTIVE_ABILITY = actionBarListener.actionBarConfig.getString(prefix + ".icons.active_ability", actionBarListener.defaultActionBarConfig.getString(prefix + ".icons.active_ability", ""));
         if (ACTIVE_ABILITY == null) ACTIVE_ABILITY = "";

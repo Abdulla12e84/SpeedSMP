@@ -218,7 +218,7 @@ styles:
     inactive-ability-format: "<gradient:#B6F500:#3DDC84><bold>%speed% 🏃   |   %passive_num% %passive_icon%</bold></gradient>"
   trickster:
     icons:
-      passive_icon: "✔"
+      passive_icon_true: "✔"
       passive_icon_false: "❌"
       active_ability: "\uec15"
       inactive_ability: "\uec18"
@@ -241,9 +241,9 @@ styles:
       - "\uec11"
       - "\uec12"
       - "\uec13"
-    format: "<gradient:#7C3AED:#F472B6><bold>%speed% 🏃   |   %passive_num% %passive_icon%   |</bold></gradient> <white>%cooldown_icons% %ability_icon%</white>"
+    format: "<gradient:#7C3AED:#F472B6><bold>%speed% 🏃   |   %passive_icon%   |</bold></gradient> <white>%cooldown_icons% %ability_icon%</white>"
     inactive-passive-format: "<gradient:#7C3AED:#F472B6><bold>%speed% 🏃</bold></gradient>"
-    inactive-ability-format: "<gradient:#7C3AED:#F472B6><bold>%speed% 🏃   |   %passive_num% %passive_icon%</bold></gradient>"
+    inactive-ability-format: "<gradient:#7C3AED:#F472B6><bold>%speed% 🏃   |   %passive_icon%</bold></gradient>"
   leaper:
     icons:
       passive_icon: "✔"
