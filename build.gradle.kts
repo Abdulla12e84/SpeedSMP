@@ -1,6 +1,7 @@
 plugins {
     id("java-library")
     id("xyz.jpenilla.run-paper") version "3.0.2"
+    id("com.gradleup.shadow") version "9.2.2" // ADDED
 }
 
 repositories {
@@ -25,6 +26,8 @@ dependencies {
     compileOnly("com.sk89q.worldedit:worldedit-bukkit:7.3.0") {
         isTransitive = false
     }
+
+    implementation("org.bstats:bstats-bukkit:3.1.0")
 }
 
 java {
@@ -33,9 +36,6 @@ java {
 
 tasks {
     runServer {
-        // Configure the Minecraft version for our task.
-        // This is the only required configuration besides applying the plugin.
-        // Your plugin's jar (or shadowJar if present) will be used automatically.
         minecraftVersion("26.1")
         jvmArgs("-Xms2G", "-Xmx2G")
     }
@@ -45,5 +45,18 @@ tasks {
         filesMatching("plugin.yml") {
             expand(props)
         }
+    }
+
+    jar {
+        enabled = false 
+    }
+
+    shadowJar {
+        archiveClassifier.set("") 
+        relocate("org.bstats", "me.Ic0nic.speedSMP.libs.bstats")
+    }
+
+    build {
+        dependsOn(shadowJar)
     }
 }

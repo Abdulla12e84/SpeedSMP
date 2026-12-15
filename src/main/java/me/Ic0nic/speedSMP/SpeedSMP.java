@@ -16,6 +16,7 @@ import me.Ic0nic.speedSMP.listeners.StyleCardListener;
 import me.Ic0nic.speedSMP.managers.*;
 import me.Ic0nic.speedSMP.managers.packet.PacketManager;
 import me.Ic0nic.speedSMP.managers.worldGuard.WorldGuardManager;
+import org.bstats.bukkit.Metrics;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -68,6 +69,8 @@ public final class SpeedSMP extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        int pluginId = 36074;
+        Metrics metrics = new Metrics(this, pluginId);
         instance = this;
 
         worldGuardManager.onEnable();
