@@ -13,9 +13,13 @@
   <img src="https://img.shields.io/badge/Minecraft-26.1+-blue?style=for-the-badge&logo=minecraft&logoColor=white" alt="Version 26.1">
 </p>
 
-# SpeedSMP Project
+<div align="center">
 
-The official modrinth page for SpeedSMP plugin, featuring our custom plugin and required resource pack.
+
+**This plugin gives your players skills and passives based on their granted Style, making them faster with each level up.**
+
+</div>
+
 
 ## Requirements
 
@@ -28,12 +32,18 @@ The official modrinth page for SpeedSMP plugin, featuring our custom plugin and 
   <a href="https://modrinth.com/plugin/packetevents">
     <img src="https://img.shields.io/badge/PacketEvents-Required-orange?style=for-the-badge&logo=minecraft&logoColor=white&logo=modrinth" alt="PacketEvents Required">
   </a>
+    <!-- Version -->
+  <a href="https://modrinth.com/plugin/packetevents">
+    <img src="https://img.shields.io/badge/Version-26.2+-orange?style=for-the-badge&logo=minecraft&logoColor=white&logo=modrinth" alt="Version 26.2+">
+  </a>
 </p>
 
 To experience the server as intended, you must have the **[SpeedSMP Resource Pack](https://modrinth.com/resourcepack/speedsmp-pack)** installed. 
 *Note: This pack is required to view custom item textures and server-specific UI elements.*
 
-Also **[Packet Events Plugin](https://modrinth.com/plugin/packetevents)** is required to make some abilitys run in this plugin
+Also **[Packet Events Plugin](https://modrinth.com/plugin/packetevents)** is required to make some abilities run in this plugin
+
+While this plugin can run on 26.1, it is recommened to run it on 26.2+ for some styles to function properly (as well as users clients)
 
 ## Where i can use it?
 
@@ -56,7 +66,7 @@ Also **[Packet Events Plugin](https://modrinth.com/plugin/packetevents)** is req
 ## How to use the Ultimate Ability
 
 You can activate your ultimate ability by using this command:
-`/speedsmp activateultimate` or by `shift + f`
+`/speedsmp activateultimate` or by `sneak + offhand`
 
 ---
 
@@ -73,6 +83,9 @@ To trigger this ability quickly during combat, you can bind the command to a key
 2. Go to the mod's configuration menu.
 3. Create a new keybind.
 4. Set the command to: `/speedsmp activateultimate`
+
+**Notice:**
+if you are the server owner and you have combatlogger plugins for example CombatManager please add the command `/speedsmp activateultimate` to the allowed-in-combat-commands
 
 
 ## Styles
