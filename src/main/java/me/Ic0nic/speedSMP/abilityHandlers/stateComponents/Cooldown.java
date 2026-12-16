@@ -58,7 +58,7 @@ public class Cooldown {
      */
     public double getUltimateCooldownRemaining() {
         if (ultimateCooldown == null) return 0;
-        return Math.floor((playerAbilityState.getStyle().configData.getCooldown()-(Bukkit.getCurrentTick()-ultimateCooldown.get()))/2.)/10;
+        return Math.max(((playerAbilityState.getStyle().configData.getCooldown()-(Bukkit.getCurrentTick()-ultimateCooldown.get()))/2.)/10, 0);
     }
 
     /**
