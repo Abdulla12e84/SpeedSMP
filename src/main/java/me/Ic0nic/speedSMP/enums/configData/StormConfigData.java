@@ -1,6 +1,5 @@
 package me.Ic0nic.speedSMP.enums.configData;
 
-import me.Ic0nic.speedSMP.SpeedSMP;
 import org.bukkit.configuration.ConfigurationSection;
 
 import me.Ic0nic.speedSMP.enums.Messages;

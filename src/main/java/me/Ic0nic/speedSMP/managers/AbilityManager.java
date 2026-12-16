@@ -4,7 +4,6 @@ import com.destroystokyo.paper.event.entity.EntityKnockbackByEntityEvent;
 import me.Ic0nic.speedSMP.SpeedSMP;
 import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
 import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.BulwarkTankSlownessHandler;
-import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.EmberDataHandler;
 import me.Ic0nic.speedSMP.abilityHandlers.stateComponents.SlownessStackCounter;
 import me.Ic0nic.speedSMP.enums.Style;
 import me.Ic0nic.speedSMP.enums.abilityHandlers.EmberAbilityHandler;

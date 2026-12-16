@@ -1,9 +1,6 @@
 package me.Ic0nic.speedSMP.managers.worldGuard;
 
 import me.Ic0nic.speedSMP.SpeedSMP;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
 public class WorldGuardManager {

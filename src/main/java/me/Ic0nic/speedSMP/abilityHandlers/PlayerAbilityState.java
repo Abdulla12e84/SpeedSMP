@@ -7,7 +7,6 @@ import me.Ic0nic.speedSMP.enums.Messages;
 import me.Ic0nic.speedSMP.enums.Sounds;
 import me.Ic0nic.speedSMP.enums.Style;
 import me.Ic0nic.speedSMP.managers.worldGuard.WorldGuardManager;
-import me.Ic0nic.speedSMP.enums.abilityHandlers.EmberAbilityHandler;
 import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
@@ -20,7 +19,6 @@ import org.bukkit.event.entity.ProjectileLaunchEvent;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Map;
 import java.util.Arrays;
 import java.util.Random;
 

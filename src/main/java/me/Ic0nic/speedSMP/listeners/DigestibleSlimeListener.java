@@ -1,10 +1,8 @@
 package me.Ic0nic.speedSMP.listeners;
 
-import com.github.retrooper.packetevents.protocol.packettype.PacketType;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.Consumable;
 import io.papermc.paper.datacomponent.item.FoodProperties;
-import io.papermc.paper.datacomponent.item.consumable.ItemUseAnimation;
 import me.Ic0nic.speedSMP.SpeedSMP;
 import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
 import me.Ic0nic.speedSMP.enums.Style;

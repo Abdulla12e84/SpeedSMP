@@ -1,6 +1,5 @@
 package me.Ic0nic.speedSMP.enums.configData;
 
-import me.Ic0nic.speedSMP.SpeedSMP;
 import me.Ic0nic.speedSMP.enums.Messages;
 import me.Ic0nic.speedSMP.enums.Sounds;
 import org.bukkit.configuration.ConfigurationSection;

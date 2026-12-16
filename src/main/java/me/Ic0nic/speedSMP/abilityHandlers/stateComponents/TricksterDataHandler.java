@@ -3,7 +3,6 @@ package me.Ic0nic.speedSMP.abilityHandlers.stateComponents;
 import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
 import me.Ic0nic.speedSMP.enums.Style;
 import me.Ic0nic.speedSMP.enums.abilityHandlers.TricksterAbilityHandler;
-import me.Ic0nic.speedSMP.enums.configData.TricksterConfigData;
 import net.kyori.adventure.bossbar.BossBar;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
