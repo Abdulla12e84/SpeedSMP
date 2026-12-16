@@ -49,6 +49,7 @@ public class PlayerAbilityState {
     public final Cooldown cooldown = new Cooldown(this);
     public boolean stormDamageBypass = false;
     public final ArrayList<Zombie> summonedZombies = new ArrayList<>();
+    public org.bukkit.entity.LivingEntity slimeTarget;
 
     private int lastChainedAttack = -1;
     public Player lastAttackedPlayer;
@@ -370,4 +371,3 @@ public class PlayerAbilityState {
     }
 
 }
-

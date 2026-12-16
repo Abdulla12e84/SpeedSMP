@@ -33,6 +33,8 @@ public class SlimeAbilityHandler extends AbstractAbilityHandler {
         }
         playerAbilityState.summonedZombies.clear();
 
+        playerAbilityState.slimeTarget = playerAbilityState.lastAttackedPlayer;
+
         Location loc = playerAbilityState.player.getLocation();
 
         int numberOfZombies = 1 + playerAbilityState.slimeSizeHandler.explode();
@@ -47,9 +49,9 @@ public class SlimeAbilityHandler extends AbstractAbilityHandler {
                 zombie.setShouldBurnInDay(false);
                 zombie.getPersistentDataContainer().set(key, PersistentDataType.STRING, playerAbilityState.player.getUniqueId().toString());
                 zombie.setRemoveWhenFarAway(false);
-                zombie.setPersistent(false);
+                zombie.setPersistent(false); // never saved to disk, so it can't survive a restart
                 zombie.stopDrowning();
-                zombie.setTarget(playerAbilityState.lastAttackedPlayer);
+                zombie.setTarget(playerAbilityState.slimeTarget);
 
                 EntityEquipment equipment = zombie.getEquipment();
                 equipment.setHelmet(playerInventory.getHelmet(), true);
@@ -70,7 +72,7 @@ public class SlimeAbilityHandler extends AbstractAbilityHandler {
 
         Bukkit.getScheduler().runTask(playerAbilityState.plugin, () -> {
             for (Zombie zombie : playerAbilityState.summonedZombies) {
-                zombie.setTarget(playerAbilityState.lastAttackedPlayer);
+                zombie.setTarget(playerAbilityState.slimeTarget);
                 zombie.setShouldBurnInDay(false);
             }
         });
@@ -146,26 +148,29 @@ public class SlimeAbilityHandler extends AbstractAbilityHandler {
 
 
     /**
-     * refocuses summoned zombies to last attacked player
+     * Makes the owner's summoned zombies focus a single entity.
+     * Zombies are only ever allowed to target this entity
      *
-     * @param playerAbilityState The attacker
-     * @param event The damage event
+     * @param playerAbilityState the owner's abilityState
+     * @param target the entity the owner attacked or got attacked by
      */
-    @Override
-    public void onAttack(PlayerAbilityState playerAbilityState, EntityDamageByEntityEvent event) {
-        if (playerAbilityState.summonedZombies.isEmpty()) return;
-        if (!(event.getEntity() instanceof LivingEntity)) return;
-
+    public void setTarget(PlayerAbilityState playerAbilityState, LivingEntity target) {
+        playerAbilityState.slimeTarget = target;
         for (Zombie zombie : playerAbilityState.summonedZombies) {
-            if (event.getEntity().getEntityId() == zombie.getEntityId())
-                return;
-        }
-
-        for (Zombie zombie : playerAbilityState.summonedZombies) {
-            zombie.setTarget((LivingEntity) event.getEntity());
+            zombie.setTarget(target);
             zombie.setShouldBurnInDay(false);
         }
+    }
 
+    /**
+     * @return true if the entity is one of the owner's own summoned zombies (or the owner)
+     */
+    public boolean isOwnZombieOrOwner(PlayerAbilityState playerAbilityState, LivingEntity entity) {
+        if (entity.getUniqueId().equals(playerAbilityState.player.getUniqueId())) return true;
+        for (Zombie zombie : playerAbilityState.summonedZombies) {
+            if (zombie.getUniqueId().equals(entity.getUniqueId())) return true;
+        }
+        return false;
     }
 
     /**

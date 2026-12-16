@@ -240,25 +240,55 @@ public class AbilityManager implements Listener {
      */
     @EventHandler
     public void onEntityTarget(EntityTargetLivingEntityEvent event) {
-        //plugin.getLogger().info("entity targeted entity ");
         if (!(event.getEntity() instanceof Zombie zombie)) return;
-        //plugin.getLogger().info("entity is zombie");
-        if (!(event.getTarget() instanceof Player player)) return;
-        //plugin.getLogger().info("targeted entity is player");
+
         String uuid = zombie.getPersistentDataContainer().get(((SlimeAbilityHandler) Style.SLIME.abilityHandler).key, PersistentDataType.STRING);
         if (uuid == null) return;
-        //plugin.getLogger().info("uuid exists");
-        if (!player.getUniqueId().toString().equals(uuid)) {
-            return;
+
+        org.bukkit.entity.LivingEntity target = event.getTarget();
+        if (target == null) return; // zombie is dropping its target
+
+        Player owner = Bukkit.getPlayer(java.util.UUID.fromString(uuid));
+        if (owner != null) {
+            org.bukkit.entity.LivingEntity allowed = getPlayerAbilityState(owner).slimeTarget;
+            if (allowed != null && allowed.isValid() && allowed.getUniqueId().equals(target.getUniqueId())) return;
         }
 
-        PlayerAbilityState playerAbilityState =  plugin.abilityManager.getPlayerAbilityState(player);
         event.setCancelled(true);
-        event.setTarget(playerAbilityState.lastAttackedPlayer);
-
     }
 
+    /**
+     * Tracks who the owner of slime zombies attacked or got attacked by, and sends the zombies after them
+     * @param event the damage event
+     */
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onSlimeCombat(EntityDamageByEntityEvent event) {
+        SlimeAbilityHandler slime = (SlimeAbilityHandler) Style.SLIME.abilityHandler;
 
+        org.bukkit.entity.LivingEntity attacker = null;
+        if (event.getDamager() instanceof org.bukkit.entity.LivingEntity living) {
+            attacker = living;
+        } else if (event.getDamager() instanceof org.bukkit.entity.Projectile projectile
+                && projectile.getShooter() instanceof org.bukkit.entity.LivingEntity shooter) {
+            attacker = shooter;
+        }
+
+        // the owner attacked something
+        if (attacker instanceof Player owner && event.getEntity() instanceof org.bukkit.entity.LivingEntity victim) {
+            PlayerAbilityState state = getPlayerAbilityState(owner);
+            if (!state.summonedZombies.isEmpty() && !slime.isOwnZombieOrOwner(state, victim)) {
+                slime.setTarget(state, victim);
+            }
+        }
+
+        // the owner got attacked by something
+        if (attacker != null && event.getEntity() instanceof Player owner) {
+            PlayerAbilityState state = getPlayerAbilityState(owner);
+            if (!state.summonedZombies.isEmpty() && !slime.isOwnZombieOrOwner(state, attacker)) {
+                slime.setTarget(state, attacker);
+            }
+        }
+    }
 
     /**
      * Removes leftover slime ultimate zombies when their chunk loads
