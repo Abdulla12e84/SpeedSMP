@@ -47,6 +47,7 @@ public class SlimeAbilityHandler extends AbstractAbilityHandler {
                 zombie.setShouldBurnInDay(false);
                 zombie.getPersistentDataContainer().set(key, PersistentDataType.STRING, playerAbilityState.player.getUniqueId().toString());
                 zombie.setRemoveWhenFarAway(false);
+                zombie.setPersistent(false);
                 zombie.stopDrowning();
                 zombie.setTarget(playerAbilityState.lastAttackedPlayer);
 

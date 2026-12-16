@@ -125,6 +125,12 @@ public final class SpeedSMP extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (abilityManager != null) {
+            for (var entry : abilityManager.getPlayerAbilityStates()) {
+                entry.getValue().summonedZombies.forEach(org.bukkit.entity.Zombie::remove);
+                entry.getValue().summonedZombies.clear();
+            }
+        }
         placeholderManager.end();
         if (packetManager != null) {
             packetManager.shutdown();

@@ -19,6 +19,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.*;
 import org.bukkit.event.player.PlayerSwapHandItemsEvent;
 import org.bukkit.event.player.PlayerToggleSprintEvent;
+import org.bukkit.NamespacedKey;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.potion.PotionEffectType;
 
@@ -258,4 +259,18 @@ public class AbilityManager implements Listener {
     }
 
 
+
+    /**
+     * Removes leftover slime ultimate zombies when their chunk loads
+     */
+    @org.bukkit.event.EventHandler
+    public void onEntitiesLoad(org.bukkit.event.world.EntitiesLoadEvent event) {
+        NamespacedKey slimeKey = ((SlimeAbilityHandler) Style.SLIME.abilityHandler).key;
+        for (org.bukkit.entity.Entity entity : event.getEntities()) {
+            if (entity instanceof Zombie zombie
+                    && zombie.getPersistentDataContainer().has(slimeKey, PersistentDataType.STRING)) {
+                zombie.remove();
+            }
+        }
+    }
 }
