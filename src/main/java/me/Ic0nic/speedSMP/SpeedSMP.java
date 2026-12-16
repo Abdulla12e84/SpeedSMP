@@ -15,6 +15,7 @@ import me.Ic0nic.speedSMP.listeners.EventListener;
 import me.Ic0nic.speedSMP.listeners.StyleCardListener;
 import me.Ic0nic.speedSMP.managers.*;
 import me.Ic0nic.speedSMP.managers.packet.PacketManager;
+import me.Ic0nic.speedSMP.managers.placeholder.PlaceholderManager;
 import me.Ic0nic.speedSMP.managers.worldGuard.WorldGuardManager;
 import org.bstats.bukkit.Metrics;
 import net.kyori.adventure.text.Component;
@@ -51,6 +52,7 @@ public final class SpeedSMP extends JavaPlugin {
     public StyleCardListener styleCardListener;
     public PacketManager packetManager;
     public WorldGuardManager worldGuardManager = new WorldGuardManager(this);
+    public PlaceholderManager placeholderManager = new PlaceholderManager(this);
     public VersionManager versionManager;
 
     public SpeedComExecuter executor;
@@ -118,10 +120,12 @@ public final class SpeedSMP extends JavaPlugin {
         styleCardListener = new StyleCardListener(this);
 
         updateNotifier.start();
+        placeholderManager.start();
     }
 
     @Override
     public void onDisable() {
+        placeholderManager.end();
         if (packetManager != null) {
             packetManager.shutdown();
         }

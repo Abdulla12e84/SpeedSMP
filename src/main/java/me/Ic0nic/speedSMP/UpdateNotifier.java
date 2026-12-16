@@ -73,7 +73,7 @@ public class UpdateNotifier implements Listener {
         Player player = event.getPlayer();
         if (latest == null || !player.hasPermission("speedsmp.update")) return;
 
-        // wait a bit so the message shows up after the join messages
+        // wait a bit so the message shows up after the join messages 
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (!player.isOnline()) return;
 

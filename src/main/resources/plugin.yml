@@ -15,6 +15,7 @@ commands:
 softdepend:
   - packetevents
   - WorldGuard
+  - PlaceholderAPI
 
 permissions:
   speedsmp.set:

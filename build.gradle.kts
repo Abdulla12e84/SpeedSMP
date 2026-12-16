@@ -1,7 +1,7 @@
 plugins {
     id("java-library")
     id("xyz.jpenilla.run-paper") version "3.0.2"
-    id("com.gradleup.shadow") version "9.2.2" // ADDED
+    id("com.gradleup.shadow") version "9.2.2"
 }
 
 repositories {
@@ -9,6 +9,7 @@ repositories {
     maven("https://repo.papermc.io/repository/maven-public/")
     maven("https://repo.codemc.io/repository/maven-releases/")
     maven("https://maven.enginehub.org/repo/")
+    maven("https://repo.extendedclip.com/releases/") // ADDED (PlaceholderAPI)
 }
 
 dependencies {
@@ -26,6 +27,7 @@ dependencies {
     compileOnly("com.sk89q.worldedit:worldedit-bukkit:7.3.0") {
         isTransitive = false
     }
+    compileOnly("me.clip:placeholderapi:2.11.6") // ADDED
 
     implementation("org.bstats:bstats-bukkit:3.1.0")
 }
@@ -48,11 +50,11 @@ tasks {
     }
 
     jar {
-        enabled = false 
+        enabled = false
     }
 
     shadowJar {
-        archiveClassifier.set("") 
+        archiveClassifier.set("")
         relocate("org.bstats", "me.Ic0nic.speedSMP.libs.bstats")
     }
 
