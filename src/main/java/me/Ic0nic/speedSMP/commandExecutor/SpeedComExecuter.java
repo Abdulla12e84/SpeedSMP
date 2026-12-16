@@ -5,6 +5,7 @@ import me.Ic0nic.speedSMP.commandExecutor.commands.*;
 import me.Ic0nic.speedSMP.enums.Messages;
 import me.Ic0nic.speedSMP.enums.Sounds;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.TextReplacementConfig;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.command.*;
@@ -194,6 +195,39 @@ public class SpeedComExecuter implements CommandExecutor , TabCompleter {
         } else {
             sender.sendMessage("§bInfo : " + infoDetail.replaceAll("§[0-9a-fk-or]", ""));
         }
+    }
+
+    public void sendInfoMessage(CommandSender sender, Component infoDetail) {
+        String infoFormat = "<aqua>Info : <gray>%message%";
+
+        if (plugin.messagesManager != null) {
+            String fromConfig = plugin.messagesManager.getMessage(Messages.INFO_MESSAGE, sender instanceof Player ? (Player) sender : null, null);
+            if (fromConfig != null && !fromConfig.isEmpty()) {
+                infoFormat = fromConfig;
+            }
+        }
+
+        if (!(sender instanceof Player player)) {
+            sender.sendMessage(Component.text("Info : ").append(infoDetail));
+            return;
+        }
+
+        String legacyConverted = translateAmpersandCodes(infoFormat);
+        Component format;
+        if (legacyConverted.contains("§")) {
+            format = LegacyComponentSerializer.legacySection().deserialize(legacyConverted);
+        } else if (legacyConverted.contains("<") || legacyConverted.contains(">")) {
+            format = MiniMessage.miniMessage().deserialize(legacyConverted);
+        } else {
+            format = Component.text(legacyConverted);
+        }
+
+        if (legacyConverted.contains("%message%")) {
+            format = format.replaceText(TextReplacementConfig.builder().matchLiteral("%message%").replacement(infoDetail).build());
+        } else {
+            format = format.append(Component.space()).append(infoDetail);
+        }
+        player.sendMessage(format);
     }
 
     public void safeSendMessage(CommandSender sender, Messages messageKey, Player target) {

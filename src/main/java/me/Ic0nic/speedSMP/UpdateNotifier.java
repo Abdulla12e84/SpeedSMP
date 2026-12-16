@@ -2,6 +2,11 @@ package me.Ic0nic.speedSMP;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent;
+import net.kyori.adventure.text.event.HoverEvent;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -59,7 +64,13 @@ public class UpdateNotifier implements Listener {
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
         if (latest == null || !event.getPlayer().hasPermission("speedsmp.update")) return;
-        plugin.executor.sendInfoMessage(event.getPlayer(), "SpeedSMP " + latest + " is available: " + link);
+        Component linkComponent = Component.text(link, NamedTextColor.AQUA).decorate(TextDecoration.UNDERLINED);
+        if (link.startsWith("https://") || link.startsWith("http://")) {
+            linkComponent = linkComponent
+                    .clickEvent(ClickEvent.openUrl(link))
+                    .hoverEvent(HoverEvent.showText(Component.text("Click to open the download page", NamedTextColor.GRAY)));
+        }
+        plugin.executor.sendInfoMessage(event.getPlayer(), Component.text("SpeedSMP " + latest + " is available: ").append(linkComponent));
         plugin.executor.sendInfoMessage(event.getPlayer(), notes);
     }
 }
