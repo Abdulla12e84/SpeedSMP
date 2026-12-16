@@ -1,5 +1,5 @@
 {
   "version": "1.3.0",
   "url": "https://modrinth.com/plugin/speedsmp/version/1.3.0-BETA",
-  "notes": "When you update don't forget to update your config files to get the new Lines!, the resourcepack also!!!!"
+  "notes": "Just fixed some bugs and added PlaceholderAPI support with some new features."
 }
