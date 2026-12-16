@@ -37,9 +37,9 @@ public class MessagesManager {
 
     private void loadFile() {
 
-        plugin.saveResource("messages.yml", false);
-
         messagesFile = new File(plugin.getDataFolder(), "messages.yml");
+
+        if (!messagesFile.exists()) plugin.saveResource("messages.yml", false);
 
         messagesConfig = YamlConfiguration.loadConfiguration(messagesFile);
 
