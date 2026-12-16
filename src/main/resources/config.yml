@@ -30,6 +30,10 @@ count-entities-hit: true
 # The section for configuring variables used in abilities
 #
 # cooldown: The cooldown of the ability in ticks (20 ticks = 1 second) (Cap : 100-6000)
+# name : The display name of the style, supports MiniMessage (gradients, colors...)
+#        used by {style} and {targetStyle} in messages.yml
+# uncolored_name : The display name without any color/formatting
+#        used by {uncolored_style} and {uncolored_targetStyle} in messages.yml
 # enable : (values can be : true - false - force)
 #     true - enables the style if available
 #     false - disables style
@@ -37,6 +41,8 @@ count-entities-hit: true
 
 abilities:
   storm:
+    name: "<gradient:#1065C4:#25A0B1>Storm</gradient>"
+    uncolored_name: "Storm"
     cooldown: 1200
     enabled: true
     # ability range (in blocks) (Cap : 5-25)
@@ -53,6 +59,8 @@ abilities:
     slow-amplifier: -0.05
 
   phantom:
+    name: "<gradient:#616e90:#3c455c>Phantom</gradient>"
+    uncolored_name: "Phantom"
     cooldown: 1200
     enabled: true
 
@@ -69,6 +77,8 @@ abilities:
     # how many hits required by the passive to proc (Cap : 2-10)
     passive-hits-needed: 3
   ember:
+    name: "<gradient:#d7af36:#93751d>Ember</gradient>"
+    uncolored_name: "Ember"
     cooldown: 1200
     enabled: true
 
@@ -94,6 +104,8 @@ abilities:
 
 
   chrono:
+    name: "<gradient:#4DB083:#278258>Chrono</gradient>"
+    uncolored_name: "Chrono"
     cooldown: 1200
     enabled: true
 
@@ -116,6 +128,8 @@ abilities:
 
 
   bulwark:
+    name: "<gradient:#AB6F26:#7D5525>Bulwark</gradient>"
+    uncolored_name: "Bulwark"
     cooldown: 1200
     enabled: true
     # reduces incoming damage when sneaking by a percentage (0.2 = 20%) (Cap : 0.05 - 0.4)
@@ -141,6 +155,8 @@ abilities:
 
 
   confuser:
+    name: "<gradient:#CC49CC:#E35DE3>Confuser</gradient>"
+    uncolored_name: "Confuser"
     enabled: true
     cooldown: 1200
     # range of the swap ability (in Blocks) (Cap : 1-100)
@@ -153,6 +169,8 @@ abilities:
     vertical-knockback-boost: 0.3
 
   slime:
+    name: "<gradient:#B6F500:#3DDC84>Slime</gradient>"
+    uncolored_name: "Slime"
     enabled: true
     cooldown: 1200
 
@@ -233,6 +251,8 @@ abilities:
 
 
   trickster:
+    name: "<gradient:#7C3AED:#F472B6>Trickster</gradient>"
+    uncolored_name: "Trickster"
     enabled: true
     cooldown: 1200
 
@@ -248,6 +268,8 @@ abilities:
 
 
   leaper:
+    name: "<gradient:#FDE047:#FFF3B0>Leaper</gradient>"
+    uncolored_name: "Leaper"
     enabled: true
     cooldown: 1200
 

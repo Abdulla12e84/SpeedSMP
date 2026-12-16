@@ -103,7 +103,9 @@ public class MessagesManager {
 
                 case "{level}" : replacement = Integer.toString(plugin.abilityManager.getPlayerAbilityState(player).getSpeed()); break;
 
-                case "{style}" : replacement = plugin.abilityManager.getPlayerAbilityState(player).getStyle().getDisplayName(); break;
+                case "{style}" : replacement = plugin.abilityManager.getPlayerAbilityState(player).getStyle().getColoredName(); break;
+
+                case "{uncolored_style}" : replacement = plugin.abilityManager.getPlayerAbilityState(player).getStyle().getUncoloredName(); break;
 
                 case "{slowness}" : replacement = Integer.toString(plugin.abilityManager.getPlayerAbilityState(player).slowStackCounter.getSlownessLevel()); break;
 
@@ -127,7 +129,13 @@ public class MessagesManager {
 
                     if (target == null) break;
 
-                    replacement = plugin.abilityManager.getPlayerAbilityState(target).getStyle().getDisplayName(); break;
+                    replacement = plugin.abilityManager.getPlayerAbilityState(target).getStyle().getColoredName(); break;
+
+                case "{uncolored_targetStyle}" :
+
+                    if (target == null) break;
+
+                    replacement = plugin.abilityManager.getPlayerAbilityState(target).getStyle().getUncoloredName(); break;
 
                 case "{targetSlowness}" :
 

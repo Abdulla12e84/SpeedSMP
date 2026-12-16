@@ -1,14 +1,20 @@
 # This uses MiniMessage notation
+#
+### placeholders:
+#   {style}                  The player's style, colored (config 'name')
+#   {uncolored_style}        The player's style, without colors (config 'uncolored_name')
+#   {targetStyle}            The target's style, colored
+#   {uncolored_targetStyle}  The target's style, without colors
 # You can use MiniMessage tags here (e.g., <red>, <bold>, <gradient:blue:aqua>)
 
 messages:
   # Triggered when a player runs '/speedsmp view' to check their own stats.
   # {level}: The player's current speed level | {style}: The player's active action bar style.
-  VIEW: "<#555555>◆ <white>Speed Level:</white> <gradient:#12D1E2:#AEC4CA>{level}</gradient> <dark_gray>•</dark_gray> <white>Style:</white> <gradient:#12D1E2:#AEC4CA>{style}</gradient>"
+  VIEW: "<#555555>◆ <white>Speed Level:</white> <gradient:#12D1E2:#AEC4CA>{level}</gradient> <dark_gray>•</dark_gray> <white>Style: {style}"
 
   # Triggered when an admin/player checks someone else's stats using '/speedsmp view <player>'.
   # {target}: The target player's name | {targetLevel}: Their speed level | {targetStyle}: Their active style.
-  VIEW_OTHER: "<#555555>◆ <gradient:#12D1E2:#AEC4CA>{target}</gradient><white>'s Speed</white> <dark_gray>•</dark_gray> <white>Level:</white> <gradient:#12D1E2:#AEC4CA>{targetLevel}</gradient> <dark_gray>•</dark_gray> <white>Style:</white> <gradient:#12D1E2:#AEC4CA>{targetStyle}</gradient>"
+  VIEW_OTHER: "<#555555>◆ <gradient:#12D1E2:#AEC4CA>{target}</gradient><white>'s Speed</white> <dark_gray>•</dark_gray> <white>Level:</white> <gradient:#12D1E2:#AEC4CA>{targetLevel}</gradient> <dark_gray>•</dark_gray> <white>Style: {targetStyle}"
 
   # Triggered when an admin successfully changes a player's speed via '/speedsmp setspeed <player> <amount>'.
   # {target}: The target player's name | {targetLevel}: The new speed level assigned to them.
@@ -16,11 +22,11 @@ messages:
 
   # Triggered when an admin successfully changes a player's style via '/speedsmp setstyle <player> <style>'.
   # {target}: The target player's name | {targetStyle}: The newly assigned style.
-  SET_STYLE: "<#555555>◆ <white>Updated</white> <gradient:#12D1E2:#AEC4CA>{target}</gradient><white>'s style to</white> <gradient:#12D1E2:#AEC4CA>{targetStyle}</gradient><white>.</white>"
+  SET_STYLE: "<#555555>◆ <white>Updated</white> <gradient:#12D1E2:#AEC4CA>{target}</gradient><white>'s style to {targetStyle}."
 
   # Triggered when a player successfully converts their speed into a Speed Jar using '/speedsmp withdraw <amount>'.
   # {level}: The player's remaining speed level after the withdrawal.
-  WITHDRAW: "<#555555>◆ <white>Speed withdrawn.</white> <white>Current Level:</white> <gradient:#12D1E2:#AEC4CA>{level}</gradient>"
+  WITHDRAW: "<#555555>◆ <white>Speed withdrawn. Current Level:</white> <gradient:#12D1E2:#AEC4CA>{level}</gradient>"
 
   # Triggered for the killer when they defeat another player and gain speed.
   # {level}: The killer's new speed level.
@@ -32,7 +38,7 @@ messages:
 
   # Triggered when a player consumes a Speed Jar.
   # {level}: The player's new total speed level.
-  USE_SPEED_JAR: "<#555555>◆ <white>Speed Jar consumed.</white> <white>Current Level:</white> <gradient:#12D1E2:#AEC4CA>{level}</gradient>"
+  USE_SPEED_JAR: "<#555555>◆ <white>Speed Jar consumed. Current Level:</white> <gradient:#12D1E2:#AEC4CA>{level}</gradient>"
   STORM_PASSIVE_UNLOCKED: "<#555555>◆ <gradient:#1065C4:#25A0B1>Storm Passive unlocked!</gradient> <gray>Every hit applies and stacks Slowness on the enemy.</gray>"
   STORM_ULTIMATE_UNLOCKED: "<#555555>◆ <gradient:#1065C4:#25A0B1>Storm Ultimate unlocked!</gradient> <gray>Press <white>{ultimate_shourtcut}</white> to use it.</gray>"
   PHANTOM_PASSIVE_UNLOCKED: "<#555555>◆ <gradient:#616e90:#3c455c>Phantom Passive unlocked!</gradient> <gray>Landing hits charges up an auto-dodge that blocks the next incoming hit.</gray>"
@@ -54,11 +60,11 @@ messages:
 
   # Triggered when a player consumes a Style Reroll.
   # {style}: The player's new style.
-  USE_STYLE_REROLL: "<#555555>◆ <white>You have used a style reroll, your new style is</white> <gradient:#12D1E2:#AEC4CA>{style}</gradient><white>.</white>"
+  USE_STYLE_REROLL: "<#555555>◆ <white>You have used a style reroll, your new style is {style}."
 
   # Triggered when a player joins the server for the first time.
   # {style}: The player's style.
-  STARTER_STYLE: "<#555555>◆ <white>Your starter style is</white> <gradient:#12D1E2:#AEC4CA>{style}</gradient><white>.</white>"
+  STARTER_STYLE: "<#555555>◆ <white>Your starter style is {style}."
 
   # for the ultimate abilitys
   ERROR_MESSAGE: "&c◆ Error &8» &f%message%"
@@ -94,7 +100,7 @@ messages:
 
   # Triggered when a player tries to use their ultimate while it's still on cooldown.
   # {time}: Seconds remaining until the ultimate is ready again.
-  ULTIMATE_COOLDOWN: "<#555555><red><bold>◆ Ultimate is in cooldown :</bold> </red><gradient:#D14C4C:#E28A8A>{time}</gradient><red>s left</red>"
+  ULTIMATE_COOLDOWN: "<red><bold>◆ Ultimate is in cooldown :</bold> </red><gradient:#D14C4C:#E28A8A>{time}</gradient><red>s left</red>"
 
   # Triggered when a player runs '/speedsmp togglehotkey' and it becomes enabled.
   ULTIMATE_HOTKEY_ENABLED: "<#555555>◆ <white>Shift + F ultimate activation is now </white><gradient:#28A061:#84EC87>enabled</gradient><white>.</white>"
