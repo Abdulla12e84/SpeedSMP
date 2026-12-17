@@ -55,5 +55,5 @@
     <tspan>RUNS ON<animate attributeName="opacity" values="1;0.65;1" dur="2.5s" repeatCount="indefinite"/></tspan>
   </text>
 
-  <text x="66" y="40" fill="#E6EDF3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">Minecraf 1.21.4+</text>
+  <text x="66" y="40" fill="#E6EDF3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">Minecraft 1.21.4+</text>
 </svg>
