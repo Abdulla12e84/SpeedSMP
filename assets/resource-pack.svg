@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 64" role="img" aria-label="Resource Pack Required">
+  <defs>
+    <linearGradient id="resourcePackTealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#112B29" />
+      <stop offset="52%" stop-color="#0D1117" />
+      <stop offset="100%" stop-color="#090C10" />
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="156" height="64" rx="12" fill="url(#resourcePackTealGrad)" />
+
+  <text x="78" y="26" text-anchor="middle" fill="#3FB9A6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">RESOURCE PACK</text>
+  <text x="78" y="47" text-anchor="middle" fill="#E6EDF3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="700">Required</text>
+</svg>
