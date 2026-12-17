@@ -5,10 +5,26 @@
       <stop offset="52%" stop-color="#0D1117" />
       <stop offset="100%" stop-color="#090C10" />
     </linearGradient>
+  
+    <linearGradient id="plugin_required_shine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="plugin_required_clip"><rect width="192" height="52" rx="11" /></clipPath>
   </defs>
 
   <rect x="0" y="0" width="192" height="52" rx="11" fill="url(#pluginCrimsonGrad)" />
 
-  <text x="20" y="21" fill="#F87171" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.4">PLUGIN</text>
+  <g clip-path="url(#plugin_required_clip)">
+    <rect x="-60" y="-4" width="50" height="60" fill="url(#plugin_required_shine)" transform="skewX(-20)">
+      <animate attributeName="x" values="-70;232;232" keyTimes="0;0.55;1"
+               dur="5s" begin="-1.7s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <text x="20" y="21" fill="#F87171" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.4">
+    <tspan>PLUGIN<animate attributeName="opacity" values="1;0.6;1" dur="2.5s" begin="-1.1s" repeatCount="indefinite"/></tspan>
+  </text>
   <text x="20" y="40" fill="#E6EDF3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="700">Required</text>
 </svg>
