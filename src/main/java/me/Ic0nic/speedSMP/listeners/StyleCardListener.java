@@ -5,6 +5,7 @@ import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
 import me.Ic0nic.speedSMP.enums.Messages;
 import me.Ic0nic.speedSMP.enums.Sounds;
 import me.Ic0nic.speedSMP.enums.Style;
+import me.Ic0nic.speedSMP.managers.placeholder.PlaceholderUtil;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -65,14 +66,14 @@ public class StyleCardListener implements Listener {
         holder.inventory = inventory;
 
         if (plugin.configManager.cardsMenuFillEmpty()) {
-            ItemStack filler = plugin.configManager.getCardsMenuFiller();
+            ItemStack filler = PlaceholderUtil.apply(player, plugin.configManager.getCardsMenuFiller());
             for (int slot = 0; slot < inventory.getSize(); slot++) {
                 inventory.setItem(slot, filler);
             }
         }
-        plugin.configManager.getCardsMenuDecorations().forEach(inventory::setItem);
+        plugin.configManager.getCardsMenuDecorations().forEach((slot, decoration) -> inventory.setItem(slot, PlaceholderUtil.apply(player, decoration)));
         for (int slot : cardSlots) {
-            inventory.setItem(slot, plugin.configManager.getCardsMenuHiddenCard());
+            inventory.setItem(slot, PlaceholderUtil.apply(player, plugin.configManager.getCardsMenuHiddenCard()));
         }
 
         player.openInventory(inventory);
@@ -115,11 +116,12 @@ public class StyleCardListener implements Listener {
 
     /**
      * Makes the revealed card of a style, taken from cards_menu.items, then info_menu.items, then a built-in icon
+     * @param player The player who picked a card, the PlaceholderAPI placeholders are parsed for them
      * @param style The style behind the card
      * @param chosen If this is the card the player picked
      * @return The revealed card
      */
-    private ItemStack createRevealedCard(Style style, boolean chosen) {
+    private ItemStack createRevealedCard(Player player, Style style, boolean chosen) {
         ItemStack item = plugin.configManager.getCardsMenuItem(style.name());
         if (item == null) {
             item = plugin.configManager.getInfoMenuItem(style.name());
@@ -138,7 +140,7 @@ public class StyleCardListener implements Listener {
         meta.lore(lore);
         meta.setEnchantmentGlintOverride(chosen ? plugin.configManager.cardsMenuChosenGlowing() : plugin.configManager.cardsMenuNotPickedGlowing());
         item.setItemMeta(meta);
-        return item;
+        return PlaceholderUtil.apply(player, item);
     }
 
     private String formatName(Style style) {
@@ -189,7 +191,7 @@ public class StyleCardListener implements Listener {
         playerAbilityState.setStyle(cards[cardIndex]);
 
         for (int i = 0; i < cardSlots.length && i < cards.length; i++) {
-            holder.inventory.setItem(cardSlots[i], createRevealedCard(cards[i], i == cardIndex));
+            holder.inventory.setItem(cardSlots[i], createRevealedCard(player, cards[i], i == cardIndex));
         }
 
         if (plugin.configManager.cardsMenuPickSound()) plugin.playSound(player, Sounds.CARD_PICK);

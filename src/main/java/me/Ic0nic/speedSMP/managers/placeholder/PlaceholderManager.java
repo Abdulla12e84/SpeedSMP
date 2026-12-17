@@ -17,6 +17,8 @@ public class PlaceholderManager {
             return;
         }
 
+        PlaceholderUtil.setAvailable(true);
+
         try {
             expansion = new SpeedSMPExpansion(plugin);
             expansion.register();
@@ -29,6 +31,7 @@ public class PlaceholderManager {
     }
 
     public void end() {
+        PlaceholderUtil.setAvailable(false);
         if (expansion == null) return;
 
         try {

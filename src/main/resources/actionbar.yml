@@ -5,6 +5,9 @@
 #  - Phantom: %speed%, %dodge_time%, %passive_icon%, %cooldown_icons%, %ability_icon%
 #  - Ember:   %speed%, %charge%, %passive_icon%, %cooldown_icons%, %ability_icon%
 #  - Storm:   %speed%, %slowness%, %passive_icon%, %cooldown_icons%, %ability_icon%
+#
+#  PlaceholderAPI: if it is installed, any PlaceholderAPI placeholder can be used in the formats
+#  (e.g., %player_name%, %vault_eco_balance%), they are parsed for the player seeing the action bar.
 # ================================================================================================
 
 styles:

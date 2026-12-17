@@ -2,6 +2,7 @@ package me.Ic0nic.speedSMP.managers;
 
 import me.Ic0nic.speedSMP.SpeedSMP;
 import me.Ic0nic.speedSMP.enums.Messages;
+import me.Ic0nic.speedSMP.managers.placeholder.PlaceholderUtil;
 import org.bukkit.configuration.file.FileConfiguration;
 
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -77,9 +78,9 @@ public class MessagesManager {
     }
 
     public String parseReplacements(String text, Player player, @Nullable Player target) {
-        text = text.replace("{ultimate_shourtcut}", "<key:key.sneak> + <key:key.swapOffhand>");
-
         if (text == null) return "";
+
+        text = text.replace("{ultimate_shourtcut}", "<key:key.sneak> + <key:key.swapOffhand>");
 
         StringBuilder sb = new StringBuilder(text.length());
 
@@ -170,6 +171,8 @@ public class MessagesManager {
         if (message == null) return "";
 
         message = parseReplacements(message, player, target);
+
+        message = PlaceholderUtil.apply(player, message);
 
         return message;
 

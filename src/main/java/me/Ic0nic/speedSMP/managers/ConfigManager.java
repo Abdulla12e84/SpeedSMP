@@ -2,6 +2,7 @@ package me.Ic0nic.speedSMP.managers;
 
 import me.Ic0nic.speedSMP.SpeedSMP;
 import me.Ic0nic.speedSMP.enums.Style;
+import me.Ic0nic.speedSMP.managers.placeholder.PlaceholderUtil;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -11,6 +12,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.ShapedRecipe;
@@ -34,6 +36,7 @@ public class ConfigManager {
     private boolean COUNT_ENTITIES_HIT=true;
     private Inventory recipeSpeedJarInv, recipeStyleRerollInv;
     private Inventory infoMenuInv;
+    private Component infoMenuTitle;
     private final Map<String, ItemStack> infoMenuItems = new HashMap<>();
 
     private static final int[] DEFAULT_CARD_SLOTS = {11, 13, 15, 20, 22, 24, 29, 31, 33};
@@ -209,6 +212,18 @@ public class ConfigManager {
 
     public Inventory getInfoMenuInv() { return infoMenuInv; }
 
+    public Inventory createInfoMenu(Player player) {
+        if (infoMenuInv == null) return null;
+
+        Inventory inventory = Bukkit.createInventory(null, infoMenuInv.getSize(), infoMenuTitle);
+        for (int slot = 0; slot < infoMenuInv.getSize(); slot++) {
+            ItemStack item = infoMenuInv.getItem(slot);
+            if (item == null) continue;
+            inventory.setItem(slot, PlaceholderUtil.apply(player, item));
+        }
+        return inventory;
+    }
+
     /**
      * Retrieves a copy of an item of the info menu
      *
@@ -290,9 +305,9 @@ public class ConfigManager {
 
         infoMenuItems.clear();
 
-        infoMenuInv = Bukkit.createInventory(null, 54,
-                Component.text("\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE000")
-                        .color(NamedTextColor.WHITE));
+        infoMenuTitle = Component.text("\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE001\uE000")
+                        .color(NamedTextColor.WHITE);
+        infoMenuInv = Bukkit.createInventory(null, 54, infoMenuTitle);
 
         ConfigurationSection itemsSection = config.getConfigurationSection("info_menu.items");
         if (itemsSection == null) return;

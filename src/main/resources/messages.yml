@@ -6,6 +6,13 @@
 #   {targetStyle}            The target's style, colored
 #   {uncolored_targetStyle}  The target's style, without colors
 # You can use MiniMessage tags here (e.g., <red>, <bold>, <gradient:blue:aqua>)
+#
+### PlaceholderAPI:
+#   If PlaceholderAPI is installed you can use any of its placeholders in every message, they are parsed
+#   for the player who receives the message (e.g., %player_name%, %vault_eco_balance%, %luckperms_prefix%).
+#   The plugin's own placeholders also work: %speedsmp_level%, %speedsmp_style%, %speedsmp_style_minimessage%,
+#   %speedsmp_uncolored_style%, %speedsmp_ultimate_cooldown%
+#   Tip: use %speedsmp_style_minimessage% instead of %speedsmp_style% inside MiniMessage text.
 
 messages:
   # Triggered when a player runs '/speedsmp view' to check their own stats.

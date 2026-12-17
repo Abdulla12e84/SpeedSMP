@@ -342,6 +342,8 @@ speed-jar-consumable: true
 #   amount:            Stack amount (optional, default: 1)
 #
 #   if you want to delete item just make the slot a high number like 99 and it will not show in the menu
+# PlaceholderAPI placeholders (e.g. %player_name%, %speedsmp_level%) can be used in the 'name' and 'lore' of the
+# items of info_menu and cards_menu, they are parsed for the player who opens the menu.
 info_menu:
   items:
     storm:

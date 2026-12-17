@@ -37,7 +37,7 @@ public class InfoCommand extends AbstractCommand {
             return false;
         }
 
-        player.openInventory(executer.plugin.configManager.getInfoMenuInv());
+        player.openInventory(executer.plugin.configManager.createInfoMenu(player));
         executer.plugin.playSound(player, Sounds.OPEN);
         return true;
     }

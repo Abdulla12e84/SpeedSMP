@@ -1,6 +1,7 @@
 package me.Ic0nic.speedSMP.listeners;
 
 import me.Ic0nic.speedSMP.SpeedSMP;
+import me.Ic0nic.speedSMP.managers.placeholder.PlaceholderUtil;
 import me.Ic0nic.speedSMP.enums.Style;
 import me.Ic0nic.speedSMP.abilityHandlers.PlayerAbilityState;
 import me.Ic0nic.speedSMP.managers.worldGuard.WorldGuardManager;
@@ -176,6 +177,8 @@ public class ActionBarListener {
                 .replace("%passive_icon%", passiveIcon)
                 .replace("%cooldown_icons%", cooldownIcon)
                 .replace("%ability_icon%", abilityIcon);
+
+        finalBarText = PlaceholderUtil.apply(player, finalBarText);
 
         ActionBarDisplay lastCycle = lastCycleMessage.get(player.getUniqueId());
         if (lastCycle == null || !lastCycle.format().equals(finalBarText)) {
