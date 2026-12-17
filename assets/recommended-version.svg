@@ -5,26 +5,10 @@
       <stop offset="52%" stop-color="#0D1117" />
       <stop offset="100%" stop-color="#090C10" />
     </linearGradient>
-  
-    <linearGradient id="recommended_version_shine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.09" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
-    </linearGradient>
-    <clipPath id="recommended_version_clip"><rect width="212" height="52" rx="11" /></clipPath>
   </defs>
 
   <rect x="0" y="0" width="212" height="52" rx="11" fill="url(#recommendedVersionCyanGrad)" />
 
-  <g clip-path="url(#recommended_version_clip)">
-    <rect x="-60" y="-4" width="50" height="60" fill="url(#recommended_version_shine)" transform="skewX(-20)">
-      <animate attributeName="x" values="-70;252;252" keyTimes="0;0.55;1"
-               dur="5s" begin="-2.6s" repeatCount="indefinite"/>
-    </rect>
-  </g>
-
-  <text x="20" y="21" fill="#38BDF8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.4">
-    <tspan>RECOMMENDED VERSION<animate attributeName="opacity" values="1;0.6;1" dur="2.5s" begin="-0.8s" repeatCount="indefinite"/></tspan>
-  </text>
+  <text x="20" y="21" fill="#38BDF8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.4">RECOMMENDED VERSION</text>
   <text x="20" y="40" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="700">Minecraft 26.2+</text>
 </svg>
