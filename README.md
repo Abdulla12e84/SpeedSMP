@@ -1,17 +1,16 @@
 ![banner](https://cdn.modrinth.com/data/cached_images/90c0c7ef2100e33b301fbdd202e54534493bec24.png)
-
 <p align="center">
   <!-- GitHub -->
   <a href="https://github.com/Abdulla12e84/SpeedSMP">
-    <img src="https://raw.githubusercontent.com/Abdulla12e84/SpeedSMP/master/assets/github-source.svg" alt="GitHub Source Code" height="52">
+    <img src="https://img.shields.io/badge/GitHub-Source_Code-black?style=for-the-badge&logo=github&logoColor=white" alt="GitHub">
   </a>
   <!-- Modrinth -->
   <a href="https://modrinth.com/plugin/speedsmp">
-    <img src="https://raw.githubusercontent.com/Abdulla12e84/SpeedSMP/master/assets/modrinth.svg" alt="Available on Modrinth" height="52">
+    <img src="https://img.shields.io/badge/Modrinth-Download-1bd96a?style=for-the-badge&logo=modrinth&logoColor=white" alt="Modrinth">
   </a>
 
   <!-- Version -->
-  <img src="https://raw.githubusercontent.com/Abdulla12e84/SpeedSMP/refs/heads/master/assets/minecraft-version.svg" alt="Minecraft 26.1+" height="52">
+  <img src="https://img.shields.io/badge/Minecraft-26.1+-blue?style=for-the-badge&logo=minecraft&logoColor=white" alt="Version 26.1">
 </p>
 
 <div align="center">
@@ -27,23 +26,24 @@
 <p align="center">
   <!-- Resource Pack -->
   <a href="https://modrinth.com/resourcepack/speedsmp-pack">
-    <img src="https://raw.githubusercontent.com/Abdulla12e84/SpeedSMP/master/assets/resource-pack.svg" alt="Resource Pack Required" height="54">
+    <img src="https://img.shields.io/badge/Resource_Pack-Required-red?style=for-the-badge&logo=minecraft&logoColor=white&logo=modrinth" alt="Resource Pack Required">
   </a>
   <!-- Packet Events -->
   <a href="https://modrinth.com/plugin/packetevents">
-    <img src="https://raw.githubusercontent.com/Abdulla12e84/SpeedSMP/master/assets/packetevents.svg" alt="PacketEvents Required" height="54">
+    <img src="https://img.shields.io/badge/PacketEvents-Required-orange?style=for-the-badge&logo=minecraft&logoColor=white&logo=modrinth" alt="PacketEvents Required">
   </a>
-  <!-- Version -->
-    <img src="https://raw.githubusercontent.com/Abdulla12e84/SpeedSMP/refs/heads/master/assets/recommended-version.svg" alt="Recommended Version 26.2+" height="54">
+    <!-- Version -->
+  <a href="https://modrinth.com/plugin/packetevents">
+    <img src="https://img.shields.io/badge/Version-26.2+-orange?style=for-the-badge&logo=minecraft&logoColor=white&logo=modrinth" alt="Version 26.2+">
   </a>
 </p>
 
-> **[SpeedSMP Resource Pack](https://modrinth.com/resourcepack/speedsmp-pack)** — To experience the server as intended, you must have the pack installed.
-> *Note: Required to view custom item textures and server-specific UI elements.*
+To experience the server as intended, you must have the **[SpeedSMP Resource Pack](https://modrinth.com/resourcepack/speedsmp-pack)** installed. 
+*Note: This pack is required to view custom item textures and server-specific UI elements.*
 
-> **[PacketEvents Plugin](https://modrinth.com/plugin/packetevents)** — Required to make some abilities run in this plugin.
+Also **[Packet Events Plugin](https://modrinth.com/plugin/packetevents)** is required to make some abilities run in this plugin
 
-> **Version `26.2+`** — While this plugin can run on `26.1`, it is recommended to run it on `26.2+` for some styles to function properly (as well as users' clients).
+While this plugin can run on 26.1, it is recommened to run it on 26.2+ for some styles to function properly (as well as users clients)
 
 ## Where i can use it?
 
@@ -1225,43 +1225,12 @@ styles:
 </details>
 
 
-## Extra stuff
-### PlaceHolderAPI:
-If you use **PlaceholderAPI** for scoreboards, tablists, holograms, or GUIs, you can expose SpeedSMP stats:
-- `%speedsmp_level%` – Returns the player's current speed level.
-- `%speedsmp_style%` – Returns the player's current style, including legacy color codes.
-- `%speedsmp_style_minimessage%` – Returns the player's current style using MiniMessage formatting.
-- `%speedsmp_uncolored_style%` – Returns the player's current style without color codes.
-- `%speedsmp_ultimate_cooldown%` – Returns the number of seconds remaining until the player's Ultimate ability is ready (returns `0` if ready).
-
-### WorldGuard
-If you use **WorldGuard** for regions, protecting areas, or setting up safe zones (like a Spawn or Hub), we provide a few custom flags you can manage:
-
-- `allow-speedsmp-actionbar` — If set to `deny`, the SpeedSMP action bar will stop displaying in that region.
-- `allow-speedsmp-modified-speed` — If set to `deny`, the bonus speed from your speed level will be disabled in that region.
-- `allow-speedsmp-passive` — If set to `deny`, your passive ability will stop working in that area.
-- `allow-speedsmp-ultimate` — If set to `deny`, you cannot execute your ultimate ability in that area.
-
-## Need Help?
-
-<p align="center">
-  <a href="https://discord.com/users/759699209787146272">
-    <img src="https://raw.githubusercontent.com/Abdulla12e84/SpeedSMP/master/assets/discord-abdulla.svg" alt="Discord abdulla12e84" width="200">
-  </a>
-  <a href="https://discord.com/users/897527051714707476">
-    <img src="https://raw.githubusercontent.com/Abdulla12e84/SpeedSMP/master/assets/discord-mc7dz.svg" alt="Discord mc7dz" width="200">
-  </a>
-  <br>
-  <sub><em>(Click either card to open their Discord profile)</em></sub>
-</p>
-
-<p align="center">
-  <strong>Have questions, suggestions, or want to contact the developers directly? Add us on Discord!</strong>
-</p>
-
-<hr style="border: none; border-top: 1px solid #30363d; margin: 20px 0;">
 
 
+
+> **Need help?:** If you have any questions, suggestions, or would like to contact the developer directly, add one of us on Discord:
+> - **abdulla12e84**
+> - **mc7dz**
 
 
 
