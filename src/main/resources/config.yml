@@ -325,7 +325,17 @@ recipes:
       - "DIAMOND_BLOCK"
       - "DIAMOND_BLOCK"
 
-speed-jar-consumable: true
+speed-jar:
+  material: "NETHER_STAR"
+  name: "<aqua>Speed Jar"
+  lore:
+    - "<gray>Right click to get a speed point"
+  custom-model-data: 1.0
+  glowing: false
+  consumable: true
+  consume-seconds: 1.6
+  consume-animation: "DRINK"
+  consume-particles: false
 
 # ─── Info Menu ───────────────────────────────────────────
 # Configure the items shown in the /speedsmp info menu.

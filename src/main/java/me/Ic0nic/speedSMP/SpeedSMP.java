@@ -140,21 +140,27 @@ public final class SpeedSMP extends JavaPlugin {
     }
 
     public ItemStack createSpeedJar() {
-        ItemStack item = new ItemStack(Material.NETHER_STAR);
+        ItemStack item = new ItemStack(configManager.getSpeedJarMaterial());
         ItemMeta meta = item.getItemMeta();
-        meta.displayName(Component.text("Speed Jar", NamedTextColor.AQUA).decoration(TextDecoration.ITALIC, false));
-        meta.lore(List.of(Component.text("Right click to get a speed point", NamedTextColor.GRAY)));
-        CustomModelDataComponent speedJarCmd = meta.getCustomModelDataComponent();
-        speedJarCmd.setFloats(List.of(1.0f));
-        meta.setCustomModelDataComponent(speedJarCmd);
+        meta.displayName(configManager.getSpeedJarName());
+        meta.lore(configManager.getSpeedJarLore());
+        float cmd = configManager.getSpeedJarCustomModelData();
+        if (cmd > 0) {
+            CustomModelDataComponent speedJarCmd = meta.getCustomModelDataComponent();
+            speedJarCmd.setFloats(List.of(cmd));
+            meta.setCustomModelDataComponent(speedJarCmd);
+        }
+        if (configManager.getSpeedJarGlowing()) {
+            meta.setEnchantmentGlintOverride(true);
+        }
         meta.getPersistentDataContainer().set(speedPointKey, PersistentDataType.BOOLEAN, true);
         item.setItemMeta(meta);
 
         if (configManager.getSpeedJarConsumable()) {
             item.setData(DataComponentTypes.CONSUMABLE, Consumable.consumable()
-                    .consumeSeconds(1.6f)
-                    .animation(ItemUseAnimation.DRINK)
-                    .hasConsumeParticles(false)
+                    .consumeSeconds(configManager.getSpeedJarConsumeSeconds())
+                    .animation(configManager.getSpeedJarConsumeAnimation())
+                    .hasConsumeParticles(configManager.getSpeedJarConsumeParticles())
                     .build());
         }
         return item;

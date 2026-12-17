@@ -52,7 +52,15 @@ public class ConfigManager {
     private boolean cardsMenuChosenGlowing = true, cardsMenuNotPickedGlowing = false;
     private boolean cardsMenuOpenSound = true, cardsMenuPickSound = true;
 
+    private Material speedJarMaterial = Material.NETHER_STAR;
+    private Component speedJarName = Component.text("Speed Jar", NamedTextColor.AQUA).decoration(TextDecoration.ITALIC, false);
+    private List<Component> speedJarLore = List.of(Component.text("Right click to get a speed point", NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false));
+    private float speedJarCustomModelData = 1.0f;
+    private boolean speedJarGlowing = false;
     private boolean speedJarConsumable = true;
+    private float speedJarConsumeSeconds = 1.6f;
+    private io.papermc.paper.datacomponent.item.consumable.ItemUseAnimation speedJarConsumeAnimation = io.papermc.paper.datacomponent.item.consumable.ItemUseAnimation.DRINK;
+    private boolean speedJarConsumeParticles = false;
 
     public ConfigManager(SpeedSMP plugin) {
         this.plugin = plugin;
@@ -104,7 +112,7 @@ public class ConfigManager {
         STORM_ULTIMATE_ANGLE_TOLERANCE = config.getInt("storm-ultimate-angle-tolerance",30);
         STORM_ULTIMATE_CHAINED_ANGLE_TOLERANCE = config.getInt("storm-ultimate-chained-angle-tolerance",15);
         ACTION_BAR_UPDATE = Math.clamp(config.getInt("action-bar-update",2),1,20);
-        speedJarConsumable = config.getBoolean("speed-jar-consumable",true);
+        loadSpeedJarConfig();
 
         Bukkit.removeRecipe(plugin.speedPointKey);
         Bukkit.removeRecipe(plugin.styleRerollKey);
@@ -579,7 +587,82 @@ public class ConfigManager {
         recipeStyleRerollInv.setItem(22,new ItemStack(Material.DIAMOND_BLOCK));
     }
 
+    private void loadSpeedJarConfig() {
+        String materialName = config.getString("speed-jar.material", "NETHER_STAR");
+        Material matched = materialName != null ? Material.matchMaterial(materialName.toUpperCase()) : null;
+        if (matched == null) {
+            plugin.getLogger().warning("Invalid speed-jar.material '" + materialName + "', defaulting to NETHER_STAR.");
+            matched = Material.NETHER_STAR;
+        }
+        speedJarMaterial = matched;
+
+        String rawName = config.getString("speed-jar.name", "<aqua>Speed Jar");
+        speedJarName = parseColoredText(rawName).decorationIfAbsent(net.kyori.adventure.text.format.TextDecoration.ITALIC, net.kyori.adventure.text.format.TextDecoration.State.FALSE);
+
+        List<String> rawLore = config.getStringList("speed-jar.lore");
+        if (rawLore.isEmpty() && !config.contains("speed-jar.lore")) {
+            speedJarLore = List.of(Component.text("Right click to get a speed point", NamedTextColor.GRAY)
+                    .decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC, false));
+        } else {
+            speedJarLore = rawLore.stream()
+                    .map(line -> parseColoredText(line).decorationIfAbsent(net.kyori.adventure.text.format.TextDecoration.ITALIC, net.kyori.adventure.text.format.TextDecoration.State.FALSE))
+                    .toList();
+        }
+
+        speedJarCustomModelData = (float) config.getDouble("speed-jar.custom-model-data", 1.0);
+        speedJarGlowing = config.getBoolean("speed-jar.glowing", false);
+        speedJarConsumable = config.contains("speed-jar.consumable")
+                ? config.getBoolean("speed-jar.consumable", true)
+                : config.getBoolean("speed-jar-consumable", true);
+        speedJarConsumeSeconds = (float) Math.max(0.05, config.getDouble("speed-jar.consume-seconds", 1.6));
+        speedJarConsumeParticles = config.getBoolean("speed-jar.consume-particles", false);
+
+        String animName = config.getString("speed-jar.consume-animation", "DRINK");
+        try {
+            speedJarConsumeAnimation = io.papermc.paper.datacomponent.item.consumable.ItemUseAnimation.valueOf(animName.toUpperCase());
+        } catch (IllegalArgumentException e) {
+            plugin.getLogger().warning("Invalid speed-jar.consume-animation '" + animName + "', defaulting to DRINK.");
+            speedJarConsumeAnimation = io.papermc.paper.datacomponent.item.consumable.ItemUseAnimation.DRINK;
+        }
+
+        if (recipeSpeedJarInv != null) {
+            recipeSpeedJarInv.setItem(15, plugin.createSpeedJar());
+        }
+    }
+
+    public Material getSpeedJarMaterial() {
+        return speedJarMaterial;
+    }
+
+    public Component getSpeedJarName() {
+        return speedJarName;
+    }
+
+    public List<Component> getSpeedJarLore() {
+        return speedJarLore;
+    }
+
+    public float getSpeedJarCustomModelData() {
+        return speedJarCustomModelData;
+    }
+
+    public boolean getSpeedJarGlowing() {
+        return speedJarGlowing;
+    }
+
     public boolean getSpeedJarConsumable() {
         return speedJarConsumable;
+    }
+
+    public float getSpeedJarConsumeSeconds() {
+        return speedJarConsumeSeconds;
+    }
+
+    public io.papermc.paper.datacomponent.item.consumable.ItemUseAnimation getSpeedJarConsumeAnimation() {
+        return speedJarConsumeAnimation;
+    }
+
+    public boolean getSpeedJarConsumeParticles() {
+        return speedJarConsumeParticles;
     }
 }
