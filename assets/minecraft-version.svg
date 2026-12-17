@@ -1,39 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 232 52" role="img" aria-label="Runs on Minecraft 26.1+">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 52" role="img" aria-label="Runs on Minecraft 26.1+">
+  <title>Runs on Minecraft 26.1+</title>
   <defs>
     <linearGradient id="mcVibesGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#172617" />
-      <stop offset="52%" stop-color="#0D1117" />
-      <stop offset="100%" stop-color="#090C10" />
+      <stop offset="0%" stop-color="#172617"/>
+      <stop offset="52%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#090C10"/>
     </linearGradient>
-    <g id="mcGrassBlockIcon" stroke-linecap="square" fill="none">
-      <g transform="translate(-42, -32) scale(1.25)">
-        <g id="mcGrassSideA" transform="matrix(19 11 0 22 76 142)">
-          <path fill="#432" d="M.5.5h9v9h-9" />
-          <path stroke="#864" d="M2 8v1h2V8h5V7 H7V5" />
-          <path stroke="#643" d="M1 5zM2 9zM1 8V7h2V6h1M5 9h2V8H6V4M7 6h1v1M9 9zM9 4v1" />
-          <path stroke="#805536" d="M1 7h1M4 7h1M9 6z" />
-          <path stroke="#555" d="M5 5z" />
-          <path stroke="#593" d="M4 4V1h4v2H7V2H4v1H2v1" />
-          <path stroke="#6a4" d="M2 1h1M6 1zM7 2zM9 1v1" />
-          <path stroke="#7c5" d="M5 3zM3 2h1" />
-          <path stroke="#9c6" d="M1 1v1h1M8 1z" />
-        </g>
-        <use xlink:href="#mcGrassSideA" transform="matrix(-1 0 0 1 513 0)" opacity=".5" />
-        <g transform="matrix(-19 11-19-11 447 159)">
-          <path fill="#7b4" d="M.5.5h9v9h-9" />
-          <path stroke="#8c5" d="M1 1zM3 1zM4 7zM3 4v2H1v2h3v1h2V7M2 3h4V1H5v1h3M7 4v1H4M9 4v2H8v3" />
-          <path stroke="#ad7" d="M1 3v2M1 7zM1 9zM3 3zM4 4zM5 1zM5 3zM5 5v1M5 8v1M7 2v1M8 7h1" />
+
+    <radialGradient id="cubeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#95B88B" stop-opacity="0.55"/>
+      <stop offset="70%" stop-color="#95B88B" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#95B88B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- الخلفية -->
+  <rect x="0" y="0" width="232" height="52" rx="11" fill="url(#mcVibesGrad)"/>
+
+  <!-- 🔲 شعاع يدور حول الإطار -->
+  <rect x="0.5" y="0.5" width="231" height="51" rx="10.5"
+        fill="none" stroke="#95B88B" stroke-opacity="0.5" stroke-width="1.2"
+        stroke-dasharray="60 490">
+    <animate attributeName="stroke-dashoffset" from="0" to="-550"
+             dur="4s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- 💚 Glow نابض خلف المكعب -->
+  <circle cx="33" cy="27" r="14" fill="url(#cubeGlow)">
+    <animate attributeName="r" values="12;17;12" dur="2.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.7;1;0.7" dur="2.5s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- 🟩 المكعب: طفو + تأرجح -->
+  <g transform="translate(16, 10) scale(0.7)">
+    <!-- طفو عمودي -->
+    <g>
+      <animateTransform attributeName="transform" type="translate"
+                        values="0 0; 0 -1.2; 0 0" dur="3s" repeatCount="indefinite"/>
+      <!-- تأرجح دوران -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate"
+                          values="0 24 24; 5 24 24; 0 24 24; -5 24 24; 0 24 24"
+                          dur="6s" repeatCount="indefinite"/>
+        <g fill="none" stroke="#95B88B" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="40.9004 14.2733 40.8452 33.7266 24.0274 43.5 24.0826 24.0467 40.9004 14.2733"/>
+          <polygon points="24.0826 24.0467 24.0274 43.5 7.0996 33.7267 7.1548 14.2734 24.0826 24.0467"/>
+          <polygon points="40.9004 14.2733 24.0826 24.0467 7.1548 14.2734 23.9726 4.5 40.9004 14.2733"/>
         </g>
       </g>
     </g>
-  </defs>
-
-  <rect x="0" y="0" width="232" height="52" rx="11" fill="url(#mcVibesGrad)" />
-
-  <g transform="translate(20, 10.6) scale(0.061)">
-    <use href="#mcGrassBlockIcon" />
   </g>
 
-  <text x="66" y="21" fill="#95B88B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.4">RUNS ON</text>
-  <text x="66" y="40" fill="#E6EDF3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">Minecraft 26.1+</text>
+  <text x="66" y="21" fill="#95B88B"
+        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        font-size="11.5" font-weight="700" letter-spacing="1.4">
+    <tspan>RUNS ON<animate attributeName="opacity" values="1;0.65;1" dur="2.5s" repeatCount="indefinite"/></tspan>
+  </text>
+
+  <text x="66" y="40" fill="#E6EDF3"
+        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        font-size="18" font-weight="700">Minecraft 26.1+</text>
 </svg>
