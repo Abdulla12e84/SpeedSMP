@@ -33,6 +33,11 @@ public class EventListener implements Listener {
         plugin.abilityManager.register(player);
         plugin.dataManager.registerPlayer(player);
 
+        PlayerAbilityState state = plugin.abilityManager.getPlayerAbilityState(player);
+        if (state != null && state.getStyle() != null && state.getStyle().abilityHandler != null) {
+            state.getStyle().abilityHandler.onStyleEquip(state);
+        }
+
     }
 
 
@@ -40,6 +45,10 @@ public class EventListener implements Listener {
     @EventHandler
     public void onPlayerQuit(PlayerQuitEvent event) {
         Player player = event.getPlayer();
+        PlayerAbilityState state = plugin.abilityManager.getPlayerAbilityState(player);
+        if (state != null && state.getStyle() != null && state.getStyle().abilityHandler != null) {
+            state.getStyle().abilityHandler.onStyleUnequip(state);
+        }
         plugin.dataManager.unRegisterPlayer(player);
         plugin.abilityManager.unRegister(player);
     }
