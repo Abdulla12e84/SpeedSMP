@@ -29,6 +29,9 @@ dependencies {
     }
     compileOnly("me.clip:placeholderapi:2.11.6") // ADDED
 
+    implementation(project(":common"))
+    implementation(project(":versions:v26_1"))
+    implementation(project(":versions:v26_4"))
     implementation("org.bstats:bstats-bukkit:3.1.0")
 }
 

@@ -157,14 +157,39 @@ public final class SpeedSMP extends JavaPlugin {
         item.setItemMeta(meta);
 
         if (configManager.getSpeedJarConsumable()) {
-            item.setData(DataComponentTypes.CONSUMABLE, Consumable.consumable()
+            io.papermc.paper.datacomponent.item.Consumable.Builder consumableBuilder = Consumable.consumable()
                     .consumeSeconds(configManager.getSpeedJarConsumeSeconds())
                     .animation(configManager.getSpeedJarConsumeAnimation())
-                    .hasConsumeParticles(configManager.getSpeedJarConsumeParticles())
-                    .sound(configManager.getSpeedJarConsumeSound())
-                    .build());
+                    .hasConsumeParticles(configManager.getSpeedJarConsumeParticles());
+            getConsumeSoundAdapter().applySound(consumableBuilder, configManager.getSpeedJarConsumeSound());
+            item.setData(DataComponentTypes.CONSUMABLE, consumableBuilder.build());
         }
         return item;
+    }
+
+    private static me.Ic0nic.speedSMP.compat.ConsumeSoundAdapter consumeSoundAdapter;
+
+    public static me.Ic0nic.speedSMP.compat.ConsumeSoundAdapter getConsumeSoundAdapter() {
+        if (consumeSoundAdapter == null) {
+            String mcVersion = org.bukkit.Bukkit.getMinecraftVersion();
+            if (isAtLeast26_4(mcVersion)) {
+                consumeSoundAdapter = new me.Ic0nic.speedSMP.compat.v26_4.ConsumeSound26_4();
+            } else {
+                consumeSoundAdapter = new me.Ic0nic.speedSMP.compat.v26_1.ConsumeSound26_1();
+            }
+        }
+        return consumeSoundAdapter;
+    }
+
+    private static boolean isAtLeast26_4(String version) {
+        String[] parts = version.split("\\.");
+        try {
+            int major = Integer.parseInt(parts[0]);
+            int minor = parts.length > 1 ? Integer.parseInt(parts[1]) : 0;
+            return major > 26 || (major == 26 && minor >= 4);
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 
     public ItemStack createStyleRerollJar() {

@@ -86,12 +86,12 @@ public class DigestibleSlimeListener implements Listener {
                 .canAlwaysEat(configData.canAlwaysEat())
                 .build());
 
-        itemStack.setData(DataComponentTypes.CONSUMABLE, Consumable.consumable()
+        Consumable.Builder consumableBuilder = Consumable.consumable()
                 .consumeSeconds((float) configData.getConsumeSeconds())
                 .animation(configData.getAnimation())
-                .hasConsumeParticles(configData.hasConsumeParticles())
-                .sound(configData.getConsumeSound())
-                .build());
+                .hasConsumeParticles(configData.hasConsumeParticles());
+        me.Ic0nic.speedSMP.SpeedSMP.getConsumeSoundAdapter().applySound(consumableBuilder, configData.getConsumeSound());
+        itemStack.setData(DataComponentTypes.CONSUMABLE, consumableBuilder.build());
 
         return itemStack;
     }

@@ -107,7 +107,7 @@ messages:
 
   # Triggered when a player tries to use their ultimate while it's still on cooldown.
   # {time}: Seconds remaining until the ultimate is ready again.
-  ULTIMATE_COOLDOWN: "<red><bold>◆ Ultimate is in cooldown :</bold> </red><gradient:#D14C4C:#E28A8A>{time}</gradient><red>s left</red>"
+  ULTIMATE_COOLDOWN:  "<red>Ultimate is in Cooldown : {time}s left</red>"
 
   # Triggered when a player runs '/speedsmp togglehotkey' and it becomes enabled.
   ULTIMATE_HOTKEY_ENABLED: "<#555555>◆ <white>Shift + F ultimate activation is now </white><gradient:#28A061:#84EC87>enabled</gradient><white>.</white>"

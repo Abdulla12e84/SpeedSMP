@@ -61,7 +61,7 @@ public class ConfigManager {
     private float speedJarConsumeSeconds = 1.6f;
     private io.papermc.paper.datacomponent.item.consumable.ItemUseAnimation speedJarConsumeAnimation = io.papermc.paper.datacomponent.item.consumable.ItemUseAnimation.DRINK;
     private boolean speedJarConsumeParticles = false;
-    private net.kyori.adventure.key.Key speedJarConsumeSound = net.kyori.adventure.key.Key.key("entity.generic.drink");
+    private String speedJarConsumeSound = "entity.generic.drink";
 
     public ConfigManager(SpeedSMP plugin) {
         this.plugin = plugin;
@@ -626,13 +626,7 @@ public class ConfigManager {
             speedJarConsumeAnimation = io.papermc.paper.datacomponent.item.consumable.ItemUseAnimation.DRINK;
         }
 
-        String soundKey = config.getString("speed-jar.consume-sound", "entity.generic.drink");
-        try {
-            speedJarConsumeSound = net.kyori.adventure.key.Key.key(soundKey.trim().toLowerCase());
-        } catch (IllegalArgumentException e) {
-            plugin.getLogger().warning("Invalid speed-jar.consume-sound '" + soundKey + "', defaulting to entity.generic.drink.");
-            speedJarConsumeSound = net.kyori.adventure.key.Key.key("entity.generic.drink");
-        }
+        speedJarConsumeSound = config.getString("speed-jar.consume-sound", "entity.generic.drink");
 
         if (recipeSpeedJarInv != null) {
             recipeSpeedJarInv.setItem(15, plugin.createSpeedJar());
@@ -675,7 +669,7 @@ public class ConfigManager {
         return speedJarConsumeParticles;
     }
 
-    public net.kyori.adventure.key.Key getSpeedJarConsumeSound() {
+    public String getSpeedJarConsumeSound() {
         return speedJarConsumeSound;
     }
 }
