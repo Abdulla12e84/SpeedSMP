@@ -280,7 +280,7 @@ abilities:
     # how much to increase safe fall distance (in blocks) (Cap : 1-100)
     safe-fall-increase: 15
     # launch power (Cap : 0.2-20)
-    launch-power: 3
+    launch-power: 2
 
 
 # ─── Storm Ultimate Tuning ───────────────────────────────
