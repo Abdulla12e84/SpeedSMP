@@ -39,6 +39,7 @@ public class SlimeConfigData extends AbstractConfigData {
     private double consumeSeconds = 1;
     private ItemUseAnimation animation = ItemUseAnimation.EAT;
     private boolean consumeParticles = true;
+    private net.kyori.adventure.key.Key consumeSound = net.kyori.adventure.key.Key.key("entity.slime.squish");
     // recipe
     private int slimeballCount = 3, resultAmount = 1;
     private boolean onlySlimeCanCraft = true;
@@ -142,6 +143,12 @@ public class SlimeConfigData extends AbstractConfigData {
             animation = ItemUseAnimation.EAT;
         }
         consumeParticles = bool(d, "consume-particles", true);
+        String soundKey = d == null ? "entity.slime.squish" : d.getString("consume-sound", "entity.slime.squish");
+        try {
+            consumeSound = net.kyori.adventure.key.Key.key(soundKey.trim().toLowerCase());
+        } catch (IllegalArgumentException e) {
+            consumeSound = net.kyori.adventure.key.Key.key("entity.slime.squish");
+        }
 
         // recipe
         slimeballCount = Math.clamp(integer(config, d, "slimeball-count", "slimeball-count", 3), 1, 8);
@@ -177,6 +184,7 @@ public class SlimeConfigData extends AbstractConfigData {
     public double getConsumeSeconds() { return consumeSeconds; }
     public ItemUseAnimation getAnimation() { return animation; }
     public boolean hasConsumeParticles() { return consumeParticles; }
+    public net.kyori.adventure.key.Key getConsumeSound() { return consumeSound; }
 
     public int getSlimeballCount() { return slimeballCount; }
     public int getResultAmount() { return resultAmount; }

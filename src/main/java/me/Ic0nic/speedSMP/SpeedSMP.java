@@ -161,6 +161,7 @@ public final class SpeedSMP extends JavaPlugin {
                     .consumeSeconds(configManager.getSpeedJarConsumeSeconds())
                     .animation(configManager.getSpeedJarConsumeAnimation())
                     .hasConsumeParticles(configManager.getSpeedJarConsumeParticles())
+                    .sound(configManager.getSpeedJarConsumeSound())
                     .build());
         }
         return item;

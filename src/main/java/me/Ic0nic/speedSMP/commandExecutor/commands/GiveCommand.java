@@ -25,7 +25,7 @@ public class GiveCommand extends AbstractCommand {
         if (args.length == 2) {
             return getPlayerList();
         } else if (args.length == 3) {
-            return List.of("speed_jar", "style_reroll");
+            return List.of("speed_jar", "style_reroll", "digestible_slime");
         } else if (args.length == 4) {
             return List.of("1", "5", "16", "32", "64");
         }
@@ -66,6 +66,8 @@ public class GiveCommand extends AbstractCommand {
             itemStack = executer.plugin.createSpeedJar();
         } else if (args[2].equalsIgnoreCase("style_reroll")) {
             itemStack = executer.plugin.createStyleRerollJar();
+        } else if (args[2].equalsIgnoreCase("digestible_slime")) {
+            itemStack = executer.plugin.digestibleSlimeListener.getDigestableSlimeball();
         }
 
         if (itemStack != null) {
@@ -73,7 +75,7 @@ public class GiveCommand extends AbstractCommand {
             target.getInventory().addItem(itemStack);
             executer.sendSuccessMessage(sender, "Successfully gave " + amount + "x item to " + target.getName());
         } else {
-            executer.sendErrorMessage(sender, "Invalid item type! Use speed_jar or style_reroll.");
+            executer.sendErrorMessage(sender, "Invalid item type! Use speed_jar, style_reroll, or digestible_slime.");
             return false;
         }
         return true;

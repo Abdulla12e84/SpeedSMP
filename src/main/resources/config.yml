@@ -199,6 +199,8 @@ abilities:
       animation: EAT
       # show particles while eating
       consume-particles: true
+      # sound played while eating (Minecraft sound key, e.g. entity.slime.squish)
+      consume-sound: "entity.slime.squish"
       # hunger points restored (Cap: 0-20)
       nutrition: 4
       # saturation restored (Cap: 0-20)
@@ -336,6 +338,7 @@ speed-jar:
   consume-seconds: 1.6
   consume-animation: "DRINK"
   consume-particles: false
+  consume-sound: "entity.generic.drink"
 
 # ─── Info Menu ───────────────────────────────────────────
 # Configure the items shown in the /speedsmp info menu.

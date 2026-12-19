@@ -90,6 +90,7 @@ public class DigestibleSlimeListener implements Listener {
                 .consumeSeconds((float) configData.getConsumeSeconds())
                 .animation(configData.getAnimation())
                 .hasConsumeParticles(configData.hasConsumeParticles())
+                .sound(configData.getConsumeSound())
                 .build());
 
         return itemStack;
