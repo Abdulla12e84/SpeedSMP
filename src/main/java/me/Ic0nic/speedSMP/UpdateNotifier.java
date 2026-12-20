@@ -1,9 +1,14 @@
 package me.Ic0nic.speedSMP;
 
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
 
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -28,6 +33,7 @@ public class UpdateNotifier implements Listener {
 
     private final SpeedSMP plugin;
     private String latest, link, notes;
+    private String latestResourcePack, resourcePackLink;
 
     public UpdateNotifier(SpeedSMP plugin) {
         this.plugin = plugin;
@@ -44,16 +50,49 @@ public class UpdateNotifier implements Listener {
             String body = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString()).body();
             JsonObject json = JsonParser.parseString(body).getAsJsonObject();
             String version = json.get("version").getAsString();
-            if (!isNewer(version, plugin.getPluginMeta().getVersion())) return;
-            latest = version;
-            link = json.get("url").getAsString();
-            notes = json.get("notes").getAsString();
-            plugin.getLogger().info("New version " + latest + " is out: " + link);
-            plugin.getLogger().info("Notes: " + notes);
+            if (isNewer(version, plugin.getPluginMeta().getVersion())) {
+                latest = version;
+                link = json.get("url").getAsString();
+                notes = json.get("notes").getAsString();
+                plugin.getLogger().info("New version " + latest + " is out: " + link);
+                plugin.getLogger().info("Notes: " + notes);
+            }
 
+            if (json.has("resourcepack_version") && json.has("resourcepack_url")) {
+                checkResourcePack(json.get("resourcepack_version").getAsString(), json.get("resourcepack_url").getAsString());
+            }
 
         } catch (Exception e) {
             plugin.getLogger().warning("Update check failed: " + e.getMessage());
+        }
+    }
+
+    private void checkResourcePack(String latestPackVersion, String packUrl) {
+        String serverPackUrl = Bukkit.getServer().getResourcePack();
+        if (serverPackUrl == null || serverPackUrl.isBlank()) return;
+
+        try {
+            HttpClient client = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL).build();
+            HttpRequest request = HttpRequest.newBuilder(URI.create(serverPackUrl)).build();
+            HttpResponse<InputStream> response = client.send(request, HttpResponse.BodyHandlers.ofInputStream());
+
+            try (ZipInputStream zis = new ZipInputStream(response.body())) {
+                ZipEntry entry;
+                while ((entry = zis.getNextEntry()) != null) {
+                    if (entry.getName().equals("speedsmp_pack_version.json") || entry.getName().equals("/speedsmp_pack_version.json")) {
+                        JsonObject packJson = JsonParser.parseReader(new InputStreamReader(zis, StandardCharsets.UTF_8)).getAsJsonObject();
+                        String currentPackVersion = packJson.get("version").getAsString();
+                        if (isNewer(latestPackVersion, currentPackVersion)) {
+                            latestResourcePack = latestPackVersion;
+                            resourcePackLink = packUrl;
+                            plugin.getLogger().info("New resource pack version " + latestResourcePack + " is out: " + resourcePackLink);
+                        }
+                        break;
+                    }
+                }
+            }
+        } catch (Exception e) {
+            plugin.getLogger().warning("Resource pack update check failed: " + e.getMessage());
         }
     }
 
@@ -71,20 +110,32 @@ public class UpdateNotifier implements Listener {
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
-        if (latest == null || !player.hasPermission("speedsmp.update")) return;
+        if ((latest == null && latestResourcePack == null) || !player.hasPermission("speedsmp.update")) return;
 
         // wait a bit so the message shows up after the join messages 
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (!player.isOnline()) return;
 
-            Component linkComponent = Component.text(link, NamedTextColor.AQUA).decorate(TextDecoration.UNDERLINED);
-            if (link.startsWith("https://") || link.startsWith("http://")) {
-                linkComponent = linkComponent
-                        .clickEvent(ClickEvent.openUrl(link))
-                        .hoverEvent(HoverEvent.showText(Component.text("Click to open the download page", NamedTextColor.GRAY)));
+            if (latest != null) {
+                Component linkComponent = Component.text(link, NamedTextColor.AQUA).decorate(TextDecoration.UNDERLINED);
+                if (link.startsWith("https://") || link.startsWith("http://")) {
+                    linkComponent = linkComponent
+                            .clickEvent(ClickEvent.openUrl(link))
+                            .hoverEvent(HoverEvent.showText(Component.text("Click to open the download page", NamedTextColor.GRAY)));
+                }
+                plugin.executor.sendInfoMessage(player, Component.text("SpeedSMP " + latest + " is available: ").append(linkComponent));
+                plugin.executor.sendInfoMessage(player, notes);
             }
-            plugin.executor.sendInfoMessage(player, Component.text("SpeedSMP " + latest + " is available: ").append(linkComponent));
-            plugin.executor.sendInfoMessage(player, notes);
+
+            if (latestResourcePack != null) {
+                Component packLinkComponent = Component.text(resourcePackLink, NamedTextColor.AQUA).decorate(TextDecoration.UNDERLINED);
+                if (resourcePackLink.startsWith("https://") || resourcePackLink.startsWith("http://")) {
+                    packLinkComponent = packLinkComponent
+                            .clickEvent(ClickEvent.openUrl(resourcePackLink))
+                            .hoverEvent(HoverEvent.showText(Component.text("Click to open the download page", NamedTextColor.GRAY)));
+                }
+                plugin.executor.sendInfoMessage(player, Component.text("SpeedSMP Resource Pack " + latestResourcePack + " is available: ").append(packLinkComponent));
+            }
         }, JOIN_MESSAGE_DELAY_TICKS);
     }
 }
