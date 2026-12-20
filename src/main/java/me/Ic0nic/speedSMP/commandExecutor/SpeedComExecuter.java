@@ -56,6 +56,9 @@ public class SpeedComExecuter implements CommandExecutor , TabCompleter {
         command = new ReloadCommand(this);
         commands.put(command.getName(), command);
 
+        command = new UpdateCheckCommand(this);
+        commands.put(command.getName(), command);
+
         command = new SetSpeedCommand(this);
         commands.put(command.getName(), command);
 
