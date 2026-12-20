@@ -142,28 +142,36 @@ public class UpdateNotifier implements Listener {
 
     private void sendUpdateMessages(CommandSender sender) {
         if (latest != null) {
-            Component linkComponent = Component.text(link, NamedTextColor.AQUA).decorate(TextDecoration.UNDERLINED);
+            Component download = Component.text("[Download]", NamedTextColor.AQUA).decorate(TextDecoration.UNDERLINED);
             if (link.startsWith("https://") || link.startsWith("http://")) {
-                linkComponent = linkComponent
+                download = download
                         .clickEvent(ClickEvent.openUrl(link))
-                        .hoverEvent(HoverEvent.showText(Component.text("Click to open the download page", NamedTextColor.GRAY)));
+                        .hoverEvent(HoverEvent.showText(Component.text(link, NamedTextColor.GRAY)));
             }
-            plugin.executor.sendInfoMessage(sender, Component.text("SpeedSMP " + latest + " is available: ").append(linkComponent));
-            plugin.executor.sendInfoMessage(sender, notes);
+            plugin.executor.sendInfoMessage(sender, Component.text("Plugin Update: ", NamedTextColor.GRAY)
+                    .append(Component.text("SpeedSMP " + latest, NamedTextColor.WHITE))
+                    .append(Component.text(" — ", NamedTextColor.DARK_GRAY))
+                    .append(download));
+            if (notes != null && !notes.isBlank()) {
+                plugin.executor.sendInfoMessage(sender, Component.text("Notes: ", NamedTextColor.GRAY)
+                        .append(Component.text(notes, NamedTextColor.WHITE)));
+            }
         }
 
         if (latestResourcePack != null || resourcePackMissing) {
-            Component packLinkComponent = Component.text(resourcePackLink, NamedTextColor.AQUA).decorate(TextDecoration.UNDERLINED);
+            Component download = Component.text("[Download]", NamedTextColor.AQUA).decorate(TextDecoration.UNDERLINED);
             if (resourcePackLink.startsWith("https://") || resourcePackLink.startsWith("http://")) {
-                packLinkComponent = packLinkComponent
+                download = download
                         .clickEvent(ClickEvent.openUrl(resourcePackLink))
-                        .hoverEvent(HoverEvent.showText(Component.text("Click to open the download page", NamedTextColor.GRAY)));
+                        .hoverEvent(HoverEvent.showText(Component.text(resourcePackLink, NamedTextColor.GRAY)));
             }
-            if (resourcePackMissing) {
-                plugin.executor.sendInfoMessage(sender, Component.text("SpeedSMP Resource Pack is not installed. Download it here: ").append(packLinkComponent));
-            } else {
-                plugin.executor.sendInfoMessage(sender, Component.text("SpeedSMP Resource Pack " + latestResourcePack + " is available: ").append(packLinkComponent));
-            }
+            Component status = resourcePackMissing
+                    ? Component.text("Not installed", NamedTextColor.YELLOW)
+                    : Component.text("v" + latestResourcePack + " available", NamedTextColor.WHITE);
+            plugin.executor.sendInfoMessage(sender, Component.text("Resource Pack: ", NamedTextColor.GRAY)
+                    .append(status)
+                    .append(Component.text(" — ", NamedTextColor.DARK_GRAY))
+                    .append(download));
         }
     }
 
