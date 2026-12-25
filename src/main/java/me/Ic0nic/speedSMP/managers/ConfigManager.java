@@ -60,8 +60,8 @@ public class ConfigManager {
     private boolean speedJarConsumable = true;
     private float speedJarConsumeSeconds = 1.6f;
     private io.papermc.paper.datacomponent.item.consumable.ItemUseAnimation speedJarConsumeAnimation = io.papermc.paper.datacomponent.item.consumable.ItemUseAnimation.DRINK;
-    private boolean speedJarConsumeParticles = false;
     private String speedJarConsumeSound = "entity.generic.drink";
+    private boolean speedJarConsumeParticles = false;
 
     public ConfigManager(SpeedSMP plugin) {
         this.plugin = plugin;
@@ -617,6 +617,7 @@ public class ConfigManager {
                 : config.getBoolean("speed-jar-consumable", true);
         speedJarConsumeSeconds = (float) Math.max(0.05, config.getDouble("speed-jar.consume-seconds", 1.6));
         speedJarConsumeParticles = config.getBoolean("speed-jar.consume-particles", false);
+        speedJarConsumeSound = config.getString("speed-jar.consume-sound", speedJarConsumeSound);
 
         String animName = config.getString("speed-jar.consume-animation", "DRINK");
         try {

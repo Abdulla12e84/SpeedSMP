@@ -328,7 +328,6 @@ recipes:
       - "DIAMOND_BLOCK"
 
 speed-jar:
-  material: "NETHER_STAR"
   name: "<aqua>Speed Jar"
   lore:
     - "<gray>Right click to get a speed point"

@@ -140,8 +140,10 @@ public final class SpeedSMP extends JavaPlugin {
     }
 
     public ItemStack createSpeedJar() {
-        ItemStack item = new ItemStack(configManager.getSpeedJarMaterial());
+        ItemStack item = new ItemStack(Material.KNOWLEDGE_BOOK);
+
         ItemMeta meta = item.getItemMeta();
+        meta.setMaxStackSize(64);
         meta.displayName(configManager.getSpeedJarName());
         meta.lore(configManager.getSpeedJarLore());
         float cmd = configManager.getSpeedJarCustomModelData();
@@ -193,8 +195,9 @@ public final class SpeedSMP extends JavaPlugin {
     }
 
     public ItemStack createStyleRerollJar() {
-        ItemStack item = new ItemStack(Material.NETHER_STAR);
+        ItemStack item = new ItemStack(Material.KNOWLEDGE_BOOK);
         ItemMeta meta = item.getItemMeta();
+        meta.setMaxStackSize(64);
         meta.displayName(Component.text("Style Reroll", NamedTextColor.AQUA).decoration(TextDecoration.ITALIC, false));
         meta.lore(List.of(Component.text("Right click to randomly change your style", NamedTextColor.GRAY)));
         CustomModelDataComponent styleRerollCmd = meta.getCustomModelDataComponent();

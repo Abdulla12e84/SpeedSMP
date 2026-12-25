@@ -19,6 +19,7 @@ import org.bukkit.event.block.CrafterCraftEvent;
 import org.bukkit.event.inventory.CraftItemEvent;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.ItemType;
 import org.bukkit.inventory.RecipeChoice;
 import org.bukkit.inventory.ShapelessRecipe;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -43,6 +44,7 @@ public class DigestibleSlimeListener implements Listener {
     /**
      * (re)registers the digestible slime recipe from config, called on startup and on config reload
      */
+
     public void registerRecipe() {
         SlimeConfigData configData = (SlimeConfigData) Style.SLIME.configData;
         NamespacedKey key = ((SlimeAbilityHandler)Style.SLIME.abilityHandler).key;
